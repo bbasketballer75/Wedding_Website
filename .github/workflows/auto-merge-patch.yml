@@ -42,6 +42,10 @@ jobs:
       - name: Check if PR is patch-level
         id: check
         env:
+          # gh needs a token. Without one the label lookup fails, the pipeline
+          # swallows the error, and the step reports no labels - which reads as
+          # should_merge=false and skips every merge while the run still goes green.
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ github.event.pull_request.number || github.event.inputs.pr_number }}
         run: |
           # Use GitHub API to check if PR has patch-only label
