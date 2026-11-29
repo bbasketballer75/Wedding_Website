@@ -4,15 +4,24 @@ name: Auto-merge patch updates
 # updates. Speeds up the review queue by removing low-risk changes that
 # CI already validates. Admin approval required for first run; afterwards
 # it runs automatically.
+#
+# The gate is a LABEL, not a heuristic: renovate.json labels every
+# patch/minor update with 'dependencies'. Major bumps get no label and
+# are left for a human.
 
 on:
   pull_request:
     types: [opened, synchronize, ready_for_review]
   workflow_dispatch:
+    inputs:
+      pr_number:
+        description: "PR number to auto-merge (for a manual run)"
+        required: false
+        type: string
 
 # Only one auto-merge per PR.
 concurrency:
-  group: auto-merge-${{ github.event.pull_request.number }}
+  group: auto-merge-${{ github.event.pull_request.number || github.event.inputs.pr_number }}
   cancel-in-progress: true
 
 jobs:
@@ -32,9 +41,11 @@ jobs:
 
       - name: Check if PR is patch-level
         id: check
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number || github.event.inputs.pr_number }}
         run: |
           # Use GitHub API to check if PR has patch-only label
-          LABELS=$(gh pr view ${{ github.event.pull_request.number }} --json labels --jq '.labels[].name' | tr '\n' ' ')
+          LABELS=$(gh pr view "$PR_NUMBER" --json labels --jq '.labels[].name' | tr '\n' ' ')
           echo "labels: $LABELS"
           if echo "$LABELS" | grep -qE "(patch|dependencies)"; then
             echo "should_merge=true" >> $GITHUB_OUTPUT
@@ -46,17 +57,23 @@ jobs:
         if: steps.check.outputs.should_merge == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number || github.event.inputs.pr_number }}
         run: |
-          gh pr merge ${{ github.event.pull_request.number }} \
+          gh pr merge "$PR_NUMBER" \
             --auto \
             --squash \
             --body "Auto-merged by chore(tooling) bot. Patch-level dep update."
 
       - name: Approve if patch
         if: steps.check.outputs.should_merge == 'true'
+        # GITHUB_TOKEN is not permitted to approve pull requests, so this step
+        # normally fails. It must not fail the run: auto-merge is already
+        # enabled by the previous step and fires once the checks are green.
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number || github.event.inputs.pr_number }}
         run: |
-          gh pr review ${{ github.event.pull_request.number }} \
+          gh pr review "$PR_NUMBER" \
             --approve \
             --body "Patch-level dep update auto-approved."

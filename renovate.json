@@ -1,3 +1,10 @@
 {
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json"
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "packageRules": [
+    {
+      "description": "Label non-major dependency updates as 'dependencies'. The 'Auto-merge patch updates' workflow gates on a patch|dependencies label, and nothing was labelling PRs, so the workflow ran on every PR and then did nothing - its merge and approve steps were skipped. A new secret in a dependency bump still has to pass CI before auto-merge fires.",
+      "matchUpdateTypes": ["patch", "minor"],
+      "labels": ["dependencies"]
+    }
+  ]
 }
