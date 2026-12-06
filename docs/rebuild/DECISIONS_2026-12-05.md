@@ -10,7 +10,7 @@ writes, no deploy, no push.
 | OD-A | Improve `rebuild/` and unfreeze legacy `src/` | Permission granted. **Ratified 2026-12-06: leave legacy as-is** — see D-1. |
 | OD-B | Full sweep: defects, a11y, media, performance, DX, plus new guest features | Drove WS-1…WS-5. |
 | OD-C | Verify with gates, Playwright e2e and screenshots | Every workstream ended with gates green; the a11y suite and screenshots were run in a real browser. |
-| OD-D | Branch + local commits, no push, no deploy | Three commits on `improvement/2026-12-05`. |
+| OD-D | Branch + local commits, no push, no deploy | Seven commits on `improvement/2026-12-05`. |
 
 ## Agent decisions
 
