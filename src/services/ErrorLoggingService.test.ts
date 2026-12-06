@@ -74,7 +74,14 @@ describe('initErrorTracking', () => {
     expect(options.dsn).toBe(DSN)
     expect(options.release).toBe('ffc68009edc0772c42bb721df5d7a265b376d157')
     expect(options.environment).toBe('production')
-    expect(options.sendDefaultPii).toBe(false)
+    // v11 replaced `sendDefaultPii` with `dataCollection`; PII must stay off,
+    // which now has to be stated explicitly because v11 defaults to collecting.
+    expect(options.sendDefaultPii).toBeUndefined()
+    const dataCollection = options.dataCollection as Record<string, unknown>
+    expect(dataCollection.userInfo).toBe(false)
+    expect(dataCollection.cookies).toBe(false)
+    expect(dataCollection.httpBodies).toEqual([])
+    expect(dataCollection.databaseQueryData).toBe(false)
     expect(options.enabled).toBe(true)
     expect(options.tracesSampleRate).toBe(0.1)
   })
