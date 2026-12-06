@@ -41,7 +41,7 @@ export function DownloadQueuePanel({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 20 }}
             onClick={onTogglePanel}
-            className='fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-5 py-3.5 bg-gold-500 hover:bg-gold-600 active:scale-95 text-cream-50 font-sans font-semibold rounded-full shadow-lg shadow-gold/30 border border-gold-600/25 transition-all duration-300 group'
+            className='fixed bottom-6 right-6 z-40 flex items-center gap-2.5 px-5 py-3.5 bg-gold-500 hover:bg-gold-600 active:scale-95 text-charcoal-900 font-sans font-semibold rounded-full shadow-lg shadow-gold/30 border border-gold-600/25 transition-all duration-300 group'
           >
             <Download
               className='w-5 h-5 animate-pulse group-hover:scale-110 transition-transform duration-300'
@@ -137,7 +137,7 @@ export function DownloadQueuePanel({
                   type='button'
                   onClick={onDownloadAll}
                   disabled={isDownloading}
-                  className='w-full flex items-center justify-center gap-2 py-3 bg-gold-500 hover:bg-gold-600 active:scale-[0.99] text-cream-50 font-sans font-semibold rounded-xl shadow-md transition-all duration-300 disabled:opacity-60'
+                  className='w-full flex items-center justify-center gap-2 py-3 bg-gold-500 hover:bg-gold-600 active:scale-[0.99] text-charcoal-900 font-sans font-semibold rounded-xl shadow-md transition-all duration-300 disabled:opacity-60'
                 >
                   <Download className='w-4 h-4' aria-hidden='true' />
                   <span>Download Batch Zip</span>

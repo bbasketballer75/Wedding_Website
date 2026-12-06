@@ -153,7 +153,7 @@ function SelectOverlay({
         className={cn(
           'flex h-6 w-6 items-center justify-center rounded-full border-2 transition-all',
           selected
-            ? 'border-gold-500 bg-gold-500 text-white'
+            ? 'border-gold-500 bg-gold-500 text-charcoal-900'
             : 'border-white/80 bg-black/30 text-transparent hover:border-gold-300'
         )}
       >

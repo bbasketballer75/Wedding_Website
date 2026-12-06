@@ -219,6 +219,27 @@ body {
    UTILITY CLASSES
    ============================================ */
 
+/*
+ * Input defaults live in `components`, not `utilities`.
+ *
+ * As a custom utility declared after Tailwind's generated ones, `.theme-input`
+ * won over a caller's own `text-*`/`bg-*` classes. The gallery search field
+ * passed `text-charcoal-900` on a cream background and still rendered the dark
+ * theme's `#fff7eb`, a 1.04:1 contrast failure. In the components layer the
+ * shared defaults still apply, but a caller's utility now overrides them.
+ */
+@layer components {
+  .theme-input {
+    border-color: var(--ui-border);
+    background: var(--ui-surface-elevated);
+    color: var(--ui-text);
+  }
+
+  .theme-input::placeholder {
+    color: var(--ui-subtle);
+  }
+}
+
 @layer utilities {
   .theme-canvas {
     background:
@@ -263,16 +284,6 @@ body {
     background: var(--ui-surface-elevated);
     color: var(--ui-text);
     box-shadow: var(--ui-shadow);
-  }
-
-  .theme-input {
-    border-color: var(--ui-border);
-    background: var(--ui-surface-elevated);
-    color: var(--ui-text);
-  }
-
-  .theme-input::placeholder {
-    color: var(--ui-subtle);
   }
 
   .theme-muted {

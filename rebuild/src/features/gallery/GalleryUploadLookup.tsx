@@ -40,7 +40,9 @@ export function GalleryUploadLookup({
 
   return (
     <div className='mb-6 rounded-[1.4rem] border border-gold-100 bg-white p-5 shadow-sm'>
-      <h3 className='font-display text-lg text-charcoal-900 mb-3'>Check Your Upload Status</h3>
+      {/* h2, not h3: this panel renders before the collection heading, so an h3
+          here skipped a level and failed axe's heading-order rule. */}
+      <h2 className='font-display text-lg text-charcoal-900 mb-3'>Check Your Upload Status</h2>
       <p className='text-sm text-charcoal-500 mb-4'>
         Enter the email address you used when uploading to see your status.
       </p>
@@ -52,7 +54,9 @@ export function GalleryUploadLookup({
           placeholder='your@email.com'
           value={email}
           onChange={event => setEmail(event.target.value)}
-          className='flex-1'
+          // This panel is explicitly `bg-white`, so the shared `.theme-input`
+          // default (dark-theme `--ui-text`) rendered light-on-white at 1.05:1.
+          className='flex-1 text-charcoal-900 placeholder:text-charcoal-400'
         />
         <Button type='submit' isLoading={loading}>
           Look up
