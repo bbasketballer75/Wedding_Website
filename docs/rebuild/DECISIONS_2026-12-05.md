@@ -7,19 +7,17 @@ writes, no deploy, no push.
 
 | # | Decision | Effect |
 |---|---|---|
-| OD-A | Improve `rebuild/` and unfreeze legacy `src/` | Permission granted; see D-1 below for what was actually done. |
+| OD-A | Improve `rebuild/` and unfreeze legacy `src/` | Permission granted. **Ratified 2026-12-06: leave legacy as-is** — see D-1. |
 | OD-B | Full sweep: defects, a11y, media, performance, DX, plus new guest features | Drove WS-1…WS-5. |
 | OD-C | Verify with gates, Playwright e2e and screenshots | Every workstream ended with gates green; the a11y suite and screenshots were run in a real browser. |
 | OD-D | Branch + local commits, no push, no deploy | Three commits on `improvement/2026-12-05`. |
 
 ## Agent decisions
 
-### D-1 — Legacy `src/` was left unmodified (deliberate, owner-ratified)
+### D-1 — Legacy `src/` was left unmodified (owner-ratified)
 
-The owner confirmed this on 2026-12-05 after the program landed: **leave legacy as-is**.
-The rationale below is therefore settled and should not be re-litigated.
-
-The owner authorised unfreezing legacy, but the legacy app has not been deployed since the
+The owner authorised unfreezing legacy, then **ratified leaving it unmodified** on 2026-12-06
+after the reasoning below was presented. The legacy app has not been deployed since the
 2026-11-10 cutover, and its rollback path is an immutable Netlify deploy
 (`6add764deeb33d037b6cf092`), not the repository. Editing dead source would produce no user-visible
 improvement while risking the one artifact that still matters: the parity oracle and the cutover
