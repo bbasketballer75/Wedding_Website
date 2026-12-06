@@ -106,10 +106,18 @@ export function GalleryPage({ search, source, lookupStatus, shareOrigin }: Galle
     setToasts(previous => [...previous.slice(-2), { id, message, kind }])
   }, [])
 
+  // The lightbox can download a photo that is not in the selection queue, so
+  // the downloads hook resolves ids against the full photo set.
+  const resolveDownloadablePhoto = useCallback(
+    (photoId: string) => queuedPhotosForIds(photos, [photoId])[0],
+    [photos]
+  )
+
   const downloads = useGalleryDownloads({
     queue: selection.queue,
     ...(shareOrigin === undefined ? {} : { origin: shareOrigin }),
     addToast: pushToast,
+    resolvePhoto: resolveDownloadablePhoto,
   })
 
   const [isQueuePanelOpen, setQueuePanelOpen] = useState(false)
@@ -333,6 +341,8 @@ export function GalleryPage({ search, source, lookupStatus, shareOrigin }: Galle
         initialIndex={lightboxIndex < 0 ? 0 : lightboxIndex}
         onClose={closeLightbox}
         engagement={lightboxEngagement}
+        onDownload={photoId => void downloads.handleDownload(photoId)}
+        isDownloading={downloads.downloadingId !== null}
       />
       {lightboxPhotoId && (
         <span data-testid='gallery-lightbox-request' className='sr-only'>

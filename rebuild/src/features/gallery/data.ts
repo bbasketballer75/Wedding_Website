@@ -327,21 +327,11 @@ export function planBatchDownload(ids: readonly string[]): BatchDownloadPlan {
   }
 }
 
-/**
- * TODO(Wave3/Wave8): execute the plan. Byte packaging needs either the
- * `download-pack` Netlify function contract or a client zip dependency (the
- * frozen app uses jszip, which the greenfield dependency policy has not approved).
- * Wave 5 implements the strategy/progress state only; no bytes are produced here.
+/*
+ * Plan execution lives in `./downloadExecutor.ts` (`executeBatchDownload`),
+ * which really fetches and packages bytes. The Wave-5 `runBatchDownloadStub`
+ * that used to sit here drove a progress bar to 100% and wrote nothing.
  */
-export async function runBatchDownloadStub(
-  plan: BatchDownloadPlan,
-  onProgress?: (progress: number, status: string) => void
-): Promise<void> {
-  if (plan.strategy === 'none') throw new Error('Select between 1 and 50 photos to download.')
-  onProgress?.(0, `Preparing ${plan.count} photo${plan.count === 1 ? '' : 's'}...`)
-  await Promise.resolve()
-  onProgress?.(100, 'Download packaging is wired in a later wave (no bytes written in Wave 5).')
-}
 
 /* -------------------------------------------------------------------------- */
 /* Stub hooks (TODO(Wave3): swap for shared/data hooks)                       */
