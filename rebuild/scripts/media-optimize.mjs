@@ -349,7 +349,7 @@ async function generate(plans, config, options) {
         generator: config.generator,
       },
       images: previous ? { [plan.source]: previous } : {},
-    })
+    }, { outputDir: config.outputDir, publicPath: config.publicPath })
 
     if (!options.force && isFresh(previous, sourceSha, configHash, expectedFiles, REBUILD_ROOT)) {
       summary.skipped += plan.derivatives.length
@@ -359,7 +359,15 @@ async function generate(plans, config, options) {
 
     const derivativeMap = {}
     const dominantColor = await dominantColorOf(sharp, buffer)
-    for (const target of plan.derivatives) {
+    // D2: JPEG has no alpha channel, so a cut-out flattened onto black rendered
+    // wrong on light surfaces (28.9-31.0% of pixels over the parity threshold).
+    // Skip JPEG for alpha sources; the manifest then carries no jpg derivative
+    // and `getFallbackSource` falls back to the original file.
+    const metadata = await sharp(buffer).metadata()
+    const targets = metadata.hasAlpha
+      ? plan.derivatives.filter(target => target.format !== 'jpg')
+      : plan.derivatives
+    for (const target of targets) {
       const outputPath = join(outputRoot, target.fileName)
       mkdirSync(dirname(outputPath), { recursive: true })
 
@@ -489,7 +497,10 @@ function check(config) {
     }
   }
 
-  for (const file of expectedDerivativeFiles(manifest)) {
+  for (const file of expectedDerivativeFiles(manifest, {
+    outputDir: config.outputDir,
+    publicPath: config.publicPath,
+  })) {
     total++
     const absolute = join(REBUILD_ROOT, file.filePath)
     if (!existsSync(absolute)) {

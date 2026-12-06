@@ -186,30 +186,28 @@
  *   rebuild body before this rule: "Instrument Sans", system-ui, sans-serif;
  *                color rgb(255,247,235); background-color rgb(9,6,5)
  *
- * The inherited font stack was the cause of parity run 1's 1.8% 404 diff: every
- * wrapping line reflowed because the glyph metrics came from a different face.
- * `Inter` is referenced by the frozen shell but NEVER loaded — only Instrument
- * Sans, Cormorant Garamond and Pinyon Script are imported — so the oracle
- * renders body copy with the generic `sans-serif` fallback. Reproducing the
- * stack (rather than merely dropping `font-body` from body) is what makes the
- * text metrics identical on both sides.
+ * HISTORY: this block used to declare `font-family: 'Inter', sans-serif`.
+ * Inter is referenced by the frozen shell but NEVER loaded — only Instrument
+ * Sans, Cormorant Garamond and Pinyon Script are imported — so that stack
+ * silently rendered body copy in the generic `sans-serif` fallback while the
+ * design token `--font-body` asked for Instrument Sans. It was reproduced during
+ * the rebuild to hold pixel parity with the frozen oracle (risk register R25).
  *
- * Keep this block unlayered and keep the layered `@layer base body` rule above
- * it unchanged: the pair mirrors the oracle's structure exactly, so an explicit
- * `.font-body` utility still works on descendants (as it does in the oracle)
- * while body copy inherits the same fallback. The body colour/background are
- * invisible on every current route (the opaque `.theme-canvas` wrapper covers
- * the body element) but are declared here because they are the oracle's
- * computed body style and a future route must not inherit a different one.
- * Restoring Instrument Sans to body copy is a deliberate later product
- * decision, not part of the faithful port.
+ * POST-CUTOVER (2026-12-05, owner-approved): the oracle is no longer the
+ * product, so the declaration was removed. Body copy now renders in the
+ * intended Instrument Sans, which is bundled. This is a deliberate, visible
+ * typography change, so any seeded visual baseline containing body copy must be
+ * re-captured rather than compared against the old fallback metrics.
+ *
+ * The colour/background declarations below stay: they are invisible on every
+ * current route (the opaque `.theme-canvas` wrapper covers the body element)
+ * but keep the body's computed style stable for future routes.
  */
 body {
   color: #fff;
   background-color: #000;
   margin: 0;
   padding: 0;
-  font-family: 'Inter', sans-serif;
   overflow-x: hidden;
 }
 
