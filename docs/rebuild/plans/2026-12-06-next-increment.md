@@ -36,7 +36,7 @@ gate.
 makes header contrast depend only on the theme, never on the page behind it.
 `theme-panel` is untouched for the ten other surfaces that use it.
 
-## 3. Route-wide axe gate (in progress)
+## 3. Route-wide axe gate (done)
 
 **Problem.** `shell-a11y.spec.ts` only ever scanned the 404 shell, which is
 exactly how defect 2 shipped. No public route was covered.
@@ -45,15 +45,29 @@ exactly how defect 2 shipped. No public route was covered.
 `/guestbook`, `/upload`, `/print` and `/people` in both themes at desktop and
 mobile, requiring zero axe violations of any impact.
 
-**False positive found and fixed.** The first run reported
-`page-has-heading-one` on every content route — but `UploadHero`,
-`FilmHero`, `GalleryHeader`, `PrintPage` and `GuestPhotosPage` all render an
-`<h1>`. The gate was scanning the Suspense fallback before the lazy route chunk
-mounted. It now waits for `networkidle` first.
+**Two false-positive sources found and fixed in the gate itself.**
 
-**Known real violations still open:** `/gallery` mobile `color-contrast`
-(9 nodes) plus `heading-order` (1 node), and `/guestbook` mobile
-`color-contrast` (1 node).
+1. It reported `page-has-heading-one` on every content route — but
+   `UploadHero`, `FilmHero`, `GalleryHeader`, `PrintPage` and
+   `GuestPhotosPage` all render an `<h1>`. It was scanning the Suspense
+   fallback before the lazy route chunk mounted. It now waits for real content
+   in `main`. (`networkidle` was tried first and rejected: the app holds
+   persistent connections and never goes idle, so every test burned its full
+   timeout.)
+2. Framer Motion drives inline `opacity` from JS, which
+   `document.getAnimations()` cannot see, so axe measured half-transparent
+   frames and reported impossible colour pairs — a 1.03:1 failure between two
+   near-white colours. The gate now waits for inline opacity and CSS
+   animations to settle.
+
+**Real defects it then found, all fixed.**
+
+| Defect | Cause | Fix |
+|---|---|---|
+| Search input 1.04:1 (dark) | `.theme-input` was a custom utility declared after Tailwind's, so it beat the caller's `text-charcoal-900` | moved to `@layer components` |
+| 5 buttons at 2.1:1 | white/cream text on `bg-gold-500` — the R28 pattern | `text-charcoal-900`, matching the primary variant |
+| Upload-lookup email 1.05:1 (dark) | inherited the dark-theme default on an explicitly white panel | explicit text and placeholder colour |
+| `heading-order` | an `<h3>` rendered before the collection `<h2>` | promoted to `<h2>` |
 
 ## 4. Fail-loud fixture fallbacks (done)
 
@@ -64,15 +78,20 @@ rendered invented guestbook messages on the live archive with no error.
 
 **Change.** `assertLiveDataBoundary` throws outside a test or parity sandbox.
 
-## 5. `download-pack` function test (not started)
+## 5. `download-pack` function test (done)
 
 **Problem.** `rebuild/netlify/functions/download-pack.ts` ships to production
-with no test and was never executed. A bug there breaks every 21–50 photo
-download.
+on the next deploy and had never been executed. A bug there breaks every 21–50
+photo download.
 
-**Plan.** Unit-test the pure parts (URL normalisation, safe filenames, extension
-parsing) and the handler's validation paths with an injected fetch and Supabase
-stub.
+**Change.** Nine tests in `tests/unit/download-pack.test.ts` cover the
+validation paths (405 / 400 / 500 / 502), relative-to-absolute media URL
+normalisation (which the frozen version lacked), `download_url` precedence,
+caption-safe filenames, and partial-failure packing.
+
+**Verified.** `media/Bach+ette/Photos/a.jpg` resolves to the media CDN,
+`/images/couple/austin.png` stays on the site origin, and the returned body is a
+real PKZIP archive.
 
 ## Verification
 
