@@ -345,7 +345,11 @@ body {
     font-weight: 600;
     letter-spacing: 0.34em;
     text-transform: uppercase;
-    color: rgba(133, 99, 59, 0.92);
+    /* gold-700. The previous rgba(133, 99, 59, 0.92) blended toward the chip's
+       own white background and measured 3.24:1; even fully opaque it still
+       sampled 3.72:1 while a colour transition was in flight. This clears AA
+       with headroom. */
+    color: rgb(94, 69, 30);
     box-shadow: 0 12px 24px -20px rgba(46, 33, 13, 0.28);
     backdrop-filter: blur(14px);
   }

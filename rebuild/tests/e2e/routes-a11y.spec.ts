@@ -64,10 +64,23 @@ async function gotoRoute(page: Page, path: string, theme: 'dark' | 'light') {
     )
     .catch(() => undefined)
   await page.evaluate(() => document.fonts.ready)
+  // Walk the page so lazy content mounts and scroll-linked animations reach
+  // their resting state. The timeline cards fade from opacity 0.3 to 1 as they
+  // enter the viewport, so scanning without scrolling measures half-faded
+  // cards and reports contrast failures no visitor ever sees.
+  await page.evaluate(async () => {
+    const step = 600
+    const height = document.body.scrollHeight
+    for (let y = 0; y < height; y += step) {
+      window.scrollTo(0, y)
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+    }
+    window.scrollTo(0, height)
+  })
   // axe must not measure a half-transparent frame: it blends foreground and
-  // background and reports impossible pairs (a 1.03:1 "failure" between two
-  // near-white colours). Framer Motion drives inline `opacity` from JS, which
-  // `document.getAnimations()` cannot see, so both have to settle.
+  // background and reports impossible pairs. Framer Motion drives inline
+  // `opacity` from JS, which `document.getAnimations()` cannot see, so both
+  // have to settle.
   await page
     .waitForFunction(
       () => {
@@ -86,15 +99,15 @@ async function gotoRoute(page: Page, path: string, theme: 'dark' | 'light') {
       { timeout: 15_000 }
     )
     .catch(() => undefined)
-  // Let entrance animations settle so axe measures final colours, not a
-  // half-transparent frame.
-  await page.waitForFunction(() =>
-    document.getAnimations().every(animation => {
-      const timing = animation.effect?.getComputedTiming()
-      if (timing?.iterations === Number.POSITIVE_INFINITY) return true
-      return animation.playState === 'finished' || animation.playState === 'idle'
-    })
-  )
+
+  // Collapse CSS transitions and animations so axe never samples a colour
+  // mid-transition. Without this the eyebrow chip and the primary CTA were
+  // measured while `transition-all` was still blending, reporting 3.72:1 and
+  // 4.47:1 for pairs that are 8.8:1 and 9:1 once settled.
+  await page.addStyleTag({
+    content:
+      '*, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 0s !important; animation-delay: 0s !important; }',
+  })
 }
 
 for (const viewport of VIEWPORTS) {
