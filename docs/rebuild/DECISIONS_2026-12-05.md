@@ -14,7 +14,10 @@ writes, no deploy, no push.
 
 ## Agent decisions
 
-### D-1 — Legacy `src/` was left unmodified (deliberate)
+### D-1 — Legacy `src/` was left unmodified (deliberate, owner-ratified)
+
+The owner confirmed this on 2026-12-05 after the program landed: **leave legacy as-is**.
+The rationale below is therefore settled and should not be re-litigated.
 
 The owner authorised unfreezing legacy, but the legacy app has not been deployed since the
 2026-11-10 cutover, and its rollback path is an immutable Netlify deploy
