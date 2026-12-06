@@ -59,7 +59,25 @@ export function initErrorTracking(): void {
     // Reading VITE_APP_VERSION here would let a stale static env value win.
     release: __APP_VERSION__ || 'development',
     enabled: import.meta.env.PROD,
-    sendDefaultPii: false,
+    // v11 removed `sendDefaultPii` in favour of `dataCollection`. This is a
+    // behaviour change, not a rename: an unset `dataCollection` collects
+    // everything (user info, cookies, headers, bodies, DB query data, genAI
+    // input/output), whereas v10's unset `sendDefaultPii` was restrictive.
+    // So the old `sendDefaultPii: false` baseline is restated explicitly here —
+    // dropping the option would silently start sending guest PII.
+    dataCollection: {
+      userInfo: false,
+      cookies: false,
+      httpHeaders: {
+        request: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
+        response: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
+      },
+      httpBodies: [],
+      urlQueryParams: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
+      genAI: { inputs: false, outputs: false },
+      databaseQueryData: false,
+      graphQL: { document: false, variables: false },
+    },
 
     // Performance monitoring (optional)
     tracesSampleRate: import.meta.env.PROD ? 0.1 : 1.0,
