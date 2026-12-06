@@ -164,7 +164,7 @@
     "babel-plugin-react-compiler": "^1.0.0",
     "chrome-launcher": "^1.2.2",
     "csso": "^5.0.5",
-    "dotenv": "17.4.2",
+    "dotenv": "18.0.10",
     "esbuild": "^0.28.2",
     "eslint": "^10.15.0",
     "eslint-config-prettier": "^10.1.8",
