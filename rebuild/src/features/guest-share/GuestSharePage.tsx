@@ -25,6 +25,7 @@ import type { PhotoViewerEngagement } from '@/features/photo-viewer'
 import { copyAlbumLink, createBrowserClipboardAdapter, type ClipboardAdapter } from './clipboard'
 import { COPY_FEEDBACK_MS, GUEST_SHARE_COPY } from './constants'
 import { useGuestShareAlbum } from './data'
+import { downloadAlbumPhoto, downloadGuestAlbum } from './downloadAlbum'
 import { GuestShareIdentityHeader } from './GuestShareIdentityHeader'
 import { GuestShareLightboxSlot } from './GuestShareLightboxSlot'
 import { GuestShareNotesPanel, GuestSharePhotosPanel } from './GuestSharePanels'
@@ -77,6 +78,10 @@ export function GuestSharePage({
 
   const [copied, setCopied] = useState(false)
   const [liveMessage, setLiveMessage] = useState('')
+  const [downloadingId, setDownloadingId] = useState<string | null>(null)
+  const [albumDownload, setAlbumDownload] = useState<{ percent: number; status: string } | null>(
+    null
+  )
   const [openPhoto, setOpenPhoto] = useState<{ albumKey: string; index: number } | null>(null)
 
   // Derive the open lightbox index from the album identity so a token/album
@@ -125,6 +130,44 @@ export function GuestSharePage({
     [isSubmittingComment, onSubmitComment, onToggleLike]
   )
 
+  const handleDownloadPhoto = useCallback(
+    async (photoId: string) => {
+      const photo = photos.find(candidate => candidate.id === photoId)
+      if (!photo) return
+      setDownloadingId(photoId)
+      try {
+        await downloadAlbumPhoto(photo)
+      } catch {
+        setLiveMessage('That photo could not be downloaded. Please try again.')
+        onNotify?.('That photo could not be downloaded. Please try again.', 'warning')
+      } finally {
+        setDownloadingId(null)
+      }
+    },
+    [onNotify, photos]
+  )
+
+  const handleDownloadAlbum = useCallback(async () => {
+    setAlbumDownload({ percent: 0, status: 'Preparing your album...' })
+    try {
+      const result = await downloadGuestAlbum(photos, {
+        onProgress: (percent, status) => setAlbumDownload({ percent, status }),
+      })
+      const message =
+        result.failed > 0
+          ? `Downloaded ${result.delivered} photo${result.delivered === 1 ? '' : 's'}; ${result.failed} could not be fetched.`
+          : `Downloaded ${result.delivered} photo${result.delivered === 1 ? '' : 's'}.`
+      setLiveMessage(message)
+      onNotify?.(message, result.failed > 0 ? 'warning' : 'success')
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Download failed'
+      setLiveMessage(message)
+      onNotify?.(message, 'warning')
+    } finally {
+      setAlbumDownload(null)
+    }
+  }, [onNotify, photos])
+
   if (status === 'loading') return <GuestShareLoadingState />
   if (errorKind) return <GuestShareErrorState kind={errorKind} onRetry={retry} />
 
@@ -138,6 +181,20 @@ export function GuestSharePage({
           copied={copied}
           onCopy={handleCopy}
         />
+
+        {photoCount > 0 && (
+          <div className='mb-6 flex flex-wrap items-center gap-3'>
+            <button
+              type='button'
+              data-testid='guest-album-download'
+              onClick={() => void handleDownloadAlbum()}
+              disabled={albumDownload !== null}
+              className='inline-flex min-h-11 items-center justify-center rounded-full bg-gold-500 px-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-charcoal-900 transition hover:bg-gold-400 disabled:pointer-events-none disabled:opacity-50'
+            >
+              {albumDownload ? albumDownload.status : `Download all ${photoCount} photos`}
+            </button>
+          </div>
+        )}
 
         <GuestShareTabs
           activeTab={activeTab}
@@ -164,6 +221,8 @@ export function GuestSharePage({
         initialIndex={activePhotoIndex ?? 0}
         onClose={() => setOpenPhoto(null)}
         engagement={engagement}
+        onDownload={photoId => void handleDownloadPhoto(photoId)}
+        isDownloading={downloadingId !== null}
       />
 
       <div role='status' aria-live='polite' className='sr-only'>

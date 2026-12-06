@@ -1,10 +1,2876 @@
 {
   "schemaVersion": 1,
   "config": {
-    "widths": [320, 480, 640, 768, 1024, 1280, 1600, 1920],
-    "formats": ["avif", "webp", "jpg"],
-    "quality": { "avif": 55, "webp": 80, "jpg": 82 },
+    "widths": [
+      320,
+      480,
+      640,
+      768,
+      1024,
+      1280,
+      1600,
+      1920
+    ],
+    "formats": [
+      "avif",
+      "webp",
+      "jpg"
+    ],
+    "quality": {
+      "avif": 55,
+      "webp": 80,
+      "jpg": 82
+    },
     "generator": "scripts/media-optimize.mjs"
   },
-  "images": {}
+  "images": {
+    "/images/couple/495660452_23961794676737340_6440789571967380360_n.webp": {
+      "source": "/images/couple/495660452_23961794676737340_6440789571967380360_n.webp",
+      "width": 1281,
+      "height": 1921,
+      "aspectRatio": 0.6668,
+      "dominantColor": "#f8f8f8",
+      "sourceSha256": "ad64f0fe7a8e0f6a936a9799f0ffb18bcae04d156c699ae03cda38cc873fd8f5",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-320.avif",
+            "bytes": 17537,
+            "sha256": "c3daf402a139e322a0f46e35fd625b3602131eba624a7fe2eb10eec4a4a2c13d"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-320.webp",
+            "bytes": 28006,
+            "sha256": "f1c86c4ac0225240fd564c6e78f891bc7270c10acab41077a5db0387a236e6d0"
+          },
+          "jpg": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-320.jpg",
+            "bytes": 28997,
+            "sha256": "1fc831ae2c67b73fdc30ea087072c6367580c1dcedacb75f94c543753ccd01b0"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-480.avif",
+            "bytes": 34104,
+            "sha256": "3e0e86b143f729a32155cb3f63f189869612bdcb11af39c9aeed29fc340f514c"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-480.webp",
+            "bytes": 53348,
+            "sha256": "a9e64b9e2dd364aaf70ef765a03d10754edaa0e1817193a3ac155b7ac5c05420"
+          },
+          "jpg": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-480.jpg",
+            "bytes": 58066,
+            "sha256": "79f4bb30ef6ea98d042c897ee6273c2ba983644211038b650f4352ceae7c8f64"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-640.avif",
+            "bytes": 54585,
+            "sha256": "ce512213ea65b816f11829cba3b93833d68a0291c0e0c6ba61ef819eeae5d560"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-640.webp",
+            "bytes": 84370,
+            "sha256": "6865054575d83dedbabc8f773f9816c758a89cd8905e70f938cc140b51fcc892"
+          },
+          "jpg": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-640.jpg",
+            "bytes": 93825,
+            "sha256": "5927ff046d399e7b1b6ed575af7609b6e462495581057f5114ddff24cb31663f"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-768.avif",
+            "bytes": 70950,
+            "sha256": "768747902e641045a49dc3b3b9fc6d86c3a18090aaeb7811ca14e5df943dcfec"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-768.webp",
+            "bytes": 110296,
+            "sha256": "6dc14e143ec62fb80eae4ff76bced45fb97ee2f738bfb5a6d66bd30407193063"
+          },
+          "jpg": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-768.jpg",
+            "bytes": 127063,
+            "sha256": "62048125e9376541792c14a2a445f5ed6f3fb888b51ed731eaf69572d86dfb89"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-1024.avif",
+            "bytes": 99605,
+            "sha256": "45a64441f21884ff9b2f08dd3ed107c3d60c0f56086086ca48616e9a4ec13c32"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-1024.webp",
+            "bytes": 148014,
+            "sha256": "aa9df5775be541851c67dfd48f0da417c068d183a9d302dcebd6be9191f35277"
+          },
+          "jpg": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-1024.jpg",
+            "bytes": 188768,
+            "sha256": "736028a42158b0146a7c7f1dc7fad0c2b5177895d841791cbad40e5ce4610ad2"
+          }
+        },
+        "1280": {
+          "avif": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-1280.avif",
+            "bytes": 134455,
+            "sha256": "4bbee1cbea9092eeee6f104a310bd98455045fd7525e1767b5401d127821e12d"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-1280.webp",
+            "bytes": 201266,
+            "sha256": "d7462fe273d6467917fba0081fc32a617533a4e842f120ed39813ca73e38e558"
+          },
+          "jpg": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-1280.jpg",
+            "bytes": 263555,
+            "sha256": "faa6679195299d7522ee7aada535c492bbb413fa90a2e2b2b2ca9be0a78d63fa"
+          }
+        },
+        "1281": {
+          "avif": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-1281.avif",
+            "bytes": 149131,
+            "sha256": "406f0d9827333a800e9718e4fc332d9a0e8086efe69f9afaf4991416b5382bce"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-1281.webp",
+            "bytes": 209134,
+            "sha256": "8349be45340380e848b12c1aad8361a23fbda335a489163ae74dd82b37e2d270"
+          },
+          "jpg": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-1281.jpg",
+            "bytes": 271473,
+            "sha256": "7641a1f697db396a032c5e3c182c3aac16386fef58cfa42021d3149aa4982456"
+          }
+        }
+      }
+    },
+    "/images/couple/496093297_9839735762736111_2592755804783153377_n.webp": {
+      "source": "/images/couple/496093297_9839735762736111_2592755804783153377_n.webp",
+      "width": 1365,
+      "height": 2048,
+      "aspectRatio": 0.6665,
+      "dominantColor": "#f8f8f8",
+      "sourceSha256": "c189c7320dc63d87d737996a5fe3970ccdd4e1f3a0c770ebb1d93ab061e1ce9d",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-320.avif",
+            "bytes": 20266,
+            "sha256": "f8302e0774ecdb031bde367391176d7f247508d51b3edbcc869e86aee050c005"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-320.webp",
+            "bytes": 32898,
+            "sha256": "ea6f02bb1655c0b1cca855b0b7187a5713ca4aa3d90e1a9d030ab5fc63fa3871"
+          },
+          "jpg": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-320.jpg",
+            "bytes": 32317,
+            "sha256": "864a6af809e1fc5956bc11f6038b8bd1327b022d931664df7a5c66e241374819"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-480.avif",
+            "bytes": 40231,
+            "sha256": "a63256831595e87cf9766e0f825d58743a9e4ed9c97fcd6cb4c51ab31e4ed790"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-480.webp",
+            "bytes": 65482,
+            "sha256": "e4f0051fdde1edb7f8b565e3ab59d7e201ffdee0b14c55376a3cf46214bb3ec1"
+          },
+          "jpg": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-480.jpg",
+            "bytes": 66636,
+            "sha256": "b0c1d40e38654b37a5c9d053ee85f8d11dc90272ad70ced48bf155808542cdf2"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-640.avif",
+            "bytes": 64181,
+            "sha256": "2ea957778dd69df0c01c093d2a90f11b6f4d5af0e363b9b76a923e47d990debc"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-640.webp",
+            "bytes": 102932,
+            "sha256": "3fe311b54f1ae8deb25444823daa4a238769a21ff1a4ecc188dcb6a3cd3594e9"
+          },
+          "jpg": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-640.jpg",
+            "bytes": 109790,
+            "sha256": "7ae67f822b7d7cf2ae0b00f01b02803e923e6299a2c12d227da873816152c295"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-768.avif",
+            "bytes": 84759,
+            "sha256": "af6493afa58191c8a528d38b9192c8cad39393cd5fa2cca7d1566980b9a1ab38"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-768.webp",
+            "bytes": 136730,
+            "sha256": "4dd572e274eb7498b7b64fb2d0d0c4a5bd1894182db8a609e21799510ac1ae58"
+          },
+          "jpg": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-768.jpg",
+            "bytes": 149433,
+            "sha256": "4563932192fcd571e5f5073fe18d947d094d36bfcd8cb620cba738e986534b01"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-1024.avif",
+            "bytes": 124459,
+            "sha256": "a562a7c2dff958c8978439c84309b9f3fbe8e73fa8c7e5af00dc6126f8de71af"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-1024.webp",
+            "bytes": 195568,
+            "sha256": "1a1dce25f24ca76064f5244f2fe4eaccdc70213c02179902d5b3e70b157fe4f8"
+          },
+          "jpg": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-1024.jpg",
+            "bytes": 229408,
+            "sha256": "e7fc889785900043044fbfe7706b6b62a85de8549d29be0790f3f5ac5ae257c4"
+          }
+        },
+        "1280": {
+          "avif": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-1280.avif",
+            "bytes": 164798,
+            "sha256": "5907ba7963acdeee9ac3b150231e758be2735d7afd8aff469713391fd572a7c6"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-1280.webp",
+            "bytes": 255250,
+            "sha256": "07f8e5209f16820903eb82e8142a3b105c559168f02a6120ee2b06587e7e5637"
+          },
+          "jpg": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-1280.jpg",
+            "bytes": 317680,
+            "sha256": "aeb92846b0aab87fb45905fa07bcf382dfdf3e2294072bd746cb99655b85bde5"
+          }
+        },
+        "1365": {
+          "avif": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-1365.avif",
+            "bytes": 209898,
+            "sha256": "5bc85de2719d929f06dd3c02a2a7c84082baf56ddff8c7b4a27659aa2ca46557"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-1365.webp",
+            "bytes": 270992,
+            "sha256": "515519668acbf963b086058dad2ecaa6f97baa93e9d16545e3348cbcc2cb7ceb"
+          },
+          "jpg": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-1365.jpg",
+            "bytes": 374406,
+            "sha256": "73512c060396e5e179a5b189ee40ac8ced38034495bd2c8dea5a39b5929418fc"
+          }
+        }
+      }
+    },
+    "/images/couple/austin.png": {
+      "source": "/images/couple/austin.png",
+      "width": 6863,
+      "height": 10292,
+      "aspectRatio": 0.6668,
+      "dominantColor": "#f8f8f8",
+      "sourceSha256": "6adcb49ea39d6f04b659880e688072384f2e6b675d6f2141ec06fb653989f2f5",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-png-320.avif",
+            "bytes": 11211,
+            "sha256": "bb7732ceaf56bd2ec34f2461f650f5f1f50c058bb98d0fe25a90b511da661796"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-png-320.webp",
+            "bytes": 16870,
+            "sha256": "b57a5ad47094ba8daf8ea91466b219a764ea979dc6656b5d610bfad01551e84b"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-png-480.avif",
+            "bytes": 19122,
+            "sha256": "0ad4ec65dc2ba3ceee6cec0b996e6cd1a85c63353dcf0f3a0788288e80ea733b"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-png-480.webp",
+            "bytes": 26352,
+            "sha256": "845b6d75c230e2dad7c292d27d39a0a6b3fa32d9c7eb1b29d869c09fc2042ff5"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-png-640.avif",
+            "bytes": 26175,
+            "sha256": "4b4dd09f966f5991130e36abe972e4a4776cdb2e8732f6d553e7c23caedafbea"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-png-640.webp",
+            "bytes": 36774,
+            "sha256": "900ac5b7b16318f59a51a5f98c391c35e1814e2b0fceae04632fb39e4d604d60"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-png-768.avif",
+            "bytes": 32796,
+            "sha256": "f1de505c0396818a04ebf01220580de6acf9f1c4be6bb53a07e8c557d6a4bfac"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-png-768.webp",
+            "bytes": 45194,
+            "sha256": "ea5a78f3dd8d89f51de6d369ac8f8b31402d783106fdb5260aa9d170f1e42490"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-png-1024.avif",
+            "bytes": 44519,
+            "sha256": "93fc355ed9d71ff5aebbf2bd81f40ccd2662c901cc7806e5b2d4aa39a44a86a6"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-png-1024.webp",
+            "bytes": 61456,
+            "sha256": "6a5a89237d5ed70a893e6b25111c853390df68a4a87522b1c9011fe54b29af00"
+          }
+        },
+        "1280": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-png-1280.avif",
+            "bytes": 56243,
+            "sha256": "5f3419d529d3fe4c011ea09e9054d3c32b590678c17672866aa35cccdce45041"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-png-1280.webp",
+            "bytes": 79394,
+            "sha256": "4493aa6561fd9e75d3039409044e656ef3cfec7be38eeaa629e586697e3ad355"
+          }
+        },
+        "1600": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-png-1600.avif",
+            "bytes": 70970,
+            "sha256": "b2a0071e768e50c0a68316e59c82621ceb9da6498d1f8b3830810e3f3f2c6d5e"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-png-1600.webp",
+            "bytes": 101754,
+            "sha256": "7c49b766978cd5460ede067c530d809e472f5aea20ce655364e0729ba33cb12b"
+          }
+        },
+        "1920": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-png-1920.avif",
+            "bytes": 85946,
+            "sha256": "5a6f60fb8843bd74c95e9041ed86a5bb9217889093e680c79450ce0b44141974"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-png-1920.webp",
+            "bytes": 126132,
+            "sha256": "698cffff382345f9ffce5dd8f7e1b97c33b407df1ef079c33308853cd6bd7ea4"
+          }
+        }
+      }
+    },
+    "/images/couple/austin.webp": {
+      "source": "/images/couple/austin.webp",
+      "width": 6863,
+      "height": 10292,
+      "aspectRatio": 0.6668,
+      "dominantColor": "#f8f8f8",
+      "sourceSha256": "e5fb8d73f7936b5bf9cf6ff945824d114e713db9ca0b64763b8e81cc1e0389ff",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-webp-320.avif",
+            "bytes": 9110,
+            "sha256": "3f895b557ac7d74fed38a0693aa18f5c9088216eb16c50aae35943c3315b85d0"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-webp-320.webp",
+            "bytes": 12934,
+            "sha256": "5216000ae735a490df0359227ecd664881c60192bfbba68e4b84d2cad24d3863"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-webp-480.avif",
+            "bytes": 15726,
+            "sha256": "735a80afe8d3f3a8b7e37083b506e8896d74a2d3d941869a5c81e601c1f8e875"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-webp-480.webp",
+            "bytes": 21680,
+            "sha256": "a23840935ee2281acca860d89aa17687a68bb16cfdcfe85429f15f3234625bbe"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-webp-640.avif",
+            "bytes": 21953,
+            "sha256": "db09acd54cd9f9ad306e048b46427cc309981a73b3eb85500f21b6270e46a9b0"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-webp-640.webp",
+            "bytes": 29258,
+            "sha256": "8dc15c69329e14898be8b1fa7d547dfba4242af2de419a1a2d5498c63db53ec5"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-webp-768.avif",
+            "bytes": 26980,
+            "sha256": "18b8e47c187adf4e5901aced2b905f8672a50f7ea00268bcab7dfa602cdc0750"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-webp-768.webp",
+            "bytes": 36684,
+            "sha256": "1cb93d1a6ee2bccd2d9cded425bde33e66c642af4614983c4caa10c7d3aec669"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-webp-1024.avif",
+            "bytes": 37089,
+            "sha256": "297bad6c20387adfc538343eaf79d00895bc44971c58c9bc21f0a31c89971394"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-webp-1024.webp",
+            "bytes": 49952,
+            "sha256": "945e7f21ded93dae84b0dc55e7c255b049aee150590de25f5fd006da4fa69191"
+          }
+        },
+        "1280": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-webp-1280.avif",
+            "bytes": 47244,
+            "sha256": "291057586ad0d3ab800e12a8d06cde115fe91f6a3db38a3031ed0af4cefc676d"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-webp-1280.webp",
+            "bytes": 65514,
+            "sha256": "e51a4d53ac5a7cea872cad79346748592c62381b0999d3fea94239d2752097b1"
+          }
+        },
+        "1600": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-webp-1600.avif",
+            "bytes": 60279,
+            "sha256": "e26e32f4417f2089f2b87d71301a5020a551fc7cc22282368b4bdfed6d827163"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-webp-1600.webp",
+            "bytes": 85218,
+            "sha256": "0caa7f0f2f3bc863a0c681e0ab126a2be28a80f774c924d0f171b31523a37ce5"
+          }
+        },
+        "1920": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-webp-1920.avif",
+            "bytes": 73289,
+            "sha256": "2d862568539e5a237172301086de703175c7ff8842390a0746add9dc02f88692"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-webp-1920.webp",
+            "bytes": 106026,
+            "sha256": "5966a6ea1478accc0e564d75163bfc61339abfda19eef29b3dbb4a8a4b07913d"
+          }
+        }
+      }
+    },
+    "/images/couple/jordyn.png": {
+      "source": "/images/couple/jordyn.png",
+      "width": 6863,
+      "height": 10292,
+      "aspectRatio": 0.6668,
+      "dominantColor": "#f8f8f8",
+      "sourceSha256": "df8d47bd706ab4621d6db6bea793a182edfa37d28e41c3bfc8c484f3428f24da",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-png-320.avif",
+            "bytes": 12292,
+            "sha256": "efb6befeedc48d17a657c73a07df8f22b5f3814b02b56db839ceaaa3adf18e4b"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-png-320.webp",
+            "bytes": 18062,
+            "sha256": "19b492ac024d5ce21170e61e5b0443d9234f26b88c74497f679506cc8ec180b8"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-png-480.avif",
+            "bytes": 20930,
+            "sha256": "8fea46916e118d0f73e6caa246d73d77d2b4afd3bf0583f970c6dc074e837a1d"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-png-480.webp",
+            "bytes": 29324,
+            "sha256": "4d7725cd4ba0dc6bb760f2a5c871987143fd38c584391b1c9476478586e09c9f"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-png-640.avif",
+            "bytes": 29436,
+            "sha256": "61c3c7f6a10b71781c8bde8a7d65ee2d1f9fa78b5ea36a359e76ac01f9391ede"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-png-640.webp",
+            "bytes": 41570,
+            "sha256": "f8d3466a3c2c69eece63d0c105981262d265c435fa90ef8a782fb56a7cd42378"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-png-768.avif",
+            "bytes": 36834,
+            "sha256": "7e11885f7ed57cbfbbcc5b2851ce5f20cf744d4d87fb9e89278e7133b646780f"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-png-768.webp",
+            "bytes": 50108,
+            "sha256": "2ff3d0d935e44db569983459a408b5775eddfdb2486d6507f29e5680ae91bd82"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-png-1024.avif",
+            "bytes": 50346,
+            "sha256": "a6b697b698740da862429ec278c43909445831a8a8b29a3bec99e11d2d075c88"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-png-1024.webp",
+            "bytes": 68306,
+            "sha256": "ec604c9dc137bd9fff19ac772e66d8bb2abf0c3135868e7370ae636f8ab8808d"
+          }
+        },
+        "1280": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-png-1280.avif",
+            "bytes": 63896,
+            "sha256": "94ea06ce24e1bede2e13f86238bb52dab598668c11f01f3117c89d46f787c546"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-png-1280.webp",
+            "bytes": 88028,
+            "sha256": "82351295672280661cfcaae9a39629d8e13256ec31c5b0f68101463b11c1051e"
+          }
+        },
+        "1600": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-png-1600.avif",
+            "bytes": 79927,
+            "sha256": "41e6cd03ac10a226ec124c38e11f81f4857bead526e9e54167d817b961716b80"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-png-1600.webp",
+            "bytes": 112052,
+            "sha256": "86cbc4285aca460cafa28b5da3dbf25703ad06eed48948c31f4d8a4324637966"
+          }
+        },
+        "1920": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-png-1920.avif",
+            "bytes": 96623,
+            "sha256": "2ce4c8d79b6ee10610a44ffd044eb58dc165bd9fcbb716ca83c7f72610303a7d"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-png-1920.webp",
+            "bytes": 138800,
+            "sha256": "d64a3440cda1418132bcc937f497fe99e42453839ccfe788c0b28e7cb9980086"
+          }
+        }
+      }
+    },
+    "/images/couple/jordyn.webp": {
+      "source": "/images/couple/jordyn.webp",
+      "width": 6863,
+      "height": 10292,
+      "aspectRatio": 0.6668,
+      "dominantColor": "#f8f8f8",
+      "sourceSha256": "055e1f06580f7de14494eeb3f794414e89d95899b7e712d6a67e11699b225b10",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-webp-320.avif",
+            "bytes": 10142,
+            "sha256": "fb849ba5f8cd7b31cfcb121cbfb8d929152043e411c2d0ac6b248a0184895277"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-webp-320.webp",
+            "bytes": 14182,
+            "sha256": "9fef3b4667eb0ae8a4e407baddb80d37beece41922a684f352faac341f266bfe"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-webp-480.avif",
+            "bytes": 17380,
+            "sha256": "bd6361a0f261e989cbee732b715a6d1d39207be48b59ff16e48b68050dd68980"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-webp-480.webp",
+            "bytes": 23412,
+            "sha256": "e1ce461632905350186d0160206dde61d8825d0acab7ec58a0c59a28184235c6"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-webp-640.avif",
+            "bytes": 24911,
+            "sha256": "59ddf4fcc92a2dd65599934a4becb97d21f17b1600aee626f12c53263713c792"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-webp-640.webp",
+            "bytes": 33488,
+            "sha256": "3eb352d98162abfaaacb5528afcda963404b50353c2813e1ef25e10a473d7102"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-webp-768.avif",
+            "bytes": 30716,
+            "sha256": "e85a11634271e2b6d0013e9c6ecd06cbb173f81d12a6513bd61637cde84e3db9"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-webp-768.webp",
+            "bytes": 40458,
+            "sha256": "c289f22e22d3033cdb8b38a42393f7f1adb4f64a7d72d9ba5716ae361051d637"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-webp-1024.avif",
+            "bytes": 42231,
+            "sha256": "be2dc02f2e5c7ade9be54d03e0a0cac286f62cee8e0dca9e99a5b87bc3b5cf50"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-webp-1024.webp",
+            "bytes": 55950,
+            "sha256": "32339244cbb823848f9731f5191a69e4b569ccb5658b9b1b8d38559a78fb0e27"
+          }
+        },
+        "1280": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-webp-1280.avif",
+            "bytes": 54043,
+            "sha256": "c205f2a9bc817465b4708146f8fb6a94ad129260c90c76237099a8ffe2fb618e"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-webp-1280.webp",
+            "bytes": 72944,
+            "sha256": "0b23ae7c52ccd158796e4fefb515343e3e158a0875551f081f59879d0aaa310f"
+          }
+        },
+        "1600": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-webp-1600.avif",
+            "bytes": 68595,
+            "sha256": "827801aca7140f2761e47b07938a676eb46d4a12cff49281262e391f8c9c7f97"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-webp-1600.webp",
+            "bytes": 94502,
+            "sha256": "d7fd6e5ed2c9355554a7b98124b05a9ff365df7b9063475c4cd8731647fd5797"
+          }
+        },
+        "1920": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-webp-1920.avif",
+            "bytes": 82878,
+            "sha256": "b99347c4d4edb21bfd7fc42f2b1fe4acfc18fb978d52d4c83d25319165e0cdbf"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-webp-1920.webp",
+            "bytes": 117326,
+            "sha256": "a12b75a3560b5a1af8f8a5956b9b00c05dd9b422f4822b1cf925103efddb9849"
+          }
+        }
+      }
+    },
+    "/images/film/main-film-poster.png": {
+      "source": "/images/film/main-film-poster.png",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": 1.7778,
+      "dominantColor": "#b89888",
+      "sourceSha256": "6a97d76d0c367beee509f7814c05bf22bc2b3c43a89804695098b57c5f86a0a8",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/film/main-film-poster-png-320.avif",
+            "bytes": 6050,
+            "sha256": "c68df688afab86906cd39bba369594b02f0bae851456cc36d762741219f97c4c"
+          },
+          "webp": {
+            "path": "/images/optimized/film/main-film-poster-png-320.webp",
+            "bytes": 8626,
+            "sha256": "0895be88e578944801c53ca51c78f0dc8dcaa58468ffeae7cd71914237fba4bd"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/film/main-film-poster-png-480.avif",
+            "bytes": 10059,
+            "sha256": "97a3c614c0a6396ddcb61cd5f1a77e256514d61025dfa9f068ffdc3e77a7e6ab"
+          },
+          "webp": {
+            "path": "/images/optimized/film/main-film-poster-png-480.webp",
+            "bytes": 14478,
+            "sha256": "02eae85e186f08f0d823dd337cde6486494ff704179a90dab4e0a78767ebe0ed"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/film/main-film-poster-png-640.avif",
+            "bytes": 14548,
+            "sha256": "b746cd67b37f0fa8f69442efaf2a1d9ee05ba36ba41a5482be0545c018d1efae"
+          },
+          "webp": {
+            "path": "/images/optimized/film/main-film-poster-png-640.webp",
+            "bytes": 21810,
+            "sha256": "097ba987619f1f2b1180ee7ddf4ad7d4eb45efec8569412c95cba4fde83baa65"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/film/main-film-poster-png-768.avif",
+            "bytes": 19201,
+            "sha256": "fea2d914a89ec59065297dec476b677ffad24181a90a32868b69adb6f6acb7f5"
+          },
+          "webp": {
+            "path": "/images/optimized/film/main-film-poster-png-768.webp",
+            "bytes": 27638,
+            "sha256": "62010ff52bff236f2aa704c2abb2587637ec9de902567e55c3e266e2e16d9825"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/film/main-film-poster-png-1024.avif",
+            "bytes": 28949,
+            "sha256": "cb62b50366735d8cfa91d545f8c9229be4f058c9f3f48c6afe283ef3ee2a2fe2"
+          },
+          "webp": {
+            "path": "/images/optimized/film/main-film-poster-png-1024.webp",
+            "bytes": 42302,
+            "sha256": "a6dba75f55aa05cc670fd2b48f36341abc63bbb5b537ae738d20281d888570c2"
+          }
+        },
+        "1280": {
+          "avif": {
+            "path": "/images/optimized/film/main-film-poster-png-1280.avif",
+            "bytes": 39482,
+            "sha256": "e82cddb68ca9cf04465d9a0f24bcd508baf0bb2215816cfdedd7412fcf471a49"
+          },
+          "webp": {
+            "path": "/images/optimized/film/main-film-poster-png-1280.webp",
+            "bytes": 57422,
+            "sha256": "c423703924824476b586abe8527eb32d0988ff887ddc822b26769bf68b4d9223"
+          }
+        },
+        "1600": {
+          "avif": {
+            "path": "/images/optimized/film/main-film-poster-png-1600.avif",
+            "bytes": 52795,
+            "sha256": "a71699a6ce7090eb22dd21add129268b33195d780ba1dfb289430bb921e854b0"
+          },
+          "webp": {
+            "path": "/images/optimized/film/main-film-poster-png-1600.webp",
+            "bytes": 75524,
+            "sha256": "431a6ed34a996e2acda8d10280c8ebebdacc01c9b41481cecef61cdec40684ae"
+          }
+        },
+        "1920": {
+          "avif": {
+            "path": "/images/optimized/film/main-film-poster-png-1920.avif",
+            "bytes": 66761,
+            "sha256": "b16490fc3a596b8aee7a9ec30de7a74f44fac4dce34b4d4670dfccfc98504f95"
+          },
+          "webp": {
+            "path": "/images/optimized/film/main-film-poster-png-1920.webp",
+            "bytes": 93942,
+            "sha256": "863a73435f376249f6cfd130c33330a20f4e7a2941ab80272fc0497f784867ff"
+          }
+        }
+      }
+    },
+    "/images/home/intro-video-poster.png": {
+      "source": "/images/home/intro-video-poster.png",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": 1.7778,
+      "dominantColor": "#080808",
+      "sourceSha256": "29c72b773a50473e6ee1ec9a77d1d8e1e9b063dcd87828066abce243eb19da1b",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/home/intro-video-poster-png-320.avif",
+            "bytes": 2969,
+            "sha256": "5a6e8a2749d2dd52a04fde78ce072c6adefc56efe6e8df27a97e292fa5f5eb86"
+          },
+          "webp": {
+            "path": "/images/optimized/home/intro-video-poster-png-320.webp",
+            "bytes": 3494,
+            "sha256": "5af088945c5d17a05f598fd36f36da242b16549a386e985579a641f974e02558"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/home/intro-video-poster-png-480.avif",
+            "bytes": 4686,
+            "sha256": "abb61a613677723d19ca5be7b5c3b4f877a70c1ee874acc5e38f87f963fa00c2"
+          },
+          "webp": {
+            "path": "/images/optimized/home/intro-video-poster-png-480.webp",
+            "bytes": 5776,
+            "sha256": "53b0ea5ab656af80ae543e311a67f59d77cba10aa0dfcaf5238e5e2fa74a4744"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/home/intro-video-poster-png-640.avif",
+            "bytes": 6241,
+            "sha256": "5b0790a62208a8dea1c979519903581d2276c589f266f53be8c3a70df66c8b11"
+          },
+          "webp": {
+            "path": "/images/optimized/home/intro-video-poster-png-640.webp",
+            "bytes": 8568,
+            "sha256": "3eb50b59911061d75f9103ec4e691ef08e2c62a3ea2e57eb516235923a19da37"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/home/intro-video-poster-png-768.avif",
+            "bytes": 7417,
+            "sha256": "2bf30863e9911116743d8082a9bd50c08e1488bc0f6e1133e709b539d62ae4b6"
+          },
+          "webp": {
+            "path": "/images/optimized/home/intro-video-poster-png-768.webp",
+            "bytes": 10780,
+            "sha256": "3134ed5388abc3ead682fa0bdbadf406065ec8f9d61f47da6ab9f66270c74736"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/home/intro-video-poster-png-1024.avif",
+            "bytes": 9905,
+            "sha256": "0c25a751713897efc953ada6cbe053149bb38108c174bce510be529d652276cb"
+          },
+          "webp": {
+            "path": "/images/optimized/home/intro-video-poster-png-1024.webp",
+            "bytes": 15438,
+            "sha256": "3c059ea9d209150a6e236878c84777ae1daac2fbd6f868a91fcef0859ebc31b4"
+          }
+        },
+        "1280": {
+          "avif": {
+            "path": "/images/optimized/home/intro-video-poster-png-1280.avif",
+            "bytes": 12126,
+            "sha256": "52cbef1fcf0822411c218b39ce63682ce9f7fb9d52413e7b11d19a4a1ceb59c2"
+          },
+          "webp": {
+            "path": "/images/optimized/home/intro-video-poster-png-1280.webp",
+            "bytes": 20466,
+            "sha256": "082efecf0bce98a6c21f91e3abdbeaf1e86ae45a867480fb121324a6d873bdc5"
+          }
+        },
+        "1600": {
+          "avif": {
+            "path": "/images/optimized/home/intro-video-poster-png-1600.avif",
+            "bytes": 15267,
+            "sha256": "e1ee934474dfaad9242edbab2359c43a73485ff061f2c0e5d297711632f3f091"
+          },
+          "webp": {
+            "path": "/images/optimized/home/intro-video-poster-png-1600.webp",
+            "bytes": 25726,
+            "sha256": "f66955b751516e6e6453fbc56ebeaf8ce11a8f6e2b7dc886bd126a5a37986b7b"
+          }
+        },
+        "1920": {
+          "avif": {
+            "path": "/images/optimized/home/intro-video-poster-png-1920.avif",
+            "bytes": 16574,
+            "sha256": "69ecf3d4c09cfadc32a45d213cbec3bf7792ff2054669d2558a6147b588852ba"
+          },
+          "webp": {
+            "path": "/images/optimized/home/intro-video-poster-png-1920.webp",
+            "bytes": 29742,
+            "sha256": "3da1e409f7bcfcdf9db59dd185c6989b87a0da81be234f0b5cf335d8b6a06a27"
+          }
+        }
+      }
+    },
+    "/images/parent-film-cards/christine.webp": {
+      "source": "/images/parent-film-cards/christine.webp",
+      "width": 1280,
+      "height": 720,
+      "aspectRatio": 1.7778,
+      "dominantColor": "#080808",
+      "sourceSha256": "c67e2b72298648ebe26231c5687ea7f16ad9762d8695b939bb0c89bfb1c92a35",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/parent-film-cards/christine-webp-320.avif",
+            "bytes": 3121,
+            "sha256": "62b0bd9be925e5d2f284a03898dda1106628dc16762e2f8224a3a539fca7b959"
+          },
+          "webp": {
+            "path": "/images/optimized/parent-film-cards/christine-webp-320.webp",
+            "bytes": 4154,
+            "sha256": "b05bb60a7892c67ec20a0e3f0b0e1f4bbbc2e0a47e92f37ed6c5862e9e97f1be"
+          },
+          "jpg": {
+            "path": "/images/optimized/parent-film-cards/christine-webp-320.jpg",
+            "bytes": 5607,
+            "sha256": "f04ded64efd5edc45973be030db9f8aed2a80f5d00c7550e04143e074d211419"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/parent-film-cards/christine-webp-480.avif",
+            "bytes": 4981,
+            "sha256": "5f98ec2ff0b03bea242c1f43176b9762c78f13205ffac9e3f9f9d6181825b20f"
+          },
+          "webp": {
+            "path": "/images/optimized/parent-film-cards/christine-webp-480.webp",
+            "bytes": 6808,
+            "sha256": "efb0cca8dfd770f84078984db303048c4eccaac278e9e0e0237a1c544497b274"
+          },
+          "jpg": {
+            "path": "/images/optimized/parent-film-cards/christine-webp-480.jpg",
+            "bytes": 9557,
+            "sha256": "21711df914b5d27bdb78a7d52a8b43d071e3607046a085afa71088627b3e6020"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/parent-film-cards/christine-webp-640.avif",
+            "bytes": 6447,
+            "sha256": "1da4a139c197495f3b1c9540151c4863c532682e12d739381e999352df9d30da"
+          },
+          "webp": {
+            "path": "/images/optimized/parent-film-cards/christine-webp-640.webp",
+            "bytes": 9750,
+            "sha256": "9062b47899305a599f4e259c4a0964d15951ab94b18e25ec7a03204b09c037a7"
+          },
+          "jpg": {
+            "path": "/images/optimized/parent-film-cards/christine-webp-640.jpg",
+            "bytes": 13565,
+            "sha256": "467542e13f18aafbc8f2fcdda12ac0f436f768a01a3edfe2dfef1cb4b2011051"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/parent-film-cards/christine-webp-768.avif",
+            "bytes": 8310,
+            "sha256": "3b98b08fc22903d83daac549a814c6c6649f62309fef0548e96a9f9f8b273e99"
+          },
+          "webp": {
+            "path": "/images/optimized/parent-film-cards/christine-webp-768.webp",
+            "bytes": 10978,
+            "sha256": "8d5571a71bbaf75e96ae90dd7b0a380830afee628128cb5c53bd2e237e88ad82"
+          },
+          "jpg": {
+            "path": "/images/optimized/parent-film-cards/christine-webp-768.jpg",
+            "bytes": 16701,
+            "sha256": "6076c8a120a7ad48e19bab852ed2b9d96e700a3db87eec86bc49d73f3a2c8d34"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/parent-film-cards/christine-webp-1024.avif",
+            "bytes": 9542,
+            "sha256": "84ff07d4f7045c6da45b0b6688712710a798afabe7a44e1d2345da43f999e91e"
+          },
+          "webp": {
+            "path": "/images/optimized/parent-film-cards/christine-webp-1024.webp",
+            "bytes": 14046,
+            "sha256": "a149657a3fc1d17a160bd352e994d4c98eb0a13326e12800f74fe484bfa53b2c"
+          },
+          "jpg": {
+            "path": "/images/optimized/parent-film-cards/christine-webp-1024.jpg",
+            "bytes": 22638,
+            "sha256": "1265ffac899caf565f891b5d90e719cd80ea1acced8c82b0c928953a7325340c"
+          }
+        },
+        "1280": {
+          "avif": {
+            "path": "/images/optimized/parent-film-cards/christine-webp-1280.avif",
+            "bytes": 12044,
+            "sha256": "f00d4e689408932f837ffbdbc33bcddf379481e4237a41d50d9ed94e89ad90e9"
+          },
+          "webp": {
+            "path": "/images/optimized/parent-film-cards/christine-webp-1280.webp",
+            "bytes": 18830,
+            "sha256": "bfc857f8479bca96eafd82fd0edd41d294c1d5c54eab2ac2fc405a6d1e5f235b"
+          },
+          "jpg": {
+            "path": "/images/optimized/parent-film-cards/christine-webp-1280.jpg",
+            "bytes": 31243,
+            "sha256": "6975161c4dd920cdc7a3bd28992fb0ba66770755577b48f06e895b590faae666"
+          }
+        }
+      }
+    },
+    "/images/parent-film-cards/heather.webp": {
+      "source": "/images/parent-film-cards/heather.webp",
+      "width": 1280,
+      "height": 720,
+      "aspectRatio": 1.7778,
+      "dominantColor": "#080808",
+      "sourceSha256": "bf8734b319bc3143140def69c57d73c26e196c2e789c74bc2abec3eec3c252c0",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/parent-film-cards/heather-webp-320.avif",
+            "bytes": 3495,
+            "sha256": "a826606556d8c8d2030c86527eb51f39b219fc3249f9262111e084e149c84a3c"
+          },
+          "webp": {
+            "path": "/images/optimized/parent-film-cards/heather-webp-320.webp",
+            "bytes": 5174,
+            "sha256": "c6784477840becc92a32eb9ba8ed882deb536053e6d72a7e2d22eca3c70440a8"
+          },
+          "jpg": {
+            "path": "/images/optimized/parent-film-cards/heather-webp-320.jpg",
+            "bytes": 6946,
+            "sha256": "08fdb0387aaf727f9fd95ccaead8ca587cb035c6ddb172b41c6e0129edcdbf0a"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/parent-film-cards/heather-webp-480.avif",
+            "bytes": 5509,
+            "sha256": "22c62ad3ae607069b1d62581e3f7d21d4f8422336cf3183263d1652e27e2369f"
+          },
+          "webp": {
+            "path": "/images/optimized/parent-film-cards/heather-webp-480.webp",
+            "bytes": 8420,
+            "sha256": "c23908a117423b557308b8ffde932333efd055e09b3e42fb1793b5381f375dd4"
+          },
+          "jpg": {
+            "path": "/images/optimized/parent-film-cards/heather-webp-480.jpg",
+            "bytes": 11660,
+            "sha256": "831348cada0a09f83847eaa522e00b6aa840c198b64b20dafe4eb94f574c33e7"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/parent-film-cards/heather-webp-640.avif",
+            "bytes": 7174,
+            "sha256": "45f0da8e0bc9a520692081a8303803fe0d3ebd773fd1c5492d60d7b7338b655f"
+          },
+          "webp": {
+            "path": "/images/optimized/parent-film-cards/heather-webp-640.webp",
+            "bytes": 11836,
+            "sha256": "e6ca5ee6bea2539ce39a1711bd4c6c6e18050ac001c318b678ff25725f9f9725"
+          },
+          "jpg": {
+            "path": "/images/optimized/parent-film-cards/heather-webp-640.jpg",
+            "bytes": 16664,
+            "sha256": "ffd2119b25f0d88f243a9ecc236f5e0a47d255bb9fb7b0cb1e56a14758426dbd"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/parent-film-cards/heather-webp-768.avif",
+            "bytes": 9173,
+            "sha256": "cc2838c5200033eb239166254fdc66093357d2d012851d8cb6e385a6038dfd00"
+          },
+          "webp": {
+            "path": "/images/optimized/parent-film-cards/heather-webp-768.webp",
+            "bytes": 13968,
+            "sha256": "734f10d93ab98c63aa4df9f7296f1482633347b37b8ea94accdf1b5eecfc4ddb"
+          },
+          "jpg": {
+            "path": "/images/optimized/parent-film-cards/heather-webp-768.jpg",
+            "bytes": 20917,
+            "sha256": "48d717bc7801f97f5cfdf99590a3c19c99dfa4175419733dd4685e1b3c5c6724"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/parent-film-cards/heather-webp-1024.avif",
+            "bytes": 11288,
+            "sha256": "dd92f3a20687dd1f01bf31948ebd59e9511ca02053dea13a5a07f94ff4ba1441"
+          },
+          "webp": {
+            "path": "/images/optimized/parent-film-cards/heather-webp-1024.webp",
+            "bytes": 18236,
+            "sha256": "ddedbdd09f2a4dfe85b71e1ad567e20b2ce1da80e5fb5594fa11e965cf7aa4fa"
+          },
+          "jpg": {
+            "path": "/images/optimized/parent-film-cards/heather-webp-1024.jpg",
+            "bytes": 28516,
+            "sha256": "aafdaed151eaae739c83b84b91694be4f36d5f49dc670c725058c38d270548ef"
+          }
+        },
+        "1280": {
+          "avif": {
+            "path": "/images/optimized/parent-film-cards/heather-webp-1280.avif",
+            "bytes": 14990,
+            "sha256": "45ac61a0f81d193fc94f3510341a8aec2128fc67fddddf85318df9bf0aad8fb0"
+          },
+          "webp": {
+            "path": "/images/optimized/parent-film-cards/heather-webp-1280.webp",
+            "bytes": 24520,
+            "sha256": "ad555842532fc952bf8445d98143b9974038f910327a19e026a5a6265d493fbb"
+          },
+          "jpg": {
+            "path": "/images/optimized/parent-film-cards/heather-webp-1280.jpg",
+            "bytes": 38212,
+            "sha256": "3b9a91c8651b75140f8c603d0bf32a3e3c5a28bffe428f35054767246aee5e5c"
+          }
+        }
+      }
+    },
+    "/images/parent-film-cards/jerame.webp": {
+      "source": "/images/parent-film-cards/jerame.webp",
+      "width": 1280,
+      "height": 720,
+      "aspectRatio": 1.7778,
+      "dominantColor": "#080808",
+      "sourceSha256": "d7016e420bf9dcd029d7d910e44c211cfa245c505080ec8c5ec8e994e9e8638a",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/parent-film-cards/jerame-webp-320.avif",
+            "bytes": 2678,
+            "sha256": "11c967f89543640218079cfb883bcde780e25aaba62522f0ab8857f89d804e51"
+          },
+          "webp": {
+            "path": "/images/optimized/parent-film-cards/jerame-webp-320.webp",
+            "bytes": 3176,
+            "sha256": "d0beac9958f17f4a1401b188c36fe40f0008e8be473f3f357c5fba7047317572"
+          },
+          "jpg": {
+            "path": "/images/optimized/parent-film-cards/jerame-webp-320.jpg",
+            "bytes": 4628,
+            "sha256": "13fd47519cf49d85fb06dc149a3245be8b1d64c3881c38737eeb2de8ac307065"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/parent-film-cards/jerame-webp-480.avif",
+            "bytes": 3927,
+            "sha256": "b0232bc5b5eee9f17f488c83abc483a080146931b92c78c2360ced04d25c34fd"
+          },
+          "webp": {
+            "path": "/images/optimized/parent-film-cards/jerame-webp-480.webp",
+            "bytes": 5314,
+            "sha256": "7b222f61910064a4506d3f8cc787f6a678c3640f62afdf8d5437e5bfd82f8491"
+          },
+          "jpg": {
+            "path": "/images/optimized/parent-film-cards/jerame-webp-480.jpg",
+            "bytes": 7991,
+            "sha256": "0989a8f286ea4c9d9aced534c96572aea8a0d3cfc5e99b43b592d5433113220a"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/parent-film-cards/jerame-webp-640.avif",
+            "bytes": 5690,
+            "sha256": "cb7a5c6d1e2dccb746aa80c26b757a3acb3d5fdb5294e43dceae555b03f7b715"
+          },
+          "webp": {
+            "path": "/images/optimized/parent-film-cards/jerame-webp-640.webp",
+            "bytes": 7358,
+            "sha256": "8fc5f16f5fb46d8a727eff1b90fc89fe74fb45932e07bcff49a6877c3bba799f"
+          },
+          "jpg": {
+            "path": "/images/optimized/parent-film-cards/jerame-webp-640.jpg",
+            "bytes": 11486,
+            "sha256": "ec7c739834de0a20f0d62be9da7af968173c90e12e96848a8bd0a25a3b84d7d3"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/parent-film-cards/jerame-webp-768.avif",
+            "bytes": 6902,
+            "sha256": "fa0f132f7e37f9f2d2c8090068abcb030a547104e82605c5d78d499770dfbaf8"
+          },
+          "webp": {
+            "path": "/images/optimized/parent-film-cards/jerame-webp-768.webp",
+            "bytes": 8640,
+            "sha256": "ede2051242b22e45d48b2376c85b18993319648604d73c59641c466e3c2d3780"
+          },
+          "jpg": {
+            "path": "/images/optimized/parent-film-cards/jerame-webp-768.jpg",
+            "bytes": 14226,
+            "sha256": "6326d3875f8e92f1912e055bb93237b72b27b39a416d18addfac84e0e2888b6a"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/parent-film-cards/jerame-webp-1024.avif",
+            "bytes": 7896,
+            "sha256": "ec0f117b99bb7a68d4508419ca67fc4cc15e92acb5c1fc10ec5bfa95b455cce0"
+          },
+          "webp": {
+            "path": "/images/optimized/parent-film-cards/jerame-webp-1024.webp",
+            "bytes": 11352,
+            "sha256": "868e315767cf5bc27278c81fb609726940c0e2dc31576dc1865adab1341d5f47"
+          },
+          "jpg": {
+            "path": "/images/optimized/parent-film-cards/jerame-webp-1024.jpg",
+            "bytes": 19644,
+            "sha256": "35312b564724cb1611395272f0050eb202b41e723a5a3dfe06418b98acb2dbe2"
+          }
+        },
+        "1280": {
+          "avif": {
+            "path": "/images/optimized/parent-film-cards/jerame-webp-1280.avif",
+            "bytes": 10507,
+            "sha256": "e9a90dbfc89f2b33f8d3556c54b3baa28fc0174883fac231692387b22dc6bb4f"
+          },
+          "webp": {
+            "path": "/images/optimized/parent-film-cards/jerame-webp-1280.webp",
+            "bytes": 15018,
+            "sha256": "8b6e587fc913f8747ad3cc916f82b80e5d80aa9a7a641d885fe36f2b9ec6ddfe"
+          },
+          "jpg": {
+            "path": "/images/optimized/parent-film-cards/jerame-webp-1280.jpg",
+            "bytes": 26383,
+            "sha256": "a22e286f1c1f5eb1649994f6490dc8a19c00d2b12a254601afbc8b8d077e1711"
+          }
+        }
+      }
+    },
+    "/images/parent-film-cards/melony.webp": {
+      "source": "/images/parent-film-cards/melony.webp",
+      "width": 1280,
+      "height": 720,
+      "aspectRatio": 1.7778,
+      "dominantColor": "#080808",
+      "sourceSha256": "b41009bcfc74c49dfb7ffd15628d02fac17828d8c0a4fa46886927dbb373f48e",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/parent-film-cards/melony-webp-320.avif",
+            "bytes": 3657,
+            "sha256": "f401276a6a66ba3ee72bdab1014fa80cb18039c798ab71efc31f2f5bd3302298"
+          },
+          "webp": {
+            "path": "/images/optimized/parent-film-cards/melony-webp-320.webp",
+            "bytes": 5670,
+            "sha256": "8cdade06294deb26707fc30865b619697f28646b0a9fe9aecf014507cc7f50ac"
+          },
+          "jpg": {
+            "path": "/images/optimized/parent-film-cards/melony-webp-320.jpg",
+            "bytes": 7479,
+            "sha256": "b5aa2626221d6728c6539c9b41ae92d60f66a1f99d0e4073ab7b9ef3ae4ed286"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/parent-film-cards/melony-webp-480.avif",
+            "bytes": 5944,
+            "sha256": "9196ba475abbb2a776c72088e34ecd4357523ea555fed6634d711a89de8129f8"
+          },
+          "webp": {
+            "path": "/images/optimized/parent-film-cards/melony-webp-480.webp",
+            "bytes": 9358,
+            "sha256": "c3bdfa52010b042d31fd1cb330be0aabf05f41c9f3522fe59af90257ea8957aa"
+          },
+          "jpg": {
+            "path": "/images/optimized/parent-film-cards/melony-webp-480.jpg",
+            "bytes": 12423,
+            "sha256": "b3c5f463841f89f6794b94bb7e6aa40aaced4503168208c883b06bb6a24cde74"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/parent-film-cards/melony-webp-640.avif",
+            "bytes": 7824,
+            "sha256": "d4ab9a7f45a92fb10a6ddff1686531729e2abef604bb8712d70b4d1d80e63c12"
+          },
+          "webp": {
+            "path": "/images/optimized/parent-film-cards/melony-webp-640.webp",
+            "bytes": 13324,
+            "sha256": "e9ae8df8fabc7962b3b109c93ecccc3856528e52f8856d500e326d5d48e000db"
+          },
+          "jpg": {
+            "path": "/images/optimized/parent-film-cards/melony-webp-640.jpg",
+            "bytes": 17643,
+            "sha256": "15edc5c9d1539c880e9e1b6eb406c3ea58b08c62c1ac1ba1bbd2e67868630d9f"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/parent-film-cards/melony-webp-768.avif",
+            "bytes": 10113,
+            "sha256": "9a2bdf8aef83e49f5827c925484b1a82c7ecb01dff41c71aef7bb353448e6241"
+          },
+          "webp": {
+            "path": "/images/optimized/parent-film-cards/melony-webp-768.webp",
+            "bytes": 15620,
+            "sha256": "25385937feda11c45113949afa318980850596633a00068aece4fd010ea7dd68"
+          },
+          "jpg": {
+            "path": "/images/optimized/parent-film-cards/melony-webp-768.jpg",
+            "bytes": 22226,
+            "sha256": "4060575659eef57515b034f29fa2ae572260c09ac356288e244f55ad81717ec1"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/parent-film-cards/melony-webp-1024.avif",
+            "bytes": 11964,
+            "sha256": "377d2120a570341488fb3e0f6db9c3a6e495d91e4f928beb62ad758a3f630674"
+          },
+          "webp": {
+            "path": "/images/optimized/parent-film-cards/melony-webp-1024.webp",
+            "bytes": 20176,
+            "sha256": "a5e4267c52a060857e890401c0dc14d9c57c4f2511a1c1d98964b2ded899e194"
+          },
+          "jpg": {
+            "path": "/images/optimized/parent-film-cards/melony-webp-1024.jpg",
+            "bytes": 30351,
+            "sha256": "f93b5af94293d53ce6514c1665d29c6476e4c353e1bd713d1edd1a75525f1785"
+          }
+        },
+        "1280": {
+          "avif": {
+            "path": "/images/optimized/parent-film-cards/melony-webp-1280.avif",
+            "bytes": 15696,
+            "sha256": "cf77c34d204ff7d487a6ca6487c16849a1ceab7d07b18148b331319f67a8eb46"
+          },
+          "webp": {
+            "path": "/images/optimized/parent-film-cards/melony-webp-1280.webp",
+            "bytes": 26758,
+            "sha256": "e6b2ec768ecde52c52e23b9c1e441772d53c635aae878011dce22a72e50c8c8b"
+          },
+          "jpg": {
+            "path": "/images/optimized/parent-film-cards/melony-webp-1280.jpg",
+            "bytes": 40947,
+            "sha256": "01f10d266a33773670262f066c53cfe5fb0d58e2181bb4bee0b5513ddfb95e5b"
+          }
+        }
+      }
+    },
+    "/images/parents/christine.webp": {
+      "source": "/images/parents/christine.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "sourceSha256": "5759bceff67703b9e9f0d61f5ad85286679e94229017a143e827b63d3356cb4b",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/parents/christine-webp-320.avif",
+            "bytes": 10805,
+            "sha256": "ebeb920a46a145ecf07f44e0fab075b8faeee64be96285164c62e48c92908887"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/christine-webp-320.webp",
+            "bytes": 16022,
+            "sha256": "7b2369ffa80c0a678b79bc5efa0630a01e4566f536ae4ca488ff6672f5824656"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/parents/christine-webp-480.avif",
+            "bytes": 18634,
+            "sha256": "5f921dfb36f43694c17116ca3defcfb580c5c2f29ee75d4af844715739b4240b"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/christine-webp-480.webp",
+            "bytes": 26414,
+            "sha256": "24806dfd29eaf2cf99c926f27f6e2948ce7a9f5136d738f4a701e6fb13046c69"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/parents/christine-webp-640.avif",
+            "bytes": 26183,
+            "sha256": "4c2c637445be818b4740244dbe6afbccf28de8a12ba1a89ccb82a722b2b38740"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/christine-webp-640.webp",
+            "bytes": 36808,
+            "sha256": "92ffdad96a346f4476a2b2a5c0a845b273a1c066b2b93d8d431870e2d185bbea"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/parents/christine-webp-768.avif",
+            "bytes": 32497,
+            "sha256": "6dea14512727256778ea9280c3c90abb00b98dfa708904d0638336f7c189f8c1"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/christine-webp-768.webp",
+            "bytes": 45544,
+            "sha256": "c061724f360ee82400babf62917a6e5eaf3a4470b2396a500044ebc4cf8e8cbd"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/parents/christine-webp-1024.avif",
+            "bytes": 43283,
+            "sha256": "9a28212210a97d2cc86448eed3d8ca98fbec23731bbd8d19328ab74d5935aec4"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/christine-webp-1024.webp",
+            "bytes": 62796,
+            "sha256": "5607cb69dc5447864b959e339937981302f2203850d0de7945fa91f17fb20321"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/parents/christine-webp-1200.avif",
+            "bytes": 52751,
+            "sha256": "a99f7adbf170f94b861f7f58ab8f8e9c0701c763dc3a1a79219000d97e6e33fd"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/christine-webp-1200.webp",
+            "bytes": 74876,
+            "sha256": "75711232b12cbba9a586b1f3d88231e7414f3a59d91b252126f67d4b66e7d821"
+          }
+        }
+      }
+    },
+    "/images/parents/heather.webp": {
+      "source": "/images/parents/heather.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "sourceSha256": "f17dc4c49d1376c25ccbbf5623b6a39125cf3cdf460ba03b5e617d7ecd981e38",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/parents/heather-webp-320.avif",
+            "bytes": 9781,
+            "sha256": "2202f35f0e944377c12fd818bf17e0deb52272365040ddfcdc6adf1fdafb2189"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/heather-webp-320.webp",
+            "bytes": 13568,
+            "sha256": "ebbb327d27ddeebd6743d7f6364dda890afbbd18e8187d8d6aa2c1f4529fd816"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/parents/heather-webp-480.avif",
+            "bytes": 15921,
+            "sha256": "fc7f9f1cb730d9236331ac4870d463afd61c86c687e56159504226c519c89107"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/heather-webp-480.webp",
+            "bytes": 22126,
+            "sha256": "f54a7b099e16cdc1cdc40872275e07410de8c12f267fbbf111fa1e0ed9629245"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/parents/heather-webp-640.avif",
+            "bytes": 22542,
+            "sha256": "a14dd3bfd75ea41da7a1787c4d9a643d2ed66a76277a690423876836b1409210"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/heather-webp-640.webp",
+            "bytes": 31894,
+            "sha256": "260ca2478a6a536d5a4ac8acd5f3b064105c5e476f4893e37f9faadad9f96d61"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/parents/heather-webp-768.avif",
+            "bytes": 27753,
+            "sha256": "58d81fdbb9e4cd13a07929a50758d7ee9d7516710451410700358d2914a3f451"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/heather-webp-768.webp",
+            "bytes": 39108,
+            "sha256": "26c16ea753c83983f0423ea99b88a7958a2af783649011bb2e009e57fbf62b1d"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/parents/heather-webp-1024.avif",
+            "bytes": 36577,
+            "sha256": "2f01d129a416831b57ae3c952c649b2d1ad61d94d0ecf2a67c785ce882234645"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/heather-webp-1024.webp",
+            "bytes": 53868,
+            "sha256": "b1f252e935fc22d72d9c4b336f4ab3aad4ebb7fccff6a6bbe9b1c3a06b6d0908"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/parents/heather-webp-1200.avif",
+            "bytes": 45209,
+            "sha256": "fa85e2b7aabedeb72bbd10fae680eeb54e03d5ecdb21ab6a3e2da4b9a7dc9c94"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/heather-webp-1200.webp",
+            "bytes": 63952,
+            "sha256": "60c348ac52975570d14d7d7270f5add25f084dac0e4328b30aec9a5317442e6e"
+          }
+        }
+      }
+    },
+    "/images/parents/jerame.webp": {
+      "source": "/images/parents/jerame.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "sourceSha256": "0841f61864db715251fc4a76a3456cb7c1f82ed1d0d5f33b165a9a11ac042478",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/parents/jerame-webp-320.avif",
+            "bytes": 9237,
+            "sha256": "11dd7f1f8dabcdfe16b55d041670d80d8dacc0445a32aa412b91a1c40397e75c"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/jerame-webp-320.webp",
+            "bytes": 12680,
+            "sha256": "f065075c00f009fc60e0aa1e3ad61cec491279ccfc944e8e1813974b3de8f4f0"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/parents/jerame-webp-480.avif",
+            "bytes": 14868,
+            "sha256": "128be10e4182c485fd7e6b72dd68cbdbb26b498847df47ced7f54ee227506f98"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/jerame-webp-480.webp",
+            "bytes": 19590,
+            "sha256": "0eb5a8e2a0695d2aee386729f26784b5354b9ce29be571794f73ff8b0369f22f"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/parents/jerame-webp-640.avif",
+            "bytes": 21211,
+            "sha256": "e4f5d10725a2903a1d60b8b44b22b3d98462da8586e5ae9ac4a8e079d0a5ca77"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/jerame-webp-640.webp",
+            "bytes": 27494,
+            "sha256": "fe0e4f7841caeb573a8fde02a76e3d3a17490bafbfd53e5b2e49d8b22bfc73ea"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/parents/jerame-webp-768.avif",
+            "bytes": 25264,
+            "sha256": "1e278cfcfb70d414f3fdd44efec63d338096290e7cfb1da3225e109d228458bc"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/jerame-webp-768.webp",
+            "bytes": 34736,
+            "sha256": "b1705a80fbb0995d7d55b10a815c0fb6039f5a8f6f45f59c4802c305d8f669f8"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/parents/jerame-webp-1024.avif",
+            "bytes": 32897,
+            "sha256": "621fb56ee24e06a5112a3403261719e8edab3dd10d2b730311220b767a2756f7"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/jerame-webp-1024.webp",
+            "bytes": 46698,
+            "sha256": "bad8e69a35ca46d25487d4d2f801fb61650d3122e4001ebc6e26fb9d1968f531"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/parents/jerame-webp-1200.avif",
+            "bytes": 39292,
+            "sha256": "bcfe2a6f0183b55339b1892e55bd3df5100980a4ddd264f67dc3d7f96a8ac354"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/jerame-webp-1200.webp",
+            "bytes": 54788,
+            "sha256": "c84657d0e3a59e1b133cb5bf511ff6a11bcd6a06c95077ddf27dcebe0bff4d1b"
+          }
+        }
+      }
+    },
+    "/images/parents/melony.webp": {
+      "source": "/images/parents/melony.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "sourceSha256": "85e90101b54d8cf29099c133f7fd7d16b2ff3e9a1e3b74e6511676a649a072cf",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/parents/melony-webp-320.avif",
+            "bytes": 10475,
+            "sha256": "3012c74ca0e21307f44c7b4f6ec9e38af8631c4b52c65715f4ea32aa8b261254"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/melony-webp-320.webp",
+            "bytes": 15538,
+            "sha256": "a8b4cf59a2a1477799f0d24b6c07ceb155cc167d3be295e54ae613b97d296dec"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/parents/melony-webp-480.avif",
+            "bytes": 17444,
+            "sha256": "6fcbe83b240b30a85ed778e54a7cf908ab805c0550977f80e4741afab3a41f69"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/melony-webp-480.webp",
+            "bytes": 25706,
+            "sha256": "63f4827b795d08a803ae48a37345e507090318811b1d05a8bd07d0bea7ab4eb8"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/parents/melony-webp-640.avif",
+            "bytes": 24789,
+            "sha256": "69e2287ba30780d56fdc54438b0a5816c60d8e663a0ded677dee840069cad476"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/melony-webp-640.webp",
+            "bytes": 35770,
+            "sha256": "c90d8165d72f93d65ff2605372078e10db5f4766742823ec66f6fc815daf8f1b"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/parents/melony-webp-768.avif",
+            "bytes": 30436,
+            "sha256": "2cb3b86e44644d2bb5b013ca60af2d973a5d4c3053c35879fb9f7e30e33ffaeb"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/melony-webp-768.webp",
+            "bytes": 43922,
+            "sha256": "0b01e52e3d9fea51ff11403c6bb261e6adabccac91d78768061b0a2d4d13147f"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/parents/melony-webp-1024.avif",
+            "bytes": 40129,
+            "sha256": "86d89e1c042e878bb1c02a751f28afe0443a204486996268c552b1e3bc1f15cf"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/melony-webp-1024.webp",
+            "bytes": 59166,
+            "sha256": "57d2ec36d6dec56cf773762dd36ae33f93739c0ac0a78bb7b6a5976c2972aee7"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/parents/melony-webp-1200.avif",
+            "bytes": 48254,
+            "sha256": "8944d95d529aa89e71ca60ae97fe8f5f9297b6595b5ed1901b013bdd735b18e5"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/melony-webp-1200.webp",
+            "bytes": 71198,
+            "sha256": "ee4f2443b2e017feb64ce244a268a66243aa37d146acac2ec212318aeac9c62d"
+          }
+        }
+      }
+    },
+    "/images/wedding-party/bridesmaids/brinnah-helsel.webp": {
+      "source": "/images/wedding-party/bridesmaids/brinnah-helsel.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "sourceSha256": "661f541c55086bbfd1f3b5dc6263b0b3c5d6ad060100b3ddbc2600d9f46a2204",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/brinnah-helsel-webp-320.avif",
+            "bytes": 9998,
+            "sha256": "76fe053f60e9ed1981d113c6bc85dc7f803b2fd42ea1f5fb6cdd57ddca879e1e"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/brinnah-helsel-webp-320.webp",
+            "bytes": 13450,
+            "sha256": "1c111d664f7827a84013219fca93efb34ff16306ac3a3cf5377d1b193c910bc3"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/brinnah-helsel-webp-480.avif",
+            "bytes": 16510,
+            "sha256": "47f97037f816b390010579451cd7c122711f5b28a34027f99e5e3ed8f4c8f92b"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/brinnah-helsel-webp-480.webp",
+            "bytes": 21838,
+            "sha256": "b4d8bdda05f4b59da9ffe29cd08dc1e8f1eebf24d86b6b560c06998fbc7f6650"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/brinnah-helsel-webp-640.avif",
+            "bytes": 23779,
+            "sha256": "88d94fb33bcb7c22d64ceae26947c4a63c8db2368477bbbacb07ba3ecf6a98ea"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/brinnah-helsel-webp-640.webp",
+            "bytes": 31168,
+            "sha256": "99008e72cdb80a730f1838097a3ef8ceb7ab5ae2d6a022d86f926670ebd61e9e"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/brinnah-helsel-webp-768.avif",
+            "bytes": 29190,
+            "sha256": "d4de273ec7c6a14d9edc08242cacbd29916652617f9466dc14d540ff8ee50e05"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/brinnah-helsel-webp-768.webp",
+            "bytes": 39180,
+            "sha256": "331d2bbd0ac03b36e0b713addb7e0c370a51abbd07f3078cd532095d52e1cb2c"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/brinnah-helsel-webp-1024.avif",
+            "bytes": 38420,
+            "sha256": "93dc0e52751436b53ef083583d927e778eb2148542565f0031f64087072d790d"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/brinnah-helsel-webp-1024.webp",
+            "bytes": 53564,
+            "sha256": "a3ced22757d7227918d067d011514bc0d8edc2962414810434aa8f96c1d4df9b"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/brinnah-helsel-webp-1200.avif",
+            "bytes": 46407,
+            "sha256": "5863ca706f0801216f6c301984cbc78524d8e562cd09707255abccd6aa315732"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/brinnah-helsel-webp-1200.webp",
+            "bytes": 63968,
+            "sha256": "bacc5a6be8f399340f11afdc6aa8d7b8b9aed7cb212a7c5bebf51d8bcc96ca56"
+          }
+        }
+      }
+    },
+    "/images/wedding-party/bridesmaids/caitie-helsel.webp": {
+      "source": "/images/wedding-party/bridesmaids/caitie-helsel.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "sourceSha256": "6ae31735bb20992954bd6fc6d8718f2d74e2af36afe9c4818d4bc1f11cd72a67",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/caitie-helsel-webp-320.avif",
+            "bytes": 11025,
+            "sha256": "1c25bd1361300ccf36a640e02a13633ba202760ee03451c7ccf5af61abeb826c"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/caitie-helsel-webp-320.webp",
+            "bytes": 16402,
+            "sha256": "a6ab2732e825db828e9913ad61e612dab697f8168675c08d914b621a8af415c3"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/caitie-helsel-webp-480.avif",
+            "bytes": 17968,
+            "sha256": "cc495c46793833c493a2ea95051532064a77f2546ea4926856dc70fdbefaee47"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/caitie-helsel-webp-480.webp",
+            "bytes": 26068,
+            "sha256": "d4c9572fc4d07e66ff5367287388aac8ba5932a95854af4eb85864414f592133"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/caitie-helsel-webp-640.avif",
+            "bytes": 25319,
+            "sha256": "f295ab33739012be2e1748ef42b0e359c34c0b65bd4655df00d12f66d4864c3f"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/caitie-helsel-webp-640.webp",
+            "bytes": 36044,
+            "sha256": "0d03d8ca05576bd3108c3cdb41d1bc690f1655ee8ec89d4a5f26455f77b63624"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/caitie-helsel-webp-768.avif",
+            "bytes": 30568,
+            "sha256": "236ff8b4911752db84e625662c74853f19baae759951cf7cb82d1fee543c7849"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/caitie-helsel-webp-768.webp",
+            "bytes": 44022,
+            "sha256": "b9aff49a92299c3b1b9944f5d4d3436a13d18f5cda2f37ae6320012768f8fced"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/caitie-helsel-webp-1024.avif",
+            "bytes": 39785,
+            "sha256": "b50d18e6f28d89b34e738fc65a9fb659b2fa8cc16d4ef7342c505217e1288ad2"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/caitie-helsel-webp-1024.webp",
+            "bytes": 60782,
+            "sha256": "ad4d8507868805585ccdadab52dffe9b8ec88bed3c49699a5a872afa68ee89d9"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/caitie-helsel-webp-1200.avif",
+            "bytes": 49185,
+            "sha256": "5a330a67048790e6344797df6b20460236837e2c69e0be72eff2407e83afead7"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/caitie-helsel-webp-1200.webp",
+            "bytes": 72126,
+            "sha256": "727fe12bd6c79785d84fa6cbf429fa9a62b3626bb00ddb165d0ee75915072a3b"
+          }
+        }
+      }
+    },
+    "/images/wedding-party/bridesmaids/emily-aurandt.webp": {
+      "source": "/images/wedding-party/bridesmaids/emily-aurandt.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "sourceSha256": "824620f02330006983767938d8452f54d4070bef4df2493c64984225355ca22b",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/emily-aurandt-webp-320.avif",
+            "bytes": 10510,
+            "sha256": "6546eff9c499420f94f690dcb7af379e1fa4b74012bf2a277722b44eee16dfeb"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/emily-aurandt-webp-320.webp",
+            "bytes": 15384,
+            "sha256": "218569026ab59e920ff89dc746c2cfffde94c5bc05b0c798c8a4706ae98cb678"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/emily-aurandt-webp-480.avif",
+            "bytes": 17378,
+            "sha256": "0a162341684af05e33a9d3743b501deecbf1b11bdf62937a26e3699282425e5f"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/emily-aurandt-webp-480.webp",
+            "bytes": 24700,
+            "sha256": "053ba99b4276efa850b20980d5ac464b0def68575fdc00b467c6370c31799a0f"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/emily-aurandt-webp-640.avif",
+            "bytes": 24101,
+            "sha256": "3b4761e02ddb162eb7d3ed57907fb8cee12973b316ceba628a79751c331f5447"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/emily-aurandt-webp-640.webp",
+            "bytes": 34022,
+            "sha256": "f03f91c9abf763a58938423e3e6024ec526677dcb13466446210440c78df588d"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/emily-aurandt-webp-768.avif",
+            "bytes": 29109,
+            "sha256": "1e426ed40a135db1478fcf18d6011fbf773bba491b80dff32b3965cd006dcf18"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/emily-aurandt-webp-768.webp",
+            "bytes": 42126,
+            "sha256": "4c7ba268bc39aee2629202f5f27888986649e16b88a4357b6a0a235f8b305c01"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/emily-aurandt-webp-1024.avif",
+            "bytes": 38590,
+            "sha256": "c579b12359c7ad518a1193a380fa97d79015706eebbb65381d53f2e90239aee1"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/emily-aurandt-webp-1024.webp",
+            "bytes": 57494,
+            "sha256": "3e029285823fe7ac8c6d8f2fba19f731bf042da89577b4bb572e7567cb65f532"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/emily-aurandt-webp-1200.avif",
+            "bytes": 47592,
+            "sha256": "ba35903f240d86f24869be108837d101598dac0e62ce456e5188c7a8e3f99945"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/emily-aurandt-webp-1200.webp",
+            "bytes": 68892,
+            "sha256": "b1cf974a579317f9a80b5ec1ed5cc2044dba15eb504d520fcf57352441858cba"
+          }
+        }
+      }
+    },
+    "/images/wedding-party/bridesmaids/hannah-porada.webp": {
+      "source": "/images/wedding-party/bridesmaids/hannah-porada.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "sourceSha256": "9d9ed0e4f0b863a9cd7aafceed72702580ac24f3b7ac41b89f14550642925f7f",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/hannah-porada-webp-320.avif",
+            "bytes": 11688,
+            "sha256": "d5d1b4584d110b75bfde78f27376d3be94cee32970a2349efe663c2b678acba1"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/hannah-porada-webp-320.webp",
+            "bytes": 16852,
+            "sha256": "9d79be08a232b8625bdd98ef46c9756f4c209c80a1db06ef13997d09eb7577ea"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/hannah-porada-webp-480.avif",
+            "bytes": 19175,
+            "sha256": "cf9063b590cbaaf05363d2e5354a8fe296bfaeb07c53a4efcd382adc2bb70697"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/hannah-porada-webp-480.webp",
+            "bytes": 27370,
+            "sha256": "893eead596dabae07aeaa5dc53f3703169248622f48610eaf73bc74a09d2bf29"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/hannah-porada-webp-640.avif",
+            "bytes": 26532,
+            "sha256": "4bb146a2ddf00819fe57e010d03e036c3d1ada31c90d55793f0d2ad74b4cfd1a"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/hannah-porada-webp-640.webp",
+            "bytes": 37382,
+            "sha256": "77af2f394201e849a0c7af06c2c763ff1ef686f65a357dab65c769cc5cb94113"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/hannah-porada-webp-768.avif",
+            "bytes": 32325,
+            "sha256": "f8347d57f3a81ce1bb474a56ea830289ab486d2f7112cc7f02df815a2d68015a"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/hannah-porada-webp-768.webp",
+            "bytes": 46454,
+            "sha256": "e94a626a6872c3e50de3cdd858d887fd6042e852c23314b10c6088d912e18f9d"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/hannah-porada-webp-1024.avif",
+            "bytes": 42896,
+            "sha256": "04f072b43883cff69f2c8b9a0b255b1d53e6385f5d52648a85c9ef66bc6c6d5c"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/hannah-porada-webp-1024.webp",
+            "bytes": 63014,
+            "sha256": "c4a442ba9ff33274b3adb89f48dd8b76a359669dd00a9b97e29b6c6c9ab69213"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/hannah-porada-webp-1200.avif",
+            "bytes": 52180,
+            "sha256": "78f348944375d2c89b603a94659676d40703ce25421a439ccf102d3636cd4320"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/hannah-porada-webp-1200.webp",
+            "bytes": 74474,
+            "sha256": "76247385f8b46b021aaa9820ebaa9b432cc6845e53d2e48867d1479023ebdfe8"
+          }
+        }
+      }
+    },
+    "/images/wedding-party/bridesmaids/lexi-berkebile.webp": {
+      "source": "/images/wedding-party/bridesmaids/lexi-berkebile.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "sourceSha256": "596f0ba3b6d4a428c0e09ef76d33187bbe95621700d26d7b8f8cfe3ee4438cdf",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/lexi-berkebile-webp-320.avif",
+            "bytes": 11017,
+            "sha256": "090d0cce96ce05d77befe0bdedc85332933a221a4165b91ec28cd9105fd94ede"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/lexi-berkebile-webp-320.webp",
+            "bytes": 16352,
+            "sha256": "c6eb6df2c57d08a313332929a05f360908fec74ec3ed9f7bf5225b5b98cd134b"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/lexi-berkebile-webp-480.avif",
+            "bytes": 18202,
+            "sha256": "bd3a766360df5b5a273facff16a65fa4878628aad735d38602d9a52edd66cf94"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/lexi-berkebile-webp-480.webp",
+            "bytes": 25558,
+            "sha256": "d9fec1726ae2922036515e3c8b6430cda65703eed60b5e7301930431c532a868"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/lexi-berkebile-webp-640.avif",
+            "bytes": 25185,
+            "sha256": "6b95cd2455eb9dae8fda716ad9a1811ba9d099a684535bf51af6537a3f757a53"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/lexi-berkebile-webp-640.webp",
+            "bytes": 35066,
+            "sha256": "722e4f687d6332791dc839c6d476ddd733bfc82fa4fbcc9564b4eb377dc38700"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/lexi-berkebile-webp-768.avif",
+            "bytes": 30378,
+            "sha256": "60de183c0631aec976621536eb1432d4042f3e18afe4755b1b736b64625b6d25"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/lexi-berkebile-webp-768.webp",
+            "bytes": 43746,
+            "sha256": "9bf6b604918d4b15f0ff17a6c4a305d9e8b1ff1314c080393881a6e7bb741998"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/lexi-berkebile-webp-1024.avif",
+            "bytes": 39583,
+            "sha256": "f90c230971c5b2b0cdef48c1cbc3699df333da33467ffdb909ef147c22309e0e"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/lexi-berkebile-webp-1024.webp",
+            "bytes": 59716,
+            "sha256": "64cbc64034bf1b31cf0f18e2e0e1c22a0ab9eb18d0c4aba7d69b2e5c17fdf6dd"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/lexi-berkebile-webp-1200.avif",
+            "bytes": 49739,
+            "sha256": "93833c59b75fa50074fa16190e143db1ba551852236b427db0de65435ec017d3"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/lexi-berkebile-webp-1200.webp",
+            "bytes": 71542,
+            "sha256": "8c95e2e4dbf15e02f0bbba29358526cbd86e559c1b3b9b046eacbedb3d9f017f"
+          }
+        }
+      }
+    },
+    "/images/wedding-party/bridesmaids/maria-mccray.webp": {
+      "source": "/images/wedding-party/bridesmaids/maria-mccray.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "sourceSha256": "f84a647e5af31eff35b83598f70c1495f6f787fef29bec939ec67c78bd57885b",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/maria-mccray-webp-320.avif",
+            "bytes": 9504,
+            "sha256": "af6cbe76899448ce010e132c542d23a674e64638c093fd5d885043cd35ee628e"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/maria-mccray-webp-320.webp",
+            "bytes": 12792,
+            "sha256": "c571606b8b8105f7eff9a2e561ced4748c84cd5782fe5d87335f4e2bdd7ec830"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/maria-mccray-webp-480.avif",
+            "bytes": 15600,
+            "sha256": "6c6b8e33b63658de7f9d59fbd9d24bd56a9c1d81b3f62c53a839b4d95f095b1e"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/maria-mccray-webp-480.webp",
+            "bytes": 20484,
+            "sha256": "a25e7679ff759130480a08106c494b545ff3c188290185aa0f4c47f92b5a77e7"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/maria-mccray-webp-640.avif",
+            "bytes": 22157,
+            "sha256": "59f5fc47eb15aeea5642f716e9020a6c3d347ae33688768184ed7aeb2322b719"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/maria-mccray-webp-640.webp",
+            "bytes": 28792,
+            "sha256": "3ccba819790d7692618ef3570b510bd5f46c1ec5f845156eb0f0dd557e7fcb8c"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/maria-mccray-webp-768.avif",
+            "bytes": 26652,
+            "sha256": "8156af91601a4f100966c9c42210345be8609d149bdb3756424c5721fc78cb45"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/maria-mccray-webp-768.webp",
+            "bytes": 35886,
+            "sha256": "468b9cfc2e9f3ca682aca794905170b5d1e5185f37a5101c402dcdfec28330ee"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/maria-mccray-webp-1024.avif",
+            "bytes": 34640,
+            "sha256": "5cc0d953f9fdb7c99fee28845b739c034f3bf837a83b6860728b4d140f8694e3"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/maria-mccray-webp-1024.webp",
+            "bytes": 49630,
+            "sha256": "fe47a7540162a29476981d26190741d70139ccd886806ff28b5f11d45ca96fff"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/maria-mccray-webp-1200.avif",
+            "bytes": 42539,
+            "sha256": "25fb91669d3344c69b2504e7700ffc2b60f433a1e4775d31786d7c2362d86906"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/maria-mccray-webp-1200.webp",
+            "bytes": 59172,
+            "sha256": "b6d9b5319aa475a8440ff01301e457249f5e699b4869538bf28f2c8ceae71ad9"
+          }
+        }
+      }
+    },
+    "/images/wedding-party/bridesmaids/micaela-helsel.webp": {
+      "source": "/images/wedding-party/bridesmaids/micaela-helsel.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "sourceSha256": "3a6002bd4cf1676c17bb99320063cc239f030807b3e4a9e00a022d5fa9805937",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/micaela-helsel-webp-320.avif",
+            "bytes": 9669,
+            "sha256": "e32e4eadddb7399623c91d68c1d7e814aa19a71b236a890a0035e9a52e108ca8"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/micaela-helsel-webp-320.webp",
+            "bytes": 12684,
+            "sha256": "e2806f4299f6d8b728f66e33a3ceeaf9585ea980d96fe982a67d9bfba13d6151"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/micaela-helsel-webp-480.avif",
+            "bytes": 15740,
+            "sha256": "11075209bc2adf8ed4b16348e3ed5f73cd7df49b6cb5a129de9815a63bc730cc"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/micaela-helsel-webp-480.webp",
+            "bytes": 19678,
+            "sha256": "be63870ea8243381e9fa494ebc8217929c3d4a7034d0f8e15be56c4df7b7cea8"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/micaela-helsel-webp-640.avif",
+            "bytes": 21362,
+            "sha256": "0ca8ad6a8fa17621ed7e31a397f915389c9954f2fa26ca60ecf65acbb41cd1aa"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/micaela-helsel-webp-640.webp",
+            "bytes": 28132,
+            "sha256": "6fcaf9f51bcc301e12d477186fb4f2f87525f0163e45a22dda6e2fcbb2d2ac2d"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/micaela-helsel-webp-768.avif",
+            "bytes": 26467,
+            "sha256": "21e4d04ea7a7a58b48a6c4fd657e893c75d01358fe166ae1b971d677ae669051"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/micaela-helsel-webp-768.webp",
+            "bytes": 34460,
+            "sha256": "ee79697cd140bf9048283f3d4c7292479585aeadfba205d089d649a4e6dbeb49"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/micaela-helsel-webp-1024.avif",
+            "bytes": 34153,
+            "sha256": "8b01e4617c1d85d72260e38e721e4d3aac59c863ac4c6033dafac34bb4e056c2"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/micaela-helsel-webp-1024.webp",
+            "bytes": 48740,
+            "sha256": "5b21ecdefae31b147f56509b0bd7342393c3b6821c8ddc5123089e36ca31072a"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/micaela-helsel-webp-1200.avif",
+            "bytes": 41321,
+            "sha256": "97843e4f36683929109b1d8669a0aece510a436e6477a5a09a2ae8064e2bff77"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/micaela-helsel-webp-1200.webp",
+            "bytes": 57446,
+            "sha256": "f591d216c90ab93a6e90b2d294954a389b5a6902e48c4fdc26ccf4c76359f63e"
+          }
+        }
+      }
+    },
+    "/images/wedding-party/groomsmen/alex-molnar.webp": {
+      "source": "/images/wedding-party/groomsmen/alex-molnar.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "sourceSha256": "5ddcb210fe9d16b87e6690eb1f25c58b40d8312c68e3deabe76c6ab7adc16d39",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/alex-molnar-webp-320.avif",
+            "bytes": 10225,
+            "sha256": "affbdaddbcf62d98b35a0a30c97409756fa6e3809007d658a553a5ffec659fa4"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/alex-molnar-webp-320.webp",
+            "bytes": 15492,
+            "sha256": "911c4d1b91d498f6db2747883e898e710bb8a2271d306710cf96157255651c99"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/alex-molnar-webp-480.avif",
+            "bytes": 17058,
+            "sha256": "f9dd99dbecc38a6fdcc3c2da7e7057ac829468e693cc0618fbd7a009c4f256d2"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/alex-molnar-webp-480.webp",
+            "bytes": 25264,
+            "sha256": "635d0b1965a7d4b71b54fda7ca35fd7849e61515efad40f0e3d904dcc9a8aca6"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/alex-molnar-webp-640.avif",
+            "bytes": 23978,
+            "sha256": "f9896548af3540e63dd0b19a971824425babec5cfe63a1a5b0f7161d31108f9d"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/alex-molnar-webp-640.webp",
+            "bytes": 34550,
+            "sha256": "a6a5013bf92f518d42309f24ca0c5273b58ce088843faabb9a3900cc618ec4c7"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/alex-molnar-webp-768.avif",
+            "bytes": 29775,
+            "sha256": "dfa22e9e9d2f1ed3108123b7c1df55deeccd1c68e91ac3e8102904917788a39d"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/alex-molnar-webp-768.webp",
+            "bytes": 42328,
+            "sha256": "6d6301fe77084395dd7d7244ce99c3cfbf387fb7949d39cb209eba962f6015c9"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/alex-molnar-webp-1024.avif",
+            "bytes": 39791,
+            "sha256": "02f93471038789081abebc00e3268d99efec81f360cbde77c77ec58af877c8c6"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/alex-molnar-webp-1024.webp",
+            "bytes": 57146,
+            "sha256": "3aa6bd70bb515d352f114c641773df9c77cbd21235900e72284bc43dee626640"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/alex-molnar-webp-1200.avif",
+            "bytes": 49318,
+            "sha256": "947eb8596bf95adc3cdcd22597562b8d9a0db91302c5024481b25ff0c9fd7e87"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/alex-molnar-webp-1200.webp",
+            "bytes": 68350,
+            "sha256": "9ef1b4d7660e638f2e6db90f33af84d19c718543911846beb4864e036806afe9"
+          }
+        }
+      }
+    },
+    "/images/wedding-party/groomsmen/brosonan-mccray.webp": {
+      "source": "/images/wedding-party/groomsmen/brosonan-mccray.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "sourceSha256": "ed3d768ebca7af372d4ce685b692be6908e6d716cfd1a1fc186dde76e1498521",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/brosonan-mccray-webp-320.avif",
+            "bytes": 10767,
+            "sha256": "65a2aa0f6838fe40e2649fb6523e32083706468ec6b6ec39a9cb8c0d9895a811"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/brosonan-mccray-webp-320.webp",
+            "bytes": 16292,
+            "sha256": "5f1f31c0711a347e9c4aa15e994a4fc71bba7653a778a3bdf9fd158ac95fa9f0"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/brosonan-mccray-webp-480.avif",
+            "bytes": 18224,
+            "sha256": "d7770cd8a0cc9e5d8f0553f05deaa462e3412454bbf2fb0e1e014e00ecb49877"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/brosonan-mccray-webp-480.webp",
+            "bytes": 27374,
+            "sha256": "077737fe495af7cca590fc692c0e37915039d26a5914b8700288cebd7efc3270"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/brosonan-mccray-webp-640.avif",
+            "bytes": 26930,
+            "sha256": "cafa099c36470779d2731e785fbbde4d8a9b58499f709d0566c7e4f8d389de35"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/brosonan-mccray-webp-640.webp",
+            "bytes": 39666,
+            "sha256": "e4e6d7fd4293e26959d1cda2fb98082ff12bd9bfab1dce14b763ec16b8a2e8c4"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/brosonan-mccray-webp-768.avif",
+            "bytes": 33774,
+            "sha256": "fec24bbb20feab97a1e867ca91f70ad95527d271727d79a2c26550c5e91aff55"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/brosonan-mccray-webp-768.webp",
+            "bytes": 49418,
+            "sha256": "56dfb2f4df4920d4489b0da6bf030087bd9561f4529d3db5fc1a4a9ddbdb9082"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/brosonan-mccray-webp-1024.avif",
+            "bytes": 45709,
+            "sha256": "d44bbc1e3439550956fff740cb9035a5d8544a9d3d48b8682f838384e66ba673"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/brosonan-mccray-webp-1024.webp",
+            "bytes": 67144,
+            "sha256": "e8f2c7bd0a94608f694fdb8f1163a925192268fbc0b0934ecba9fcfb77252efd"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/brosonan-mccray-webp-1200.avif",
+            "bytes": 56401,
+            "sha256": "f98fcaff30690b9cb08ebd2834ecd49ad27aa0b422dcc14e9f65b80a1252b4fa"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/brosonan-mccray-webp-1200.webp",
+            "bytes": 81772,
+            "sha256": "9352055cdef0a085fc8cc99df2db320b014b86b0ec4b04b330a694165bf0f7d1"
+          }
+        }
+      }
+    },
+    "/images/wedding-party/groomsmen/ean-pringle.webp": {
+      "source": "/images/wedding-party/groomsmen/ean-pringle.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "sourceSha256": "b32391d96a48c78e424bbc9cf248f5a475e861ea325def537e314f8f6548e946",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/ean-pringle-webp-320.avif",
+            "bytes": 9641,
+            "sha256": "89341b11096b758f26e7ee58e76605ae8504f8521af6d8bc6b37bdf04d45f056"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/ean-pringle-webp-320.webp",
+            "bytes": 14212,
+            "sha256": "d23a46f87353e6006a45e759ed128682af63df15fb22b82eac46c89385786258"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/ean-pringle-webp-480.avif",
+            "bytes": 15881,
+            "sha256": "b94f60a984eea1572f1f56959c70cc7af1bb21f5ab1ed78c91744dca3b45fa0c"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/ean-pringle-webp-480.webp",
+            "bytes": 22714,
+            "sha256": "a042852d29d7a75772b1dfa64b3d8c7bbb3fdde68e034b1aa73af32dabc6d678"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/ean-pringle-webp-640.avif",
+            "bytes": 22331,
+            "sha256": "033f00c81b755a30fbafaab219cadd3e68113c8ff2acc508fcb3076eb99caeda"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/ean-pringle-webp-640.webp",
+            "bytes": 31924,
+            "sha256": "dc5df4e797083194559c13266ac0b3b9f779193e7bc1cdb3406c11dff859ef0b"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/ean-pringle-webp-768.avif",
+            "bytes": 27378,
+            "sha256": "e0cc5aa1f8a1fc26c70c7ebca47c2f12cc6d3624dedeb32723f6b10dc9984c93"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/ean-pringle-webp-768.webp",
+            "bytes": 39094,
+            "sha256": "800e75b45f194716ce2a6473165e102dba07bbe6e4ab98c8d0d2038e3c75887b"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/ean-pringle-webp-1024.avif",
+            "bytes": 36680,
+            "sha256": "200869a9c5c7ea492ddbb00eb528910fb731150a91aff6d1a37ccff599051fec"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/ean-pringle-webp-1024.webp",
+            "bytes": 53316,
+            "sha256": "79bd5086cdd6724ab0f581a9167185e15d3115c71adf5f268983c77c987e4636"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/ean-pringle-webp-1200.avif",
+            "bytes": 44890,
+            "sha256": "37f30a443c05edaf5b22dc0c5e34876a07f2fae16e7e34714a64be473643193c"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/ean-pringle-webp-1200.webp",
+            "bytes": 63754,
+            "sha256": "9cb3d2de60612e3d23d69c37cbd82d09eaf2af3ad7c94b7530c8ea50b9131e0a"
+          }
+        }
+      }
+    },
+    "/images/wedding-party/groomsmen/eddie-migut.webp": {
+      "source": "/images/wedding-party/groomsmen/eddie-migut.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "sourceSha256": "4b6f7cd5318b897a54a2be602312dddc10987c13fda18ea09447527249e9f179",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/eddie-migut-webp-320.avif",
+            "bytes": 9720,
+            "sha256": "0238768327ea6a4cc9f1971626a0f1dad3b1bc1020728c08c51c00f7dd40a586"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/eddie-migut-webp-320.webp",
+            "bytes": 13654,
+            "sha256": "1c75d7eb9b7f17e0024b481d7fcc59bd8753ea108c21eb9da7e08bc98c3787a6"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/eddie-migut-webp-480.avif",
+            "bytes": 16603,
+            "sha256": "3c20876873fb7c14728167010294aa830344e86257bde837347810eb92e768d2"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/eddie-migut-webp-480.webp",
+            "bytes": 23110,
+            "sha256": "f635e8f9aaf3c125fcc21f1f4b9850c56c583d8c3374475144771affe6b6a17c"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/eddie-migut-webp-640.avif",
+            "bytes": 24140,
+            "sha256": "063709e308626e7bf5e5a99ae050e2c6f4d99ab2ddc7c8388c3bee5d717b646f"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/eddie-migut-webp-640.webp",
+            "bytes": 32554,
+            "sha256": "0f90e8e8a1ebee38460550e241069589e29fc0f89a2c7de1ef4a075e95842f8b"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/eddie-migut-webp-768.avif",
+            "bytes": 29835,
+            "sha256": "1e08b3a346dd5304b21dbbcee76cfcf5ac57e8c3f328d6396259c04a9fb867ab"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/eddie-migut-webp-768.webp",
+            "bytes": 40494,
+            "sha256": "626fc2708524c7e1dcb22c14e8b41564a33abc084f085e1a48c64b63b64ec763"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/eddie-migut-webp-1024.avif",
+            "bytes": 39992,
+            "sha256": "013505274118d192ea5bfec2a9899a7d52a7c57ec842325f576a682baf1be6a3"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/eddie-migut-webp-1024.webp",
+            "bytes": 57640,
+            "sha256": "5a8859b287719cf193af6d089a0f2517f3c817ceeace30530dc94cb272971b1f"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/eddie-migut-webp-1200.avif",
+            "bytes": 48992,
+            "sha256": "788722c2ff27e4a846ac4a0be578f8092d95c0cfa349185323363894be420fe0"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/eddie-migut-webp-1200.webp",
+            "bytes": 68436,
+            "sha256": "ad369afe933ccf5ac3928e300b7283c385544ac68b5146bdc5ebe75344737204"
+          }
+        }
+      }
+    },
+    "/images/wedding-party/groomsmen/ian-porada.webp": {
+      "source": "/images/wedding-party/groomsmen/ian-porada.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "sourceSha256": "2000772b98d608c6e5ef885714c0563b4402aebd081490ea7b9d4981161eb39c",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/ian-porada-webp-320.avif",
+            "bytes": 11700,
+            "sha256": "cb101b80a6e5ea6252121fb195a05a166ae9636c9a8d187bff525845b080747b"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/ian-porada-webp-320.webp",
+            "bytes": 17820,
+            "sha256": "a824247dde2c6f00e2dcab97a014e0d5c35dd4d41ebd3515341329ef5e76195d"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/ian-porada-webp-480.avif",
+            "bytes": 19035,
+            "sha256": "18f4bd15b2ee1c4c375321c8ca728b44ab7e7bd1b13bc59e96255981ab1933cf"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/ian-porada-webp-480.webp",
+            "bytes": 29158,
+            "sha256": "6d3cf4a7043a784d31daeaf478b0b6ee61bf5a73f2926f51c8cd548b14cef038"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/ian-porada-webp-640.avif",
+            "bytes": 27393,
+            "sha256": "5be1300edde3dba76eae9e552d36992a8ab09c7e34445997b1654c9b4159017a"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/ian-porada-webp-640.webp",
+            "bytes": 40140,
+            "sha256": "36a95f43d2424bc53fa9d315020774a615f3dd39bca14a75d3622a4dba3fad54"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/ian-porada-webp-768.avif",
+            "bytes": 33228,
+            "sha256": "5ce9010d6f4ea2ad23b00695d8ddd5721f562e9e978a1adaea38d02aaf1610cb"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/ian-porada-webp-768.webp",
+            "bytes": 49408,
+            "sha256": "8a9b9fce4eeddf8d3d8943d1c7e59565d04767dd32922db7f0d1352f93f4f85b"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/ian-porada-webp-1024.avif",
+            "bytes": 45641,
+            "sha256": "2c4789852ce0cb7ae847df43db9b642c617b0e87681aa71a93922859ca2e08a0"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/ian-porada-webp-1024.webp",
+            "bytes": 67412,
+            "sha256": "27efbcec8b5ac0001fc31f87b4537faca84d2ff4e5dd54445a3e1648c0b65ca3"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/ian-porada-webp-1200.avif",
+            "bytes": 58151,
+            "sha256": "250efaf2a5546760b23998c2e78ecc22c1329202b6e3d6777bf37924f42f15b6"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/ian-porada-webp-1200.webp",
+            "bytes": 80872,
+            "sha256": "9f117cabd139f5fe04d84122ce14d881c0f26d99e90900ae2d6e8f744f6a4348"
+          }
+        }
+      }
+    },
+    "/images/wedding-party/groomsmen/nate-berkebile.webp": {
+      "source": "/images/wedding-party/groomsmen/nate-berkebile.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "sourceSha256": "22b0ed71e84122629b4c9215c05d1967b77af014d07857da4031143e3cdf0d1c",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/nate-berkebile-webp-320.avif",
+            "bytes": 8803,
+            "sha256": "64a3ccca9e6657acbdf046852ca84a5a61405a3f69fec9feba0a36e19c75df4a"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/nate-berkebile-webp-320.webp",
+            "bytes": 12462,
+            "sha256": "1497853e13fc037d05a4dff541dd3333b16f0eb8ac08468bbf533aea8b5b1723"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/nate-berkebile-webp-480.avif",
+            "bytes": 13978,
+            "sha256": "7cd4e54a6da95d15cfcb55cfbc596ca783fab88cc411a06515a90caa5730492b"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/nate-berkebile-webp-480.webp",
+            "bytes": 19482,
+            "sha256": "852ad0b78d66c0f7408c58ae27b0e8111ba4b03275d50953d4d9d47142650c6a"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/nate-berkebile-webp-640.avif",
+            "bytes": 19900,
+            "sha256": "9cd6bd2331e8bf0012e05ed12ee8caea145a6803005034687c99a40858aabdc1"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/nate-berkebile-webp-640.webp",
+            "bytes": 27194,
+            "sha256": "6fc2cca15b0cad1a31bc3a3dd4459bef2103ce08a168f57fd26fe5a3adfee2ed"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/nate-berkebile-webp-768.avif",
+            "bytes": 24310,
+            "sha256": "1e0f930ada334461f7b64a028dbeb8c4c56eeca121f59dceef2659c4acfff119"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/nate-berkebile-webp-768.webp",
+            "bytes": 33870,
+            "sha256": "fb1f8226b0760f9d8558d629e12774ca991799a264823e406c86532cd3b07d2c"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/nate-berkebile-webp-1024.avif",
+            "bytes": 32042,
+            "sha256": "ba8e901242cbbde70fd7c0f83ec8a38063b11b8354b951de360be4932005a1ba"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/nate-berkebile-webp-1024.webp",
+            "bytes": 47796,
+            "sha256": "5b4276e0b2ba3ee150cf229d0eecf95fdf8d6b8fd9aa742d7f7384635762f5df"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/nate-berkebile-webp-1200.avif",
+            "bytes": 39370,
+            "sha256": "d2f3307648ba593d1b09129cc2cbfa97af481501956404bea9704193540ed4aa"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/nate-berkebile-webp-1200.webp",
+            "bytes": 55920,
+            "sha256": "955982ea42ca799ff44db5ad920d8e73cd0014d5e6134606f59f138afd6edfe2"
+          }
+        }
+      }
+    },
+    "/images/wedding-party/groomsmen/tyler-sharpe.webp": {
+      "source": "/images/wedding-party/groomsmen/tyler-sharpe.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "sourceSha256": "8f0f4bf31ae140ca2f56e301b01c67a28e004a4c3851b8e08c42bdb0ea56156c",
+      "configHash": "24094710168e0030a111f35811f2d2fdff148437034db8921c8481e38cd270e5",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/tyler-sharpe-webp-320.avif",
+            "bytes": 10052,
+            "sha256": "7c921939c75605b1ae48971715745f847fa3bb21617bc904a389a3a075ed40c8"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/tyler-sharpe-webp-320.webp",
+            "bytes": 15148,
+            "sha256": "2587e80df0a4152cc8116c381ff7139ee38aa6961f2f64f3dcd34e71ce121372"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/tyler-sharpe-webp-480.avif",
+            "bytes": 16892,
+            "sha256": "5370b9a6a29b3f0386da012a5a30a8929e311ac9e9bd90d47100fb1a86fd6749"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/tyler-sharpe-webp-480.webp",
+            "bytes": 24768,
+            "sha256": "6c1370c9231a1d72e19edde8649825eac0eb4a7c89bb96485d76554aee5b2060"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/tyler-sharpe-webp-640.avif",
+            "bytes": 23800,
+            "sha256": "1fb938ca6a5397fcce1b9b4d130c2b9da3bbfd1231ac2f8b09ba4d03b225481a"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/tyler-sharpe-webp-640.webp",
+            "bytes": 34350,
+            "sha256": "0c9c1864643590162efc7af0362810b57af76d8b9abbf80e4a5ffba038458d67"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/tyler-sharpe-webp-768.avif",
+            "bytes": 29095,
+            "sha256": "d84bcf9ca4f8cb68b2cebc84161011c13d27e61595b33c86c2c00f0d7d391bc9"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/tyler-sharpe-webp-768.webp",
+            "bytes": 42516,
+            "sha256": "17726ac029c8ddf3e684e83a9e4f47d679ff60e3a9527bd7cb48c91146071f6e"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/tyler-sharpe-webp-1024.avif",
+            "bytes": 38505,
+            "sha256": "f736598b87c77f53960d9f7fdb611f66b45ec16e47f5b5730361b9391d1c9921"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/tyler-sharpe-webp-1024.webp",
+            "bytes": 57582,
+            "sha256": "2d81e58d2f4059ac847d34c39a795e736dca3dce67e140786ea6cffcd1a8e0e1"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/tyler-sharpe-webp-1200.avif",
+            "bytes": 48028,
+            "sha256": "cfc5f5926525d80f2466fad08166aa532e00085f40575d82c52b2314386cc755"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/tyler-sharpe-webp-1200.webp",
+            "bytes": 68442,
+            "sha256": "8e2b2810b203eebe722063ba402b7fc04c997cf8d58ab8bead9b6a2729737db4"
+          }
+        }
+      }
+    }
+  }
 }

@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { Images, Play } from 'lucide-react'
+import { ResponsivePicture } from '@/shared/ui/ResponsivePicture'
 import { HERO_POSTER } from '../content/wedding'
 
 /**
@@ -27,10 +28,11 @@ export function HomeHero() {
         style={{ scale: heroScale }}
         className='absolute inset-0 flex items-center justify-center will-change-transform'
       >
-        <img
+        <ResponsivePicture
           src={HERO_POSTER}
           alt=''
           aria-hidden='true'
+          sizes='heroPoster'
           className='max-h-[66svh] w-[min(92vw,72rem)] object-contain opacity-95 sm:max-h-[70vh]'
         />
       </motion.div>

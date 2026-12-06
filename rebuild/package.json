@@ -23,7 +23,7 @@
     "test:e2e": "playwright test",
     "build:seo": "node scripts/generate-sitemap.mjs && node scripts/prerender.mjs && node scripts/check-deploy-assets.mjs",
     "build:seo:check": "node scripts/generate-sitemap.mjs --check && node scripts/prerender.mjs --check",
-    "build:prod": "vite build && npm run build:seo",
+    "build:prod": "npm run media:generate && vite build && npm run build:seo",
     "perf:budgets": "node scripts/check-budgets.mjs",
     "perf:budgets:ci": "node scripts/check-budgets.mjs --mode baseline --json --report-json perf/last-budget-report.json",
     "media:plan": "node scripts/media-optimize.mjs --plan",
