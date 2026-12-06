@@ -46,7 +46,12 @@ import {
   readImageDimensions,
   serializeMediaManifest,
 } from '../src/shared/media/media-pipeline.ts'
-import { parseMediaManifest } from '../src/shared/media/media-manifest.ts'
+import {
+  parseMediaManifest,
+  parseRuntimeManifest,
+  serializeRuntimeManifest,
+  toRuntimeManifest,
+} from '../src/shared/media/media-manifest.ts'
 
 const REBUILD_ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)))
 const DEFAULT_CONFIG_PATH = join(REBUILD_ROOT, 'perf', 'media.config.json')
@@ -441,7 +446,14 @@ async function generate(plans, config, options) {
 
   mkdirSync(dirname(manifestPath), { recursive: true })
   writeFileSync(manifestPath, serializeMediaManifest(manifest))
-  return { sharp, summary, configHash, manifestPath, sourceRoot }
+  // The runtime manifest is what the browser imports; it drops bytes/sha256/
+  // configHash, which only `--check` needs (defect D4).
+  const runtimeManifestPath = resolve(REBUILD_ROOT, config.manifestPath).replace(
+    /\.json$/,
+    '.runtime.json'
+  )
+  writeFileSync(runtimeManifestPath, serializeRuntimeManifest(toRuntimeManifest(manifest)))
+  return { sharp, summary, configHash, manifestPath, runtimeManifestPath, sourceRoot }
 }
 
 function walkOutput(dir) {
@@ -511,6 +523,22 @@ function check(config) {
     if (bytes.length !== file.bytes || sha256(bytes) !== file.sha256) {
       stale.push(file.publicPath)
     }
+  }
+
+  // The runtime manifest is what the browser imports, so it must not drift from
+  // the full one. Without this, a stale runtime file would silently ship.
+  const runtimePath = manifestPath.replace(/\.json$/, '.runtime.json')
+  if (!existsSync(runtimePath)) {
+    stale.push('media-manifest.runtime.json (missing)')
+  } else {
+    const actual = readFileSync(runtimePath, 'utf8')
+    try {
+      parseRuntimeManifest(JSON.parse(actual))
+    } catch (error) {
+      stale.push(`media-manifest.runtime.json (invalid: ${error.message})`)
+    }
+    const expected = serializeRuntimeManifest(toRuntimeManifest(manifest))
+    if (actual !== expected) stale.push('media-manifest.runtime.json (out of sync)')
   }
 
   return { ok: missing.length === 0 && stale.length === 0, missing, stale, total }

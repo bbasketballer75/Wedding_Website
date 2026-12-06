@@ -3,7 +3,7 @@ import {
   defaultMediaManifest,
   getResponsiveImageSources,
   resolveSizes,
-  type MediaManifest,
+  type RuntimeMediaManifest,
 } from '@/shared/media/responsive-image'
 
 export interface ResponsivePictureProps extends ImgHTMLAttributes<HTMLImageElement> {
@@ -11,7 +11,7 @@ export interface ResponsivePictureProps extends ImgHTMLAttributes<HTMLImageEleme
   /** `sizes` attribute, or one of the `IMAGE_SIZES` presets. */
   sizes?: string
   /** Manifest injection for tests; defaults to the generated one. */
-  manifest?: MediaManifest
+  manifest?: RuntimeMediaManifest
   /** Set false to force a plain `<img>` even when the manifest owns the URL. */
   responsive?: boolean
 }

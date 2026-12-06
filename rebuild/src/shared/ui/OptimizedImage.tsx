@@ -13,8 +13,8 @@ import {
   defaultMediaManifest,
   getResponsiveImageSources,
   resolveSizes,
-  type MediaManifest,
   type ResponsiveImageSources,
+  type RuntimeMediaManifest,
 } from '@/shared/media/responsive-image'
 
 /**
@@ -75,7 +75,7 @@ export interface OptimizedImageProps extends Omit<
   dominantColor?: string
   aspectRatio?: string | number
   /** Manifest injection for tests/storybooks; defaults to the generated one. */
-  manifest?: MediaManifest
+  manifest?: RuntimeMediaManifest
   /** Force/disable the responsive `<picture>` path. */
   responsive?: boolean
   fetchPriority?: ImageFetchPriority
@@ -361,7 +361,7 @@ export interface ResponsiveImageProps extends ImgHTMLAttributes<HTMLImageElement
   priority?: boolean
   quality?: number
   /** Manifest injection for tests; defaults to the generated manifest. */
-  manifest?: MediaManifest
+  manifest?: RuntimeMediaManifest
   sizes?: string
 }
 
