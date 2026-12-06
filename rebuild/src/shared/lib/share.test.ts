@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { canNativeShare, sharePhoto } from './share'
+import { canNativeShare, sharePhoto, shouldPreferNativeShare } from './share'
 
 afterEach(() => {
   vi.unstubAllGlobals()
@@ -8,6 +8,15 @@ afterEach(() => {
 
 function stubNavigator(value: unknown) {
   Object.defineProperty(navigator, 'share', { configurable: true, writable: true, value })
+}
+
+/** jsdom does not implement matchMedia, so it has to be installed explicitly. */
+function stubMatchMedia(matches: boolean) {
+  Object.defineProperty(window, 'matchMedia', {
+    configurable: true,
+    writable: true,
+    value: vi.fn().mockReturnValue({ matches }),
+  })
 }
 
 describe('canNativeShare', () => {
@@ -19,6 +28,25 @@ describe('canNativeShare', () => {
   it('is true when navigator.share exists', () => {
     stubNavigator(vi.fn())
     expect(canNativeShare()).toBe(true)
+  })
+})
+
+describe('shouldPreferNativeShare', () => {
+  it('is false without the Web Share API', () => {
+    stubNavigator(undefined)
+    expect(shouldPreferNativeShare()).toBe(false)
+  })
+
+  it('is false on a desktop pointer', () => {
+    stubNavigator(vi.fn())
+    stubMatchMedia(false)
+    expect(shouldPreferNativeShare()).toBe(false)
+  })
+
+  it('is true on a touch pointer with the API available', () => {
+    stubNavigator(vi.fn())
+    stubMatchMedia(true)
+    expect(shouldPreferNativeShare()).toBe(true)
   })
 })
 

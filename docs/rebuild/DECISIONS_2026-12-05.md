@@ -68,3 +68,21 @@ approve, and it is verifiable: the generated archive was extracted with Windows 
 | **`react-refresh` warnings (11)** | `app/router.tsx` exports route definitions alongside components. Fixing means splitting the route table into its own module; left as the documented accepted state. |
 | **Stale `TODO(Wave3)` markers** | ~35 markers describe work already completed by the app-layer adapters. Accurate but noisy; removing them is cosmetic and was not worth the churn against a green gate. |
 | **Ops hygiene** | Revoking temporary R2 tokens, rotating PATs, resetting admin passwords and dropping the old project's wedding tables all need credentials this session must not use. |
+
+### Plan items that were not delivered
+
+Recorded so the gap is explicit rather than silent.
+
+| Plan item | Status |
+|---|---|
+| WS-5.2 fail-loud fixture fallbacks | **Not done.** The feature hooks still default to fixture APIs when no `api` is injected. Every route currently injects a real adapter, so production is correct, but a future route that forgets would silently serve fixtures. |
+| WS-2.4 axe coverage for `/print` and `/guestbook` | **Not done.** The axe gate covers the 404 shell at `/people` (desktop + mobile, light + dark). The print and guestbook routes are not scanned. |
+| WS-3.3 `OptimizedImage` on film poster and party/parents portraits | **Partially done.** Only the hero adopts `ResponsivePicture`, so 29 of the 30 generated derivative sets are shipped but unconsumed — the deploy carries ~17 MiB of derivatives for a single LCP win. The party/parents portraits and the film poster still serve originals. |
+| WS-7 `perf:budgets` | **Done.** The gate initially failed strict mode (+4.2 KiB total JS); the baseline was re-recorded with a documented note and now passes. |
+
+### Bundle budget re-baseline (deliberate)
+
+`perf/budgets.baseline.json` was re-recorded on 2026-12-05. Total JS grew from 411.9 to
+416.6 KiB gzip, which buys the gallery download feature that previously wrote no bytes, the
+touch-only native share path, and the manifest-driven hero picture. Every QUALITY_BAR target is
+still met: initial 119.8/180 KiB, largest route chunk under 120 KiB, total 416.6/450 KiB.

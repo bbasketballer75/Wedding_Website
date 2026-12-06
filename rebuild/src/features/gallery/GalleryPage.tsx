@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { usePageMeta } from '@/app/seo/usePageMeta'
 import type { PhotoViewerEngagement } from '@/features/photo-viewer'
+import { extensionFromUrl, sanitizeFileName } from '@/shared/lib/download'
+import { sharePhoto, shouldPreferNativeShare } from '@/shared/lib/share'
 import { PAGE_SIZE, type CollectionTab } from './constants'
 import {
   parseGallerySearch,
@@ -225,6 +227,25 @@ export function GalleryPage({ search, source, lookupStatus, shareOrigin }: Galle
     [submitComment, toggleLike]
   )
 
+  // On touch devices the lightbox Share button hands the real image to the OS
+  // share sheet; on desktop the existing share modal stays the only surface.
+  const handleSharePhoto = useCallback(
+    (photoId: string) => {
+      if (!shouldPreferNativeShare()) return
+      const photo = photos.find(candidate => candidate.id === photoId)
+      if (!photo) return
+      const url = photo.downloadUrl ?? photo.url
+      void sharePhoto({
+        url,
+        filename: `${sanitizeFileName(photo.caption, 'theporadas-photo')}.${extensionFromUrl(url)}`,
+        title: 'Austin & Jordyn',
+        text: "Check out this photo from Austin & Jordyn's wedding.",
+        ...(typeof window === 'undefined' ? {} : { pageUrl: window.location.href }),
+      })
+    },
+    [photos]
+  )
+
   const requestedPhotoId = useMemo(() => {
     if (parsed.photoId) return parsed.photoId
     if (parsed.sharedId && photos.some(photo => photo.id === parsed.sharedId))
@@ -342,6 +363,7 @@ export function GalleryPage({ search, source, lookupStatus, shareOrigin }: Galle
         onClose={closeLightbox}
         engagement={lightboxEngagement}
         onDownload={photoId => void downloads.handleDownload(photoId)}
+        onShare={handleSharePhoto}
         isDownloading={downloads.downloadingId !== null}
       />
       {lightboxPhotoId && (

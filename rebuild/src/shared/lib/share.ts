@@ -29,6 +29,19 @@ export function canNativeShare(): boolean {
 }
 
 /**
+ * Whether a share action should prefer the native sheet over the in-page modal.
+ *
+ * Only on touch devices: there the OS share sheet is the expected surface and
+ * attaching the real image is the whole point. On desktop the existing share
+ * modal stays the single UI, so clicking Share never opens two sheets at once.
+ */
+export function shouldPreferNativeShare(): boolean {
+  if (!canNativeShare()) return false
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false
+  return window.matchMedia('(pointer: coarse)').matches
+}
+
+/**
  * Share a photo. Prefers a real file attachment, then a link, and reports
  * `unsupported` when the browser has no Web Share API at all.
  */
