@@ -34,7 +34,7 @@
     "cutover:verify": "node ../tools/cutover/apply-forward-migrations.mjs --dry-run"
   },
   "dependencies": {
-    "@fontsource/cormorant-garamond": "5.3.0",
+    "@fontsource/cormorant-garamond": "5.3.1",
     "@fontsource/instrument-sans": "5.3.0",
     "@fontsource/pinyon-script": "5.3.0",
     "@supabase/supabase-js": "^2.119.0",
