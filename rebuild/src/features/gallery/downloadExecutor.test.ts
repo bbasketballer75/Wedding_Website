@@ -139,9 +139,37 @@ describe('executeBatchDownload', () => {
     expect(captured.names).toEqual([BATCH_ARCHIVE_NAME])
   })
 
-  it('surfaces a server-pack failure', async () => {
+  it('falls back to an in-browser zip when the server endpoint is unavailable', async () => {
+    const captured = captureDownloads()
+    // The function does not exist until the next deploy, so a 404 here must not
+    // strand a guest who selected 21-50 photos.
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, status: 404 })
+      .mockResolvedValue(okResponse('bytes'))
+    vi.stubGlobal('fetch', fetchMock)
+
+    const result = await executeBatchDownload({
+      plan: {
+        strategy: 'server-pack',
+        count: 1,
+        endpoint: '/.netlify/functions/download-pack',
+      },
+      photos: [makePhoto(1)],
+    })
+
+    expect(result).toEqual({ delivered: 1, failed: 0 })
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+    expect(captured.names).toEqual([BATCH_ARCHIVE_NAME])
+  })
+
+  it('falls back when the endpoint request throws outright', async () => {
     captureDownloads()
-    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 502 }))
+    const fetchMock = vi
+      .fn()
+      .mockRejectedValueOnce(new Error('network down'))
+      .mockResolvedValue(okResponse('bytes'))
+    vi.stubGlobal('fetch', fetchMock)
 
     await expect(
       executeBatchDownload({
@@ -152,7 +180,7 @@ describe('executeBatchDownload', () => {
         },
         photos: [makePhoto(1)],
       })
-    ).rejects.toThrow('could not build your download (502)')
+    ).resolves.toEqual({ delivered: 1, failed: 0 })
   })
 
   it('rejects an invalid plan and an empty queue', async () => {

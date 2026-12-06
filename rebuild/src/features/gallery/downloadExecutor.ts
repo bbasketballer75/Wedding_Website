@@ -89,22 +89,31 @@ async function runServerPack(options: BatchDownloadOptions): Promise<BatchDownlo
   if (!plan.endpoint) throw new Error('The batch download service is unavailable.')
 
   onProgress?.(5, `Requesting ${photos.length} photos from the archive server...`)
-  const response = await fetch(plan.endpoint, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ photoIds: photos.map(photo => photo.id) }),
-    ...(signal ? { signal } : {}),
-  })
+  try {
+    const response = await fetch(plan.endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ photoIds: photos.map(photo => photo.id) }),
+      ...(signal ? { signal } : {}),
+    })
 
-  if (!response.ok) {
-    throw new Error(`The archive server could not build your download (${response.status}).`)
+    if (!response.ok) throw new Error(`status ${response.status}`)
+
+    onProgress?.(85, 'Saving your ZIP file...')
+    const bytes = new Uint8Array(await response.arrayBuffer())
+    triggerBytesDownload(bytes, BATCH_ARCHIVE_NAME)
+    onProgress?.(100, `Downloaded ${photos.length} photos.`)
+    return { delivered: photos.length, failed: 0 }
+  } catch {
+    // The server function only exists once it is deployed. Until then this
+    // endpoint 404s, and a guest selecting 21-50 photos would be stranded by
+    // a deploy-ordering dependency they cannot see. Falling back to an
+    // in-browser ZIP removes that trap entirely: 50 photos is a few MB of
+    // memory, and the function stays a server-side optimisation rather than a
+    // hard requirement.
+    onProgress?.(10, 'Archive server unavailable — packaging in your browser instead...')
+    return runClientZip(options)
   }
-
-  onProgress?.(85, 'Saving your ZIP file...')
-  const bytes = new Uint8Array(await response.arrayBuffer())
-  triggerBytesDownload(bytes, BATCH_ARCHIVE_NAME)
-  onProgress?.(100, `Downloaded ${photos.length} photos.`)
-  return { delivered: photos.length, failed: 0 }
 }
 
 /**
