@@ -11,6 +11,7 @@
  * No component changes are needed — the page takes `api` as an injected prop.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { assertLiveDataBoundary } from '@/shared/lib/require-live-api'
 import {
   ACTIVITY_COPY,
   ACTIVITY_FEED_LIMIT,
@@ -106,6 +107,7 @@ export function useActivityFeed({
   initialLimit = ACTIVITY_FEED_LIMIT,
   pageSize = ACTIVITY_PAGE_SIZE,
 }: UseActivityFeedOptions = {}): UseActivityFeedResult {
+  assertLiveDataBoundary('Activity', api !== undefined)
   const client = useMemo(() => api ?? createStubActivityApi(), [api])
   const [items, setItems] = useState<ActivityItem[]>([])
   const [isLoading, setIsLoading] = useState(true)

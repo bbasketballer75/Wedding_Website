@@ -13,6 +13,7 @@
  */
 import { useCallback, useMemo, useState } from 'react'
 import { mediaPaths } from '@/shared/data/media'
+import { assertLiveDataBoundary } from '@/shared/lib/require-live-api'
 import { CLIENT_ZIP_LIMIT, MAX_SELECTION, collectionTabs, type CollectionTab } from './constants'
 import { CURATED_PHOTOS, LIVE_PHOTOS, UPLOAD_STATUS_FIXTURE } from './fixtures'
 
@@ -364,7 +365,9 @@ export interface GalleryPhotosResult {
  * Frozen data behavior: curated photos are ALWAYS available (the page renders
  * them even when the live fetch fails); live rows merge on top, deduped.
  */
-export function useGalleryPhotos(source: GalleryPhotosSource = STUB_GALLERY_SOURCE) {
+export function useGalleryPhotos(injectedSource?: GalleryPhotosSource) {
+  assertLiveDataBoundary('Gallery', injectedSource !== undefined)
+  const source = injectedSource ?? STUB_GALLERY_SOURCE
   const curated = source.curated ?? CURATED_PHOTOS
   const live = source.live ?? LIVE_PHOTOS
   const photos = useMemo(() => mergeGalleryPhotos(curated, live), [curated, live])

@@ -103,4 +103,52 @@ describe('Avatar', () => {
     expect(image).toHaveClass('custom-image')
     expect(image.style.objectPosition).toBe('center 20%')
   })
+
+describe('Avatar responsive portraits', () => {
+  it('serves a manifest-owned portrait as a picture and keeps the original src', () => {
+    render(<Avatar src='/images/parents/christine.webp' alt='Christine' />)
+
+    const image = screen.getByRole('img', { name: 'Christine' })
+    expect(image).toHaveAttribute('src', '/images/parents/christine.webp')
+    expect(image).toHaveAttribute('sizes', '160px')
+
+    const picture = document.querySelector('picture')
+    expect(picture).not.toBeNull()
+    expect(picture).toHaveClass('contents')
+    const types = [...document.querySelectorAll('picture source')].map(source =>
+      source.getAttribute('type')
+    )
+    expect(types).toEqual(['image/avif', 'image/webp'])
+  })
+
+  it('does not wrap a URL the media pipeline does not own', () => {
+    render(<Avatar src='/images/not-in-the-manifest.webp' alt='Other' />)
+    expect(document.querySelector('picture')).toBeNull()
+    expect(screen.getByRole('img', { name: 'Other' })).toHaveAttribute(
+      'src',
+      '/images/not-in-the-manifest.webp'
+    )
+  })
+
+  it('still retries a failed portrait and then falls back to initials', () => {
+    vi.spyOn(Date, 'now').mockReturnValue(99)
+    render(
+      <Avatar src='/images/parents/christine.webp' alt='Christine' fallback='Christine Porada' />
+    )
+
+    fireEvent.error(screen.getByRole('img'))
+    expect(screen.getByRole('img')).toHaveAttribute(
+      'src',
+      '/images/parents/christine.webp?retry=99'
+    )
+
+    fireEvent.error(screen.getByRole('img'))
+    expect(screen.getByText('CP')).toBeInTheDocument()
+  })
+
+  it('honours a custom sizes value', () => {
+    render(<Avatar src='/images/parents/christine.webp' alt='Christine' sizes='96px' />)
+    expect(screen.getByRole('img', { name: 'Christine' })).toHaveAttribute('sizes', '96px')
+  })
+})
 })

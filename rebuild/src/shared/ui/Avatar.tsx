@@ -8,6 +8,7 @@ import {
   type HTMLAttributes,
 } from 'react'
 import { cn } from '@/shared/lib/cn'
+import { ResponsivePicture } from './ResponsivePicture'
 
 export interface AvatarProps extends HTMLAttributes<HTMLDivElement> {
   src?: string
@@ -16,6 +17,11 @@ export interface AvatarProps extends HTMLAttributes<HTMLDivElement> {
   size?: 'sm' | 'md' | 'lg' | 'xl'
   imgClassName?: string
   imgStyle?: CSSProperties
+  /**
+   * `sizes` for the responsive picture. Defaults to the largest avatar the
+   * family tree renders (160 CSS px), so a DPR-2 card picks the 320w tier.
+   */
+  sizes?: string
 }
 
 const sizeClasses = {
@@ -38,9 +44,32 @@ const getInitials = (name: string) => {
  * Frozen `Avatar` port (`src/components/ui/Avatar.tsx`): initials fallback,
  * one automatic retry with a cache-busting `?retry=` token on load error, and
  * reset-on-src-change. Class strings and markup are the oracle's.
+ *
+ * The image is rendered through `ResponsivePicture`, so a portrait the media
+ * pipeline owns (wedding party, parents, couple) is served as AVIF/WebP at the
+ * right width instead of a 20 MiB PNG original. The `picture` element uses
+ * `display: contents`, so the wrapper's rounded-full/overflow-hidden styling is
+ * unchanged, and URLs the pipeline does not own still render a plain `<img>`.
+ *
+ * `key={retryToken}` matters: with a `srcset` present the browser ignores the
+ * `src` attribute, so appending `?retry=` alone would no longer force a
+ * re-request. Remounting the picture preserves the frozen retry behaviour.
  */
 export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
-  ({ className, imgClassName, imgStyle, src, alt, fallback, size = 'md', ...props }, ref) => {
+  (
+    {
+      className,
+      imgClassName,
+      imgStyle,
+      src,
+      alt,
+      fallback,
+      size = 'md',
+      sizes = '160px',
+      ...props
+    },
+    ref
+  ) => {
     const [error, setError] = useState(false)
     const [retryToken, setRetryToken] = useState(0)
     const hasRetriedRef = useRef(false)
@@ -72,9 +101,11 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
         {...props}
       >
         {resolvedSrc && !error ? (
-          <img
+          <ResponsivePicture
+            key={retryToken}
             src={resolvedSrc}
             alt={alt}
+            sizes={sizes}
             className={cn('h-full w-full object-cover object-center', imgClassName)}
             style={imgStyle}
             onLoad={() => setError(false)}

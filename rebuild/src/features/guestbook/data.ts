@@ -13,6 +13,7 @@
  * so wiring is mechanical; no component changes are needed.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { assertLiveDataBoundary } from '@/shared/lib/require-live-api'
 import { COMPOSER_LIMITS, CLIENT_RATE_LIMIT, GUESTBOOK_COPY } from './constants'
 import { createRateLimiter, formatTimeRemaining, type RateLimiter } from './rateLimit'
 import {
@@ -128,6 +129,7 @@ export interface UseGuestbookFeedResult {
 }
 
 export function useGuestbookFeed({ api }: UseGuestbookFeedOptions = {}): UseGuestbookFeedResult {
+  assertLiveDataBoundary('Guestbook', api !== undefined)
   const client = useMemo(() => api ?? createStubGuestbookApi(), [api])
   const [messages, setMessages] = useState<GuestbookMessage[]>([])
   const [isLoading, setIsLoading] = useState(true)

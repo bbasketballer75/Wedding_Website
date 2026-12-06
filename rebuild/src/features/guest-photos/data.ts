@@ -20,6 +20,7 @@
  * No component changes are needed for that swap.
  */
 import { useCallback, useEffect, useMemo, useState } from 'react'
+import { assertLiveDataBoundary } from '@/shared/lib/require-live-api'
 import {
   FEATURED_PHOTO_LIMIT,
   GUEST_PHOTOS_COPY,
@@ -99,6 +100,7 @@ export interface UseGuestPhotosDataResult {
 export function useGuestPhotosData({
   api,
 }: UseGuestPhotosDataOptions = {}): UseGuestPhotosDataResult {
+  assertLiveDataBoundary('Guest photos', api !== undefined)
   const client = useMemo(() => api ?? createStubGuestPhotosApi(), [api])
   const [uploads, setUploads] = useState<GuestPhotoUpload[]>([])
   const [isLoading, setIsLoading] = useState(true)

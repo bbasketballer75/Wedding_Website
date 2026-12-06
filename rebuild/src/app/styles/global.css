@@ -239,6 +239,25 @@ body {
     backdrop-filter: blur(18px);
   }
 
+  /*
+   * Fixed chrome surface for the header.
+   *
+   * The header floats above pages whose own surface is not always theme-aware:
+   * `/film` and `/gallery` hard-code `bg-cream-50`, so a 7%-opacity
+   * `--ui-surface` panel let the dark theme's light nav labels sit on a cream
+   * page and become unreadable (the default theme, on two public routes).
+   *
+   * This surface is near-opaque canvas, so the header's contrast depends only on
+   * the theme and never on the page behind it.
+   */
+  .header-panel {
+    border: 1px solid var(--ui-border);
+    background: color-mix(in srgb, var(--ui-canvas) 94%, transparent);
+    color: var(--ui-text);
+    box-shadow: var(--ui-shadow);
+    backdrop-filter: blur(18px);
+  }
+
   .theme-card {
     border: 1px solid var(--ui-border);
     background: var(--ui-surface-elevated);
