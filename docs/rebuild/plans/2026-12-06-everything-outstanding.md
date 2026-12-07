@@ -3,6 +3,39 @@
 Branch `improvement/2026-12-05`. Written 2026-12-06. Every item below was verified against the
 working tree, not recalled. Ordered by cost of leaving it alone.
 
+## Status (updated 2026-12-06)
+
+| Phase | Item | State |
+|---|---|---|
+| P6.3 | Deploy-ordering trap on the batch download | **Done** — server path falls back to an in-browser ZIP |
+| P3.1 | `npm audit` critical | **Done** — 0 vulnerabilities |
+| P0.1 | 119 KB manifest in the bundle | **Done** — Avatar chunk 89.8 -> 47.8 KB, total JS 416.6 -> 402.0 KiB |
+| P1.1 | `/film` dark axe failure | **Done** — was never a flake; it was two WCAG 2.5.3 failures. Gate is 26/26 |
+| P2.1 | Parent-dance card backgrounds | **Done, differently** — derivatives were 894 KB against 119 KB of originals, so they are no longer generated |
+| P2.2 | Film poster derivative | **Done** — excluded from generation; `<video poster>` cannot negotiate formats |
+| P3.2 | Dead `OptimizedImage` family | **Done** — deleted |
+| P4.1 | Gallery slideshow | **Open** |
+| P5.1 | 11 `react-refresh` warnings | **Open** |
+| P5.2 | ~35 stale `TODO(Wave3)` markers | **Open** |
+| P6.1 | Re-capture visual baselines | **Open — must happen after deploy** |
+| P6.2 | `sharp` at build time | **Open — decision** |
+| P7 | Owner actions needing credentials | **Open — owner only** |
+| P8 | Two writers on one checkout | **Open — process** |
+
+### A finding that changed the plan
+
+`app/route-loaders.tsx` defines a preload-aware lazy mechanism whose doc says it fixes a measured
+CLS defect, and `main.tsx` does call `preloadInitialRoute()`. But `router.tsx` renders every route
+through plain `React.lazy`, which still suspends on first render even when the module is cached —
+so the mechanism was half-wired and `routeComponents` was used only inside its own module.
+
+Converting the router was attempted and reverted: it needs type bridging for TanStack's component
+option and two routes (`/gallery`, `/guest/$token`) need prop-passing wrappers. It is **not** a live
+defect — the shell's footer gating (`display:none` until `main` has real height) independently
+prevents the shift, and measured CLS is 0.0000–0.0007. Treat it as an unused abstraction to either
+adopt or delete, not as a bug.
+
+
 ## Baseline (all green today)
 
 | Gate | Result |
