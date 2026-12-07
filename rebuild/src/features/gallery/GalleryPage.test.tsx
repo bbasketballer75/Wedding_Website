@@ -191,6 +191,8 @@ describe('GalleryPage', () => {
     expect(document.querySelector('meta[property="og:image"]')?.getAttribute('content')).toBe(
       'https://www.theporadas.com/images/engagement/PoradaProposal-29.webp'
     )
+    expect(document.querySelector('meta[property="og:image:width"]')).toBeNull()
+    expect(document.querySelector('meta[property="og:image:height"]')).toBeNull()
   })
 
   it('opens ?collection= and applies ?q= from the URL contract', () => {
