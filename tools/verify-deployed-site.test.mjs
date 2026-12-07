@@ -29,6 +29,7 @@ async function verifyFixture(overrides = {}) {
     type = mediaType,
     status = 200,
     extra = '',
+    bodyHtml = '',
     csp = "default-src 'self'",
   } = overrides
   const server = createServer((req, res) => {
@@ -43,7 +44,7 @@ async function verifyFixture(overrides = {}) {
           <meta name="twitter:url" content="${canonical}">
           <meta property="og:image" content="${imageUrl}"><meta name="twitter:image" content="${imageUrl}">
           <meta property="og:image:width" content="${declaredWidth}"><meta property="og:image:height" content="${height}">
-          <link rel="stylesheet" href="/assets/example.css">${extra}</head>`)
+          <link rel="stylesheet" href="/assets/example.css">${extra}</head><body>${bodyHtml}</body>`)
       case '/admin/login':
       case '/sw.js':
         return res.end()
@@ -83,7 +84,40 @@ test('verifies raw crawler tags, decodes the shared poster and checks deployment
   assert.match(stdout, /Deployed site verification passed/)
 })
 
+test('accepts unrelated hosts and URLs that only mention the retired domain in a path or query', async () => {
+  const { stdout } = await verifyFixture({
+    extra: '<meta property="og:see_also" content="https://austinandjordyn.com.example.test/">',
+    bodyHtml: `<a href="https://notaustinandjordyn.com/">Archive</a>
+      <img src="/archive/austinandjordyn.com">
+      <img srcset="https://example.test/path,https://austinandjordyn.com/asset 1x, /large.png 2x">
+      <a href="https://example.test/?from=https://austinandjordyn.com/">Origin</a>`,
+  })
+  assert.match(stdout, /Deployed site verification passed/)
+})
+
 for (const [name, overrides, errors] of [
+  [
+    'retired hostname in body links',
+    { bodyHtml: '<a href="https://AUSTINANDJORDYN.COM.:443/archive/">Old site</a>' },
+    [/FAIL: Root HTML.*retired/],
+  ],
+  [
+    'retired subdomain in metadata',
+    { extra: '<meta property="og:see_also" content="//archive.AUSTINANDJORDYN.COM/">' },
+    [/FAIL: Root HTML.*retired/],
+  ],
+  [
+    'retired hostname in nested JSON-LD',
+    {
+      extra: String.raw`<script type="application/ld+json">{"@graph":[{"sameAs":["https:\/\/old.AUSTINANDJORDYN.COM/"]}]}</script>`,
+    },
+    [/FAIL: Root HTML.*retired/],
+  ],
+  [
+    'retired hostname in a responsive image candidate',
+    { bodyHtml: '<img srcset="/small.png 1x,//images.AUSTINANDJORDYN.COM/large.png 2x">' },
+    [/FAIL: Root HTML.*retired/],
+  ],
   [
     'retired social URL in both cards',
     { imageUrl: new URL('/images/og-image.webp', catalog.siteUrl).href },

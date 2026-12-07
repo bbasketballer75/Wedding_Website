@@ -14,6 +14,7 @@ if (!target) {
 const home = catalog.routes.find(route => route.path === '/')
 const canonical = new URL(home.canonicalPath, catalog.siteUrl).href
 const socialImage = new URL(home.ogImage, catalog.siteUrl)
+const retiredDomain = 'austinandjordyn.com'
 
 function check(condition, message) {
   if (condition) console.log(`OK: ${message}`)
@@ -37,6 +38,61 @@ function headTags(head, tagName) {
 
 function linksWithRel(links, rel) {
   return links.filter(link => link.rel?.toLowerCase().split(/\s+/).includes(rel))
+}
+
+function usesRetiredHost(value) {
+  const host = URL.parse(value, canonical)?.hostname.toLowerCase().replace(/\.$/, '')
+  return host === retiredDomain || host?.endsWith(`.${retiredDomain}`)
+}
+
+function srcsetUsesRetiredHost(value) {
+  // A comma inside a URL is valid. Descriptors end at a comma, or a URL token
+  // ending in a comma can introduce the next candidate without a descriptor.
+  let rest = value
+  let match
+  while ((match = /^[,\s]*([^,\s]\S*)/.exec(rest))) {
+    const url = match[1]
+    if (usesRetiredHost(url.replace(/,+$/, ''))) return true
+    rest = rest.slice(match[0].length)
+    if (!url.endsWith(',')) {
+      const comma = rest.indexOf(',')
+      if (comma < 0) break
+      rest = rest.slice(comma + 1)
+    }
+  }
+  return false
+}
+
+function jsonUsesRetiredHost(value) {
+  if (typeof value === 'string') return usesRetiredHost(value)
+  return (
+    value &&
+    typeof value === 'object' &&
+    Object.entries(value).some(([key, child]) => usesRetiredHost(key) || jsonUsesRetiredHost(child))
+  )
+}
+
+function hasRetiredReference(node) {
+  const attrs = Object.fromEntries((node.attrs ?? []).map(({ name, value }) => [name, value]))
+  for (const [name, value] of Object.entries(attrs)) {
+    if (name === 'srcset' || name === 'imagesrcset') {
+      if (srcsetUsesRetiredHost(value)) return true
+    } else if (name === 'ping' || name === 'itemtype') {
+      if (value.split(/\s+/).some(usesRetiredHost)) return true
+    } else if (usesRetiredHost(value)) return true
+  }
+  if (node.tagName === 'meta' && attrs['http-equiv']?.toLowerCase() === 'refresh') {
+    const destination = attrs.content?.match(/^[\d.]+\s*[;,]\s*(?:url\s*=\s*)?["']?([^"']+)/i)?.[1]
+    if (destination && usesRetiredHost(destination)) return true
+  }
+  if (
+    node.tagName === 'script' &&
+    attrs.type?.split(';')[0].trim().toLowerCase() === 'application/ld+json'
+  ) {
+    const json = node.childNodes.map(child => child.value).join('')
+    if (jsonUsesRetiredHost(JSON.parse(json))) return true
+  }
+  return (node.content?.childNodes ?? node.childNodes ?? []).some(hasRetiredReference)
 }
 
 function expectValue(values, expected, label) {
@@ -112,7 +168,10 @@ async function main() {
   ]) {
     expectMeta(tags, name, value)
   }
-  check(!html.includes('austinandjordyn.com'), 'Root HTML is free of the retired domain.')
+  check(
+    !hasRetiredReference(rootElement),
+    'Root HTML is free of references to the retired hostname.'
+  )
   const sitemapUrl = new URL('/sitemap.xml', catalog.siteUrl)
   check(
     (await robots.text()).includes(`Sitemap: ${sitemapUrl.href}`),
