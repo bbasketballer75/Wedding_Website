@@ -3,6 +3,54 @@
 Branch `improvement/2026-12-05`. Written 2026-12-06. Every item below was verified against the
 working tree, not recalled. Ordered by cost of leaving it alone.
 
+## Status (updated 2026-12-06, after execution)
+
+| Phase | Item | State |
+|---|---|---|
+| P6.3 | Deploy-ordering trap on the batch download | **Done** — server path falls back to an in-browser ZIP |
+| P3.1 | `npm audit` critical | **Done** — 0 vulnerabilities |
+| P0.1 | 119 KB manifest in the bundle | **Done** — Avatar chunk 89.8 -> 47.8 KB, total JS 416.6 -> 402.3 KiB |
+| P1.1 | `/film` dark axe failure | **Done** — two WCAG 2.5.3 failures, not a flake. Gate is 26/26 |
+| P2.1 | Parent-dance card backgrounds | **Done, differently** — derivatives were 894 KB against 119 KB of originals, so they are no longer generated |
+| P2.2 | Film poster derivative | **Done** — excluded; `<video poster>` cannot negotiate formats |
+| P3.2 | Dead `OptimizedImage` family | **Done** — deleted |
+| route-loaders | Half-wired abstraction | **Done** — router adopted it; lint went from 11 warnings to 0 |
+| P5.1 | `react-refresh` warnings | **Done** — 0 warnings |
+| P5.2 | Stale `TODO(WaveN)` markers | **Done** — 0 remain |
+| P4.1 | Gallery slideshow | **Done** — `useSlideshow` + lightbox control |
+| P6.2 | `sharp` at build time | **Done** — generation failure warns instead of failing the deploy |
+| P6.1 | Re-capture visual baselines | **Open — must happen after deploy** |
+| P7 | Owner actions needing credentials | **Open — owner only** |
+| P8 | Two writers on one checkout | **Open — process** |
+
+## Two live data gaps found while clearing P5.2
+
+Both were hidden behind stale TODO comments that read as if the work were merely pending.
+
+1. **Gallery likes and comments do nothing in production.** `useGalleryEngagement` is a no-op
+   and `GalleryPage` passes it to both the grid and the lightbox. The database has
+   `toggle_photo_like` and `photo_comments`; wiring needs a data layer plus an owner decision on
+   whether guest engagement writes survive the D-02 RLS hardening.
+2. **The gallery upload-status panel shows invented data.** `lookupUploadStatus` returns
+   `UPLOAD_STATUS_FIXTURE` and `GalleryRoute` injects no real lookup. Owner-ratified R19/OD-2 says
+   the lookup must be token-gated rather than email-based, so this needs a product decision, not
+   just a data-layer call.
+
+Neither was fixed: both need an owner decision about what the product should do, and guessing
+would risk shipping the wrong behaviour on a live archive.
+
+## The route-loaders decision
+
+`app/route-loaders.tsx` existed to stop `React.lazy` suspending on first render even when the
+module is cached (measured CLS 0.64-1.03). `main.tsx` called `preloadInitialRoute()`, but the
+router still rendered through `React.lazy`, so `routeComponents` was referenced only inside its
+own module.
+
+**Adopted, not deleted** — deleting would have thrown away the early module fetch. Nine prop-less
+routes now come from `routeComponents`; `/gallery` and `/guest/$token` keep a `React.lazy`
+wrapper in their own modules because they take props. `router.tsx` now exports only the router,
+which is what cleared the last react-refresh warnings.
+
 ## Status (updated 2026-12-06)
 
 | Phase | Item | State |
