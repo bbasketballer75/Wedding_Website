@@ -9,7 +9,8 @@ import {
   parseGallerySearch,
   queuedPhotosForIds,
   useDownloadQueue,
-  useGalleryEngagement,
+  EMPTY_PHOTO_ENGAGEMENT,
+  type PhotoEngagementView,
   useGalleryPhotos,
   type GalleryPhotosSource,
   type GalleryPhoto,
@@ -41,9 +42,14 @@ export interface GalleryPageProps {
   search?: Record<string, unknown>
   /** Data source seam: the Lead swaps this for `shared/data` hooks after Wave 3. */
   source?: GalleryPhotosSource
-  /** Upload-lookup seam (tests / future data layer). */
   /** Share-link origin (tests); defaults to `window.location.origin`. */
   shareOrigin?: string
+  /**
+   * Injected engagement hook for the photo the lightbox is showing. The app
+   * layer passes the real one; the default returns an inert view so the page
+   * stays renderable in isolation. Called unconditionally, as a hook.
+   */
+  usePhotoEngagement?: (photoId: string | null) => PhotoEngagementView
 }
 
 /**
@@ -56,7 +62,14 @@ export interface GalleryPageProps {
  * lookup, curated fallback, infinite paging, query-param handling and the
  * lightbox slot seam (lightbox itself is W5-2).
  */
-export function GalleryPage({ search, source, shareOrigin }: GalleryPageProps) {
+const inertPhotoEngagement = (): PhotoEngagementView => EMPTY_PHOTO_ENGAGEMENT
+
+export function GalleryPage({
+  search,
+  source,
+  shareOrigin,
+  usePhotoEngagement = inertPhotoEngagement,
+}: GalleryPageProps) {
   const rawSearch = useMemo(() => {
     if (search) return search
     if (typeof window === 'undefined') return {}
@@ -93,7 +106,6 @@ export function GalleryPage({ search, source, shareOrigin }: GalleryPageProps) {
     })
 
   const selection = useDownloadQueue(initialQueue)
-  const { toggleLike, submitComment } = useGalleryEngagement()
 
   const [toasts, setToasts] = useState<
     Array<{ id: number; message: string; kind: GalleryToastKind }>
@@ -121,6 +133,8 @@ export function GalleryPage({ search, source, shareOrigin }: GalleryPageProps) {
 
   const [isQueuePanelOpen, setQueuePanelOpen] = useState(false)
   const [lightboxPhotoId, setLightboxPhotoId] = useState<string | null>(null)
+  // Live engagement for the open photo; `null` while the lightbox is closed.
+  const photoEngagement = usePhotoEngagement(lightboxPhotoId)
   const openLightbox = useCallback((photoId: string) => setLightboxPhotoId(photoId), [])
   const closeLightbox = useCallback(() => setLightboxPhotoId(null), [])
 
@@ -203,6 +217,22 @@ export function GalleryPage({ search, source, shareOrigin }: GalleryPageProps) {
     [filteredPhotos]
   )
 
+  // Live like/comment state for the photo the lightbox is showing.
+  const viewerPhotosWithEngagement = useMemo(() => {
+    if (lightboxPhotoId === null) return viewerPhotos
+    return viewerPhotos.map(photo =>
+      photo.id === lightboxPhotoId
+        ? {
+            ...photo,
+            liked: photoEngagement.liked,
+            likes: photoEngagement.likeCount,
+            comments: photoEngagement.comments,
+            commentCount: photoEngagement.comments.length,
+          }
+        : photo
+    )
+  }, [viewerPhotos, lightboxPhotoId, photoEngagement])
+
   const lightboxIndex = useMemo(
     () =>
       lightboxPhotoId === null
@@ -213,15 +243,14 @@ export function GalleryPage({ search, source, shareOrigin }: GalleryPageProps) {
 
   const lightboxEngagement = useMemo<PhotoViewerEngagement>(
     () => ({
-      onToggleLike: photoId => {
-        void toggleLike(photoId)
+      onToggleLike: () => {
+        photoEngagement.toggleLike()
       },
-      onSubmitComment: async (photoId, payload) => {
-        await submitComment(photoId, payload.content)
-        return true
-      },
+      onSubmitComment: async (_photoId, payload) =>
+        photoEngagement.submitComment(payload.content),
+      isSubmittingComment: photoEngagement.isSubmittingComment,
     }),
-    [submitComment, toggleLike]
+    [photoEngagement]
   )
 
   // On touch devices the lightbox Share button hands the real image to the OS
@@ -337,7 +366,6 @@ export function GalleryPage({ search, source, shareOrigin }: GalleryPageProps) {
                   const photo = displayedItems[index]
                   if (photo) openLightbox(photo.id)
                 }}
-                onLike={photoId => void toggleLike(photoId)}
                 onToggleSelect={handleTogglePhotoSelection}
                 onLoadMore={loadMore}
                 emptyStateTitle={emptyStateTitle}
@@ -352,7 +380,7 @@ export function GalleryPage({ search, source, shareOrigin }: GalleryPageProps) {
       <GalleryLightboxSlot
         requestedPhotoId={requestedPhotoId}
         onOpen={openLightbox}
-        photos={viewerPhotos}
+        photos={viewerPhotosWithEngagement}
         isOpen={lightboxIndex >= 0}
         initialIndex={lightboxIndex < 0 ? 0 : lightboxIndex}
         onClose={closeLightbox}

@@ -110,6 +110,11 @@ function PhotoLikeButton({
   photo: GalleryPhoto
   onLike?: (photoId: string) => void
 }) {
+  // Engagement is loaded per open photo, so the grid has no live like state to
+  // toggle. Rendering a button that cannot do anything is worse than not
+  // offering one; the lightbox carries the real like control.
+  if (!onLike) return null
+
   return (
     <button
       type='button'

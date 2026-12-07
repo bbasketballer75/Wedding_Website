@@ -7,9 +7,10 @@
 import { GalleryPage } from '@/features/gallery/GalleryPage'
 import { validateGallerySearch } from '@/features/gallery/data'
 import { useLiveGallerySource } from './gallery-data'
+import { usePhotoEngagement } from './gallery-engagement'
 
 export function GalleryRoute({ rawSearch }: { rawSearch: Record<string, unknown> }) {
   const search = validateGallerySearch(rawSearch)
   const source = useLiveGallerySource()
-  return <GalleryPage search={search} source={source} />
+  return <GalleryPage search={search} source={source} usePhotoEngagement={usePhotoEngagement} />
 }

@@ -18,6 +18,7 @@
  * hardening.
  */
 import { useCallback, useMemo, useState } from 'react'
+import type { ViewerComment } from '@/features/photo-viewer'
 import { mediaPaths } from '@/shared/data/media'
 import { assertLiveDataBoundary } from '@/shared/lib/require-live-api'
 import { CLIENT_ZIP_LIMIT, MAX_SELECTION, collectionTabs, type CollectionTab } from './constants'
@@ -74,6 +75,33 @@ export interface QueuedPhoto {
 }
 
 export type DownloadBatchStrategy = 'client-zip' | 'server-pack' | 'none'
+
+/**
+ * Live engagement for one photo, injected by the app layer.
+ *
+ * `useGalleryEngagement()` below is a no-op fallback: it exists so the page
+ * renders in isolation, and the app layer injects the real hook instead. See
+ * `app/routes/gallery-engagement.ts`.
+ */
+export interface PhotoEngagementView {
+  liked: boolean
+  likeCount: number
+  comments: ViewerComment[]
+  isLoading: boolean
+  isSubmittingComment: boolean
+  toggleLike: () => void
+  submitComment: (content: string) => Promise<boolean>
+}
+
+export const EMPTY_PHOTO_ENGAGEMENT: PhotoEngagementView = {
+  liked: false,
+  likeCount: 0,
+  comments: [],
+  isLoading: false,
+  isSubmittingComment: false,
+  toggleLike: () => undefined,
+  submitComment: () => Promise.resolve(false),
+}
 
 export interface GalleryUrlState {
   collection: CollectionTab | null
