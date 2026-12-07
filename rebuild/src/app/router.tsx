@@ -1,57 +1,40 @@
 import { createRootRoute, createRoute, createRouter } from '@tanstack/react-router'
-import { lazy } from 'react'
+import type { ComponentType } from 'react'
 import { NotFoundPage } from '@/features/not-found/NotFoundPage'
+import { routeComponents } from './route-loaders'
+import { GalleryRouteLazy } from './routes/gallery-route-lazy'
+import { GuestShareRouteLazy } from './routes/guest-share-lazy'
 import { RootLayout } from './shell/RootLayout'
 
 /**
  * Route-level code splitting keeps the initial payload at shell size
- * (QUALITY_BAR: initial JS ≤180 KB gz). Only the shell and 404 are eager; every
+ * (QUALITY_BAR: initial JS <=180 KB gz). Only the shell and 404 are eager; every
  * feature page AND its data adapter/service wiring lives in a lazy chunk.
  *
- * `app/route-preload.ts` awaits the initial route's module before the first
- * render so a tall page cannot replace the shell fallback after paint (that was
- * the measured CLS 0.64–1.03 footer-push defect).
+ * Nine routes come from `route-loaders`, not `React.lazy`. That module exists to
+ * fix a measured defect: `React.lazy` suspends on its first render even when the
+ * module is already cached, so the shell paints the fallback for a frame and a
+ * tall route pushes the footer down (CLS 0.64-1.03). `main.tsx` calls
+ * `preloadInitialRoute()` before the first render, and a `route-loaders`
+ * component only throws while its module is genuinely not loaded - so the
+ * initial route paints at its real height.
+ *
+ * This router used to preload the modules and then still render every route
+ * through `React.lazy`, which kept the suspension frame anyway and left
+ * `routeComponents` referenced only inside its own module.
+ *
+ * `/gallery` and `/guest/$token` take props, which the prop-less
+ * `routeComponents` entries cannot supply, so they keep a `React.lazy` wrapper
+ * in their own modules. That also means this file exports only the router.
  */
-const HomePage = lazy(() =>
-  import('@/features/home').then(module => ({ default: module.HomePage }))
-)
-const FilmPage = lazy(() =>
-  import('@/features/film').then(module => ({ default: module.FilmPage }))
-)
-const GalleryRoute = lazy(() =>
-  import('./routes/gallery-route').then(module => ({ default: module.GalleryRoute }))
-)
-const UploadPage = lazy(() =>
-  import('@/features/upload/UploadPage').then(module => ({ default: module.UploadPage }))
-)
-const GuestbookRoute = lazy(() =>
-  import('./routes/guestbook-route').then(module => ({ default: module.GuestbookRoute }))
-)
-const GuestPhotosRoute = lazy(() =>
-  import('./routes/guest-photos-route').then(module => ({ default: module.GuestPhotosRoute }))
-)
-const ActivityRoute = lazy(() =>
-  import('./routes/activity-route').then(module => ({ default: module.ActivityRoute }))
-)
-const AdminLoginPageRoute = lazy(() =>
-  import('./routes/admin-routes').then(module => ({ default: module.AdminLoginPageRoute }))
-)
-const AdminPageRoute = lazy(() =>
-  import('./routes/admin-routes').then(module => ({ default: module.AdminPageRoute }))
-)
-const GuestShareRoute = lazy(() =>
-  import('./routes/guest-share-route').then(module => ({ default: module.GuestShareRoute }))
-)
-const PrintPage = lazy(() =>
-  import('@/features/print/PrintPage').then(module => ({ default: module.PrintPage }))
-)
 
 /**
- * Route tree. Every frozen route exists so deep links and chrome rules are
- * exercised from Wave 1; each placeholder is replaced by its feature wave.
- * The 404 is the router's not-found component (e.g. `/people` resolves here,
- * matching the frozen app's retired route).
+ * Bridge from `route-loaders`' prop-less component type to TanStack's `component`
+ * option type. Both render with no props at runtime; only the declared prop type
+ * differs, so the cast is contained here rather than repeated at nine call sites.
  */
+const route = (component: ComponentType<Record<string, never>>): never => component as never
+
 const rootRoute = createRootRoute({
   component: RootLayout,
   notFoundComponent: NotFoundPage,
@@ -60,13 +43,13 @@ const rootRoute = createRootRoute({
 const homeRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',
-  component: HomePage,
+  component: route(routeComponents.home.component),
 })
 
 const filmRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/film',
-  component: FilmPage,
+  component: route(routeComponents.film.component),
 })
 
 const galleryRoute = createRoute({
@@ -74,50 +57,50 @@ const galleryRoute = createRoute({
   path: '/gallery',
   component: function GalleryRouteComponent() {
     const search = galleryRoute.useSearch()
-    return <GalleryRoute rawSearch={search} />
+    return <GalleryRouteLazy rawSearch={search} />
   },
 })
 
 const uploadRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/upload',
-  component: UploadPage,
+  component: route(routeComponents.upload.component),
 })
 
 const guestbookRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/guestbook',
-  component: GuestbookRoute,
+  component: route(routeComponents.guestbook.component),
 })
 
 const guestPhotosRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/guest-photos',
-  component: GuestPhotosRoute,
+  component: route(routeComponents.guestPhotos.component),
 })
 
 const activityRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/activity',
-  component: ActivityRoute,
+  component: route(routeComponents.activity.component),
 })
 
 const adminLoginRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/admin/login',
-  component: AdminLoginPageRoute,
+  component: route(routeComponents.adminLogin.component),
 })
 
 const adminRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/admin',
-  component: AdminPageRoute,
+  component: route(routeComponents.admin.component),
 })
 
 const adminSplatRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/admin/$',
-  component: AdminPageRoute,
+  component: route(routeComponents.admin.component),
 })
 
 const guestTokenRoute = createRoute({
@@ -125,14 +108,14 @@ const guestTokenRoute = createRoute({
   path: '/guest/$token',
   component: function GuestTokenRoute() {
     const { token } = guestTokenRoute.useParams()
-    return <GuestShareRoute token={token} />
+    return <GuestShareRouteLazy token={token} />
   },
 })
 
 const printRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/print',
-  component: PrintPage,
+  component: route(routeComponents.print.component),
 })
 
 const routeTree = rootRoute.addChildren([
