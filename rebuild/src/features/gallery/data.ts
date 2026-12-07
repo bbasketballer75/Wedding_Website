@@ -1,15 +1,21 @@
 /**
  * Gallery data boundary (Wave 5 W5-1).
  *
- * This module is the ONLY place the gallery page talks to data. Wave 5 ships
- * deterministic, fixture-shaped stubs so the page, tests and parity captures are
- * stable before the typed data layer exists.
+ * This module is the ONLY place the gallery page talks to data. The hooks here
+ * are the deterministic fallback for tests and the parity harness; production
+ * injects a live source (`useLiveGallerySource` in `app/routes/gallery-data.ts`)
+ * and an uninjected source throws outside a sandbox via
+ * `assertLiveDataBoundary`.
  *
- * TODO(Wave3): replace every hook in this module with the `shared/data` hooks
- * (`useGalleryPhotos` → photos by collection + engagement RPCs, `lookupUploadStatus`
- * → guestUploads status by email, engagement → photo likes/comments). The pure
- * helpers (alias mapping, merge/dedupe, search matcher, URL parsing, download
- * strategy) are data-shape independent and stay as-is.
+ * The pure helpers (alias mapping, merge/dedupe, search matcher, URL parsing,
+ * download strategy) are data-shape independent and serve both paths.
+ *
+ * NOT wired: `useGalleryEngagement`. It is still a no-op, and `GalleryPage`
+ * passes it to both the grid and the lightbox, so likes and comments do nothing
+ * on the live gallery. The database has `toggle_photo_like` and
+ * `photo_comments`; wiring it needs a data layer plus an owner decision on
+ * whether guest engagement writes are still permitted after the D-02 RLS
+ * hardening.
  */
 import { useCallback, useMemo, useState } from 'react'
 import { mediaPaths } from '@/shared/data/media'
@@ -335,7 +341,7 @@ export function planBatchDownload(ids: readonly string[]): BatchDownloadPlan {
  */
 
 /* -------------------------------------------------------------------------- */
-/* Stub hooks (TODO(Wave3): swap for shared/data hooks)                       */
+/* Fallback hooks (tests and parity only)                                     */
 /* -------------------------------------------------------------------------- */
 
 export interface GalleryPhotosSource {
@@ -372,7 +378,7 @@ export function useGalleryPhotos(injectedSource?: GalleryPhotosSource) {
   const live = source.live ?? LIVE_PHOTOS
   const photos = useMemo(() => mergeGalleryPhotos(curated, live), [curated, live])
   const refetch = useCallback(() => {
-    // TODO(Wave3): refetch the live query once the data layer exists.
+    // The live source owns refetching; the fallback source has nothing to refetch.
   }, [])
   return {
     photos,
@@ -392,7 +398,10 @@ export interface GalleryEngagementActions {
   submitComment: (photoId: string, content: string) => Promise<void>
 }
 
-/** TODO(Wave3): route likes/comments through the engagement RPCs. */
+/**
+ * NOT wired: still a no-op, so gallery likes and comments do nothing in
+ * production. See the module header for what wiring it requires.
+ */
 export function useGalleryEngagement(): GalleryEngagementActions {
   const toggleLike = useCallback(async () => {
     await Promise.resolve()

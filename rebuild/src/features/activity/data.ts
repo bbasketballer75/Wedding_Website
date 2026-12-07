@@ -1,11 +1,12 @@
 /**
  * Activity feed data boundary (Wave 6 W6-4).
  *
- * Deterministic stub API + the two hooks the page needs, so the page, tests and
- * parity captures are stable before the typed data layer is wired through the app.
+ * Deterministic fallback API + the two hooks the page needs, for tests and the
+ * parity harness.
  *
- * TODO(Wave3): the Lead swaps this boundary for the real `shared/data/activity.ts`
- * exports. `ActivityApi` mirrors them 1:1:
+ * Production injects the real adapter (`app/routes/activity-api.ts`); an
+ * uninjected boundary throws outside a sandbox via `assertLiveDataBoundary`.
+ * `ActivityApi` mirrors them 1:1:
  *   loadFeed(limit)  -> fetchActivityFeed(limit)
  *   subscribe(fn)    -> subscribeToActivityInserts(fn, { enabled: !isE2ESandbox() })
  * No component changes are needed — the page takes `api` as an injected prop.
@@ -55,7 +56,7 @@ export function isE2ESandbox(): boolean {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Stub data boundary (TODO(Wave3): replace with shared/data/activity)         */
+/* Fallback data boundary (tests and parity only)                            */
 /* -------------------------------------------------------------------------- */
 
 export interface StubActivityApiOptions {

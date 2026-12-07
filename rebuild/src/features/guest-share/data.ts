@@ -1,11 +1,11 @@
 /**
  * Guest Share data boundary (Wave 6 W6-3).
  *
- * Deterministic stub + hook so the page renders/tests parity before the typed
- * data layer is wired.
+ * Deterministic fallback + hook for tests and the parity harness.
  *
- * TODO(Wave3): the Lead swaps `createStubGuestShareApi` for an adapter over
- * `shared/data/claims.ts`:
+ * Production injects the real adapter (`app/routes/guest-share-api.ts`); an
+ * uninjected boundary throws outside a sandbox via `assertLiveDataBoundary`.
+ * It is an adapter over `shared/data/claims.ts`:
  *
  *   loadAlbum(token) -> fetchGuestContributionsByToken(token)   // null => invalid
  *     then photos = dedupePhotos([
@@ -84,7 +84,7 @@ export function resolveDefaultTab(album: GuestShareAlbum): GuestShareTab {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Stub API (deterministic; TODO(Wave3): replace with shared/data/claims)     */
+/* Fallback API (deterministic; tests and parity only)                        */
 /* -------------------------------------------------------------------------- */
 
 export function createStubGuestShareApi(validToken: string = STUB_VALID_TOKEN): GuestShareApi {
