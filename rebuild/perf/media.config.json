@@ -10,10 +10,8 @@
   "generator": "scripts/media-optimize.mjs",
   "include": [
     "home/",
-    "film/",
     "couple/",
     "parents/",
-    "parent-film-cards/",
     "wedding-party/"
   ],
   "exclude": []

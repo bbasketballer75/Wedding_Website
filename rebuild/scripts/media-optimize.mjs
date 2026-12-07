@@ -420,6 +420,20 @@ async function generate(plans, config, options) {
     item.buffer = null
   }
 
+  // Drop entries for sources outside this run's scope. Without this, shrinking
+  // `config.include` never shrank the manifest: `images` is seeded from the
+  // existing file, so removed sources lingered and `--check` kept demanding
+  // derivative files that no longer exist. `--only`, `--from-contract` and
+  // `--limit` are deliberate partial runs and must preserve existing entries.
+  const isFullScopeRun =
+    options.only.length === 0 && options.fromContract === null && options.limit === null
+  if (isFullScopeRun) {
+    const inScope = new Set(plans.map(item => item.plan.source))
+    for (const source of Object.keys(images)) {
+      if (!inScope.has(source)) delete images[source]
+    }
+  }
+
   const manifest = {
     schemaVersion: 1,
     config: {
