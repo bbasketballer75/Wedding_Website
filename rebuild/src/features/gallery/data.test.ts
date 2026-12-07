@@ -11,7 +11,6 @@ import {
   resolveDownloadStrategy,
   useCuratedPhotos,
   validateGallerySearch,
-  validateUploadLookupEmail,
   type GalleryPhoto,
 } from './data'
 import { CLIENT_ZIP_LIMIT, MAX_SELECTION, collectionTabs } from './constants'
@@ -231,21 +230,5 @@ describe('share + batch-download strategy', () => {
     const serverPlan = planBatchDownload(Array.from({ length: 21 }, (_, i) => `p-${i}`))
     expect(serverPlan.strategy).toBe('server-pack')
     expect(serverPlan.endpoint).toBe('/.netlify/functions/download-pack')
-  })
-})
-
-describe('upload-status lookup validation', () => {
-  it('rejects empty and malformed emails with actionable messages', () => {
-    expect(validateUploadLookupEmail('')).toBe('Enter the email address you used when uploading.')
-    expect(validateUploadLookupEmail('   ')).toBe(
-      'Enter the email address you used when uploading.'
-    )
-    expect(validateUploadLookupEmail('not-an-email')).toBe('Enter a valid email address.')
-    expect(validateUploadLookupEmail('missing@domain')).toBe('Enter a valid email address.')
-  })
-
-  it('accepts a valid email', () => {
-    expect(validateUploadLookupEmail('jamie@example.com')).toBeNull()
-    expect(validateUploadLookupEmail('  jamie@example.com ')).toBeNull()
   })
 })

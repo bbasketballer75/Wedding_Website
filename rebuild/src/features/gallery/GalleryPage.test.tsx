@@ -253,10 +253,15 @@ describe('GalleryPage', () => {
     expect(screen.getByText('0 visible')).toBeInTheDocument()
   })
 
-  it('exposes the upload-status lookup and a labelled landmark structure', () => {
+  it('no longer renders the upload-status panel and keeps a labelled landmark structure', () => {
     render(<GalleryPage />)
-    expect(screen.getByRole('heading', { name: 'Check Your Upload Status' })).toBeInTheDocument()
-    expect(screen.getByLabelText('Email address used for your upload')).toBeInTheDocument()
+    // Owner-ratified R19/OD-2: the lookup must be token-gated, not email-based,
+    // and that surface already exists at /guest/:token. The email panel showed
+    // fixture data to real visitors, so it is gone.
+    expect(
+      screen.queryByRole('heading', { name: 'Check Your Upload Status' })
+    ).not.toBeInTheDocument()
+    expect(screen.queryByLabelText('Email address used for your upload')).not.toBeInTheDocument()
     expect(screen.getByTestId('gallery-results')).toBeInTheDocument()
     expect(screen.queryAllByRole('main')).toHaveLength(0) // the shell, not the page, owns <main>
     expect(LIVE_PHOTOS).toHaveLength(5)

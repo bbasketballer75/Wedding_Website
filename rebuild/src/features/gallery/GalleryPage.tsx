@@ -13,7 +13,6 @@ import {
   useGalleryPhotos,
   type GalleryPhotosSource,
   type GalleryPhoto,
-  type GuestUploadStatus,
 } from './data'
 import { GalleryControlPanel } from './GalleryControlPanel'
 import { GalleryGrid } from './GalleryGrid'
@@ -21,7 +20,6 @@ import { GalleryHeader } from './GalleryHeader'
 import { GalleryLightboxSlot } from './GalleryLightboxSlot'
 import { mapGalleryPhotoToViewerPhoto } from './mapGalleryPhotoToViewerPhoto'
 import { GallerySelectionActionsBar } from './GallerySelectionActionsBar'
-import { GalleryUploadLookup } from './GalleryUploadLookup'
 import { DownloadQueuePanel } from './DownloadQueuePanel'
 import { ProgressModal } from './ProgressModal'
 import { useGalleryDownloads, type GalleryToastKind } from './useGalleryDownloads'
@@ -44,7 +42,6 @@ export interface GalleryPageProps {
   /** Data source seam: the Lead swaps this for `shared/data` hooks after Wave 3. */
   source?: GalleryPhotosSource
   /** Upload-lookup seam (tests / future data layer). */
-  lookupStatus?: (email: string) => Promise<GuestUploadStatus>
   /** Share-link origin (tests); defaults to `window.location.origin`. */
   shareOrigin?: string
 }
@@ -59,7 +56,7 @@ export interface GalleryPageProps {
  * lookup, curated fallback, infinite paging, query-param handling and the
  * lightbox slot seam (lightbox itself is W5-2).
  */
-export function GalleryPage({ search, source, lookupStatus, shareOrigin }: GalleryPageProps) {
+export function GalleryPage({ search, source, shareOrigin }: GalleryPageProps) {
   const rawSearch = useMemo(() => {
     if (search) return search
     if (typeof window === 'undefined') return {}
@@ -314,8 +311,6 @@ export function GalleryPage({ search, source, lookupStatus, shareOrigin }: Galle
             </div>
           )}
 
-          <GalleryUploadLookup {...(lookupStatus === undefined ? {} : { lookupStatus })} />
-
           <div className='mb-5'>
             <h2 className='font-display text-3xl text-charcoal-900 sm:text-4xl'>
               {selectedCollection}
@@ -401,4 +396,4 @@ export default GalleryPage
 
 // Re-export the selection type surface so callers (router/Lead wiring) have a
 // single import site for the page contract.
-export type { GalleryPhoto, GalleryPhotosSource, GuestUploadStatus }
+export type { GalleryPhoto, GalleryPhotosSource }

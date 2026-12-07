@@ -21,7 +21,7 @@ import { useCallback, useMemo, useState } from 'react'
 import { mediaPaths } from '@/shared/data/media'
 import { assertLiveDataBoundary } from '@/shared/lib/require-live-api'
 import { CLIENT_ZIP_LIMIT, MAX_SELECTION, collectionTabs, type CollectionTab } from './constants'
-import { CURATED_PHOTOS, LIVE_PHOTOS, UPLOAD_STATUS_FIXTURE } from './fixtures'
+import { CURATED_PHOTOS, LIVE_PHOTOS } from './fixtures'
 
 /* -------------------------------------------------------------------------- */
 /* Types                                                                      */
@@ -71,14 +71,6 @@ export interface QueuedPhoto {
   caption?: string
   downloadUrl?: string
   collection: CollectionTab
-}
-
-export interface GuestUploadStatus {
-  guest_name: string
-  guest_email: string
-  status: 'pending' | 'approved' | 'rejected'
-  rejection_reason: string | null
-  photo_urls: string[]
 }
 
 export type DownloadBatchStrategy = 'client-zip' | 'server-pack' | 'none'
@@ -522,35 +514,11 @@ export const useGallerySelection = useDownloadQueue
 /* Upload-status lookup                                                       */
 /* -------------------------------------------------------------------------- */
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
-/** Returns the visible validation message, or null when the email is usable. */
-export function validateUploadLookupEmail(value: string): string | null {
-  const trimmed = value.trim()
-  if (!trimmed) return 'Enter the email address you used when uploading.'
-  if (!EMAIL_PATTERN.test(trimmed)) return 'Enter a valid email address.'
-  return null
-}
-
-/**
- * Deterministic failure address for the e2e/unit error path (the frozen form
- * surfaces a toast + inline error when the lookup throws).
+/*
+ * Removed 2026-12-06. This module used to expose an email-based upload-status
+ * lookup that returned `UPLOAD_STATUS_FIXTURE`, and the gallery rendered it as a
+ * "Check Your Upload Status" panel - so real visitors saw invented data.
+ * Owner-ratified R19/OD-2 requires the lookup to be gated behind the guest share
+ * token rather than an email, and that surface already exists at `/guest/:token`,
+ * so the panel and this lookup are gone.
  */
-export const UPLOAD_LOOKUP_FAILURE_EMAIL = 'lookup-error@example.com'
-
-/**
- * NOT wired: this returns `UPLOAD_STATUS_FIXTURE`, and `GalleryRoute` does not
- * inject a real lookup, so the gallery's "Check Your Upload Status" panel shows
- * invented data to real visitors. Owner-ratified R19/OD-2 says the lookup must be
- * gated behind the guest share token rather than an email, so the panel needs a
- * product decision before it is wired - not just a data-layer call.
- */
-export function lookupUploadStatus(email: string): Promise<GuestUploadStatus> {
-  const trimmed = email.trim()
-  const validationError = validateUploadLookupEmail(trimmed)
-  if (validationError) return Promise.reject(new Error(validationError))
-  if (trimmed.toLowerCase() === UPLOAD_LOOKUP_FAILURE_EMAIL) {
-    return Promise.reject(new Error('Unable to look up status right now. Please try again.'))
-  }
-  return Promise.resolve({ ...UPLOAD_STATUS_FIXTURE, guest_email: trimmed })
-}
