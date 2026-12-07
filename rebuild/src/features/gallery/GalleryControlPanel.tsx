@@ -76,7 +76,11 @@ export function GalleryControlPanel({
                 type='button'
                 onClick={() => onCollectionChange(tab)}
                 aria-pressed={isActive}
-                aria-label={`${tab} collection, ${collectionCounts[tab]} photos`}
+                // No aria-label: WCAG 2.5.3 requires the accessible name to contain
+                // the visible text, and "{tab} collection, {n} photos" inserted a
+                // word between the two visible runs. The visible text ("Proposal
+                // 35 photos") is already a complete label and aria-pressed carries
+                // the selection state.
                 className={cn(
                   'relative h-40 cursor-pointer overflow-hidden rounded-2xl bg-gold-100 transition-all duration-300',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2',
