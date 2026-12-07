@@ -8,7 +8,7 @@
  * Default bindings point at the typed Wave-3 data layer
  * (`@/shared/data/editorial`). Tests inject `FEATURED_CONTENT_FIXTURES`.
  *
- * TODO(Wave3/Lead): W7-1 owns `features/admin/data.ts`; if it grows the same
+ * `features/admin/data.ts` owns the shared admin API; if it grows the same
  * four calls, re-export from there and delete these bindings. The payload
  * shapes (`UpsertEditorialFeatureInput` / `RecordEditorialHistoryInput`) mirror
  * the DB columns and must stay identical.

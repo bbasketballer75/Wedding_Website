@@ -7,7 +7,7 @@
  * layer (`@/shared/data`), so the page works in production; tests inject the
  * deterministic fixtures below.
  *
- * TODO(Wave3/Lead): if W7-1's `features/admin/data.ts` grows the same three
+ * If `features/admin/data.ts` grows the same three
  * reads/writes for other admin pages, re-export from there and delete these
  * bindings (behaviour and payload shape must stay identical:
  * `fetchAlbumPhotos`, `fetchPhotoAlbumCounts`, `saveAlbumOrganization`).

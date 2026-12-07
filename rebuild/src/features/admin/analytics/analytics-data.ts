@@ -7,7 +7,7 @@
  * default binding queries the shared typed client directly (same six calls as
  * `src/pages/admin/Analytics.tsx:27-63`) and the tests inject fixtures.
  *
- * TODO(Wave3/Lead): move `fetchAnalyticsCounts` into `@/shared/data` (or
+ * Could move `fetchAnalyticsCounts` into `@/shared/data` (or
  * W7-1's `features/admin/data.ts`) once windowed admin counts land, then delete
  * the direct client access here. Semantics to preserve: `created_at >= now -
  * days`; approved/pending uploads filtered by status; photos split by

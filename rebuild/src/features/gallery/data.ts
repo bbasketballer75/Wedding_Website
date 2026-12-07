@@ -538,7 +538,13 @@ export function validateUploadLookupEmail(value: string): string | null {
  */
 export const UPLOAD_LOOKUP_FAILURE_EMAIL = 'lookup-error@example.com'
 
-/** TODO(Wave3): call `fetchGuestUploadStatus` from the typed `shared/data` layer. */
+/**
+ * NOT wired: this returns `UPLOAD_STATUS_FIXTURE`, and `GalleryRoute` does not
+ * inject a real lookup, so the gallery's "Check Your Upload Status" panel shows
+ * invented data to real visitors. Owner-ratified R19/OD-2 says the lookup must be
+ * gated behind the guest share token rather than an email, so the panel needs a
+ * product decision before it is wired - not just a data-layer call.
+ */
 export function lookupUploadStatus(email: string): Promise<GuestUploadStatus> {
   const trimmed = email.trim()
   const validationError = validateUploadLookupEmail(trimmed)
