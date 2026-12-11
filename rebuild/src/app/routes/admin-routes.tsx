@@ -5,6 +5,7 @@
  * heaviest feature tree, so it must never be part of the public entry chunk.
  */
 import { AdminApp, AdminLoginPage } from '@/features/admin'
+import { useSocialImage } from '@/app/seo/usePageMeta'
 import { createSupabaseAdminApi } from './admin-api'
 import { useAuth } from '@/shared/data/auth'
 import { useMemo } from 'react'
@@ -116,11 +117,13 @@ function useAdminRuntime(): AdminRuntime {
 }
 
 export function AdminPageRoute() {
+  useSocialImage()
   const runtime = useAdminRuntime()
   return <AdminApp runtime={runtime} pages={ADMIN_PAGES} />
 }
 
 export function AdminLoginPageRoute() {
+  useSocialImage()
   const runtime = useAdminRuntime()
   return <AdminLoginPage runtime={runtime} />
 }

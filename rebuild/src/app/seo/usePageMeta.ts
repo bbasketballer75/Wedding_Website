@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { DEFAULT_SITE_URL, DEFAULT_SOCIAL_IMAGE, getSocialImageDimensions } from './socialImages'
 
 /**
  * Per-route document metadata, matching the frozen app's SEOHead contract
@@ -6,8 +7,9 @@ import { useEffect } from 'react'
  * possible on shell routes. Wave 8 replaces this with the full metadata layer.
  */
 const SITE_NAME = "Austin & Jordyn's Wedding"
-const DEFAULT_SITE_URL = 'https://www.theporadas.com'
-const DEFAULT_SOCIAL_IMAGE = '/images/home/intro-video-poster.png'
+function getSiteUrl() {
+  return (import.meta.env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '')
+}
 
 function upsertMeta(name: string, content: string, property = false): void {
   const selector = property ? `meta[property="${name}"]` : `meta[name="${name}"]`
@@ -28,6 +30,24 @@ export interface PageMeta {
   noIndex?: boolean
 }
 
+export function useSocialImage(image = DEFAULT_SOCIAL_IMAGE): void {
+  const siteUrl = getSiteUrl()
+  const imageUrl = image.startsWith('http') ? image : `${siteUrl}${image}`
+  useEffect(() => {
+    upsertMeta('og:image', imageUrl, true)
+    const size = getSocialImageDimensions(imageUrl, siteUrl)
+    if (size) {
+      upsertMeta('og:image:width', String(size.width), true)
+      upsertMeta('og:image:height', String(size.height), true)
+    } else {
+      document.head.querySelector('meta[property="og:image:width"]')?.remove()
+      document.head.querySelector('meta[property="og:image:height"]')?.remove()
+    }
+    document.head.querySelector('meta[name="twitter:image"]')?.remove()
+    upsertMeta('twitter:image', imageUrl, true)
+  }, [imageUrl, siteUrl])
+}
+
 export function usePageMeta({
   title,
   description,
@@ -35,9 +55,9 @@ export function usePageMeta({
   image = DEFAULT_SOCIAL_IMAGE,
   noIndex = false,
 }: PageMeta): void {
-  const baseUrl = (import.meta.env.VITE_SITE_URL || DEFAULT_SITE_URL).replace(/\/+$/, '')
+  useSocialImage(image)
+  const baseUrl = getSiteUrl()
   const fullTitle = `${title} | ${SITE_NAME}`
-  const fullImageUrl = image.startsWith('http') ? image : `${baseUrl}${image}`
   const fullCanonical = canonical
     ? canonical.startsWith('http')
       ? canonical
@@ -52,15 +72,11 @@ export function usePageMeta({
     upsertMeta('og:description', description, true)
     upsertMeta('og:type', 'website', true)
     upsertMeta('og:url', fullCanonical ?? window.location.href, true)
-    upsertMeta('og:image', fullImageUrl, true)
-    upsertMeta('og:image:width', '1200', true)
-    upsertMeta('og:image:height', '630', true)
     upsertMeta('og:site_name', SITE_NAME, true)
     upsertMeta('og:locale', 'en_US', true)
     upsertMeta('twitter:card', 'summary_large_image')
     upsertMeta('twitter:title', fullTitle)
     upsertMeta('twitter:description', description)
-    upsertMeta('twitter:image', fullImageUrl)
 
     if (fullCanonical) {
       let canonicalLink = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
@@ -76,5 +92,5 @@ export function usePageMeta({
       // into those routes.
       document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.remove()
     }
-  }, [description, fullCanonical, fullImageUrl, fullTitle, noIndex])
+  }, [description, fullCanonical, fullTitle, noIndex])
 }

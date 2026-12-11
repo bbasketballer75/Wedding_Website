@@ -52,9 +52,11 @@ Steps (owner/Lead session; `netlify-cli/24.0.1` present, **not executed**):
    picked up on the next navigation; existing clients may run the old SW once — note that in the window
    log. `VITE_ENABLE_PWA=1` is the production-only install gate (`rebuild/src/app/pwa.ts:15,25-28`), so a
    preview rollback does not reintroduce install tags.
-5. Verify: `curl -sI <origin>/` serves the rolled-back build; `node scripts/verify-deployed-site.js`
-   (read-only GET/HEAD; note legacy-specific `og:image` asserts at
-   `scripts/verify-deployed-site.js:82-95`); then the public e2e subset and
+5. Confirm the rolled-back deploy ID. From the matching revision, set `VITE_SITE_URL` to the
+   deployment origin and run `npm run verify:deployed` for the rebuild. It checks the raw home
+   metadata and decodes the shared image served by that deployment. For a rollback to the frozen
+   legacy app, run `node scripts/verify-deployed-site.js` for its WebP image contract. Follow with
+   the public e2e subset and
    `node tools/parity/matrix.mjs --routes priority --matrix all --themes dark,light --wave 9`.
 
 Expected evidence: previous/new deploy IDs, rollback timestamp, HTTP status + one priority-1 route

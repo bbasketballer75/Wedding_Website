@@ -36,10 +36,10 @@ import console from 'node:console'
 import process from 'node:process'
 import path from 'node:path'
 import { fileURLToPath, URL } from 'node:url'
+import { DEFAULT_SITE_URL, getSocialImageDimensions } from '../src/app/seo/socialImages.ts'
 
 const REBUILD_ROOT = fileURLToPath(new URL('..', import.meta.url))
 const ROUTE_META_PATH = path.join(REBUILD_ROOT, 'src/app/seo/routeMeta.json')
-const DEFAULT_SITE_URL = 'https://www.theporadas.com'
 const MARKERS = { start: '<!-- seo:start -->', end: '<!-- seo:end -->' }
 const SHELL_MARKERS = { start: '<!-- boot-shell:start -->', end: '<!-- boot-shell:end -->' }
 const ROOT_OPEN = '<div id="root">'
@@ -139,6 +139,7 @@ export function buildSeoBlock(route, siteUrl) {
   const canonical = route.canonicalPath ? resolveUrl(route.canonicalPath, siteUrl) : null
   const ogUrl = canonical ?? resolveUrl(staticPathFor(route.path), siteUrl)
   const ogImage = resolveUrl(route.ogImage, siteUrl)
+  const size = getSocialImageDimensions(ogImage, siteUrl)
   const lines = [
     `${INDENT}<!-- Primary Meta Tags -->`,
     `${INDENT}<title>${title}</title>`,
@@ -153,6 +154,12 @@ export function buildSeoBlock(route, siteUrl) {
     `${INDENT}<meta property="og:title" content="${title}" />`,
     `${INDENT}<meta property="og:description" content="${description}" />`,
     `${INDENT}<meta property="og:image" content="${ogImage}" />`,
+    ...(size
+      ? [
+          `${INDENT}<meta property="og:image:width" content="${size.width}" />`,
+          `${INDENT}<meta property="og:image:height" content="${size.height}" />`,
+        ]
+      : []),
     '',
     `${INDENT}<!-- Twitter -->`,
     `${INDENT}<meta property="twitter:card" content="summary_large_image" />`,

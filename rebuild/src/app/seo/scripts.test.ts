@@ -10,6 +10,7 @@ import {
 } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { resolve } from 'node:path'
+import sharp from 'sharp'
 import { afterAll, describe, expect, it } from 'vitest'
 
 /**
@@ -141,7 +142,7 @@ describe('scripts/generate-sitemap.mjs', () => {
 })
 
 describe('scripts/prerender.mjs', () => {
-  it('writes one HTML file per route, changing only the metadata block', () => {
+  it('writes one HTML file per route, changing only the metadata block', async () => {
     const directory = makeTempDir('pre')
     const dist = resolve(directory, 'dist')
     seedDist(dist)
@@ -166,6 +167,21 @@ describe('scripts/prerender.mjs', () => {
     ]
     for (const relativePath of expectedPaths) {
       expect(existsSync(resolve(dist, relativePath)), `${relativePath} should exist`).toBe(true)
+    }
+
+    // The Vite template uses the WebP fallback; the generated routes use their own posters.
+    for (const file of [
+      resolve(REBUILD_ROOT, 'index.html'),
+      ...expectedPaths.map(p => resolve(dist, p)),
+    ]) {
+      const doc = new DOMParser().parseFromString(readFileSync(file, 'utf8'), 'text/html')
+      const content = (property: string) =>
+        doc.querySelector<HTMLMetaElement>(`meta[property="${property}"]`)?.content
+      const image = new URL(content('og:image')!)
+      const size = await sharp(resolve(REBUILD_ROOT, 'public', `.${image.pathname}`)).metadata()
+      expect(content('og:image:width'), file).toBe(String(size.width))
+      expect(content('og:image:height'), file).toBe(String(size.height))
+      expect(content('twitter:image'), file).toBe(image.href)
     }
 
     const home = readFileSync(resolve(dist, 'index.html'), 'utf8')
