@@ -1,20 +1,28 @@
 /**
  * Gallery data boundary (Wave 5 W5-1).
  *
- * This module is the ONLY place the gallery page talks to data. Wave 5 ships
- * deterministic, fixture-shaped stubs so the page, tests and parity captures are
- * stable before the typed data layer exists.
+ * This module is the ONLY place the gallery page talks to data. The hooks here
+ * are the deterministic fallback for tests and the parity harness; production
+ * injects a live source (`useLiveGallerySource` in `app/routes/gallery-data.ts`)
+ * and an uninjected source throws outside a sandbox via
+ * `assertLiveDataBoundary`.
  *
- * TODO(Wave3): replace every hook in this module with the `shared/data` hooks
- * (`useGalleryPhotos` → photos by collection + engagement RPCs, `lookupUploadStatus`
- * → guestUploads status by email, engagement → photo likes/comments). The pure
- * helpers (alias mapping, merge/dedupe, search matcher, URL parsing, download
- * strategy) are data-shape independent and stay as-is.
+ * The pure helpers (alias mapping, merge/dedupe, search matcher, URL parsing,
+ * download strategy) are data-shape independent and serve both paths.
+ *
+ * NOT wired: `useGalleryEngagement`. It is still a no-op, and `GalleryPage`
+ * passes it to both the grid and the lightbox, so likes and comments do nothing
+ * on the live gallery. The database has `toggle_photo_like` and
+ * `photo_comments`; wiring it needs a data layer plus an owner decision on
+ * whether guest engagement writes are still permitted after the D-02 RLS
+ * hardening.
  */
 import { useCallback, useMemo, useState } from 'react'
+import type { ViewerComment } from '@/features/photo-viewer'
 import { mediaPaths } from '@/shared/data/media'
+import { assertLiveDataBoundary } from '@/shared/lib/require-live-api'
 import { CLIENT_ZIP_LIMIT, MAX_SELECTION, collectionTabs, type CollectionTab } from './constants'
-import { CURATED_PHOTOS, LIVE_PHOTOS, UPLOAD_STATUS_FIXTURE } from './fixtures'
+import { CURATED_PHOTOS, LIVE_PHOTOS } from './fixtures'
 
 /* -------------------------------------------------------------------------- */
 /* Types                                                                      */
@@ -66,15 +74,34 @@ export interface QueuedPhoto {
   collection: CollectionTab
 }
 
-export interface GuestUploadStatus {
-  guest_name: string
-  guest_email: string
-  status: 'pending' | 'approved' | 'rejected'
-  rejection_reason: string | null
-  photo_urls: string[]
+export type DownloadBatchStrategy = 'client-zip' | 'server-pack' | 'none'
+
+/**
+ * Live engagement for one photo, injected by the app layer.
+ *
+ * `useGalleryEngagement()` below is a no-op fallback: it exists so the page
+ * renders in isolation, and the app layer injects the real hook instead. See
+ * `app/routes/gallery-engagement.ts`.
+ */
+export interface PhotoEngagementView {
+  liked: boolean
+  likeCount: number
+  comments: ViewerComment[]
+  isLoading: boolean
+  isSubmittingComment: boolean
+  toggleLike: () => void
+  submitComment: (content: string) => Promise<boolean>
 }
 
-export type DownloadBatchStrategy = 'client-zip' | 'server-pack' | 'none'
+export const EMPTY_PHOTO_ENGAGEMENT: PhotoEngagementView = {
+  liked: false,
+  likeCount: 0,
+  comments: [],
+  isLoading: false,
+  isSubmittingComment: false,
+  toggleLike: () => undefined,
+  submitComment: () => Promise.resolve(false),
+}
 
 export interface GalleryUrlState {
   collection: CollectionTab | null
@@ -327,24 +354,14 @@ export function planBatchDownload(ids: readonly string[]): BatchDownloadPlan {
   }
 }
 
-/**
- * TODO(Wave3/Wave8): execute the plan. Byte packaging needs either the
- * `download-pack` Netlify function contract or a client zip dependency (the
- * frozen app uses jszip, which the greenfield dependency policy has not approved).
- * Wave 5 implements the strategy/progress state only; no bytes are produced here.
+/*
+ * Plan execution lives in `./downloadExecutor.ts` (`executeBatchDownload`),
+ * which really fetches and packages bytes. The Wave-5 `runBatchDownloadStub`
+ * that used to sit here drove a progress bar to 100% and wrote nothing.
  */
-export async function runBatchDownloadStub(
-  plan: BatchDownloadPlan,
-  onProgress?: (progress: number, status: string) => void
-): Promise<void> {
-  if (plan.strategy === 'none') throw new Error('Select between 1 and 50 photos to download.')
-  onProgress?.(0, `Preparing ${plan.count} photo${plan.count === 1 ? '' : 's'}...`)
-  await Promise.resolve()
-  onProgress?.(100, 'Download packaging is wired in a later wave (no bytes written in Wave 5).')
-}
 
 /* -------------------------------------------------------------------------- */
-/* Stub hooks (TODO(Wave3): swap for shared/data hooks)                       */
+/* Fallback hooks (tests and parity only)                                     */
 /* -------------------------------------------------------------------------- */
 
 export interface GalleryPhotosSource {
@@ -374,12 +391,14 @@ export interface GalleryPhotosResult {
  * Frozen data behavior: curated photos are ALWAYS available (the page renders
  * them even when the live fetch fails); live rows merge on top, deduped.
  */
-export function useGalleryPhotos(source: GalleryPhotosSource = STUB_GALLERY_SOURCE) {
+export function useGalleryPhotos(injectedSource?: GalleryPhotosSource) {
+  assertLiveDataBoundary('Gallery', injectedSource !== undefined)
+  const source = injectedSource ?? STUB_GALLERY_SOURCE
   const curated = source.curated ?? CURATED_PHOTOS
   const live = source.live ?? LIVE_PHOTOS
   const photos = useMemo(() => mergeGalleryPhotos(curated, live), [curated, live])
   const refetch = useCallback(() => {
-    // TODO(Wave3): refetch the live query once the data layer exists.
+    // The live source owns refetching; the fallback source has nothing to refetch.
   }, [])
   return {
     photos,
@@ -399,7 +418,10 @@ export interface GalleryEngagementActions {
   submitComment: (photoId: string, content: string) => Promise<void>
 }
 
-/** TODO(Wave3): route likes/comments through the engagement RPCs. */
+/**
+ * NOT wired: still a no-op, so gallery likes and comments do nothing in
+ * production. See the module header for what wiring it requires.
+ */
 export function useGalleryEngagement(): GalleryEngagementActions {
   const toggleLike = useCallback(async () => {
     await Promise.resolve()
@@ -520,29 +542,11 @@ export const useGallerySelection = useDownloadQueue
 /* Upload-status lookup                                                       */
 /* -------------------------------------------------------------------------- */
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-
-/** Returns the visible validation message, or null when the email is usable. */
-export function validateUploadLookupEmail(value: string): string | null {
-  const trimmed = value.trim()
-  if (!trimmed) return 'Enter the email address you used when uploading.'
-  if (!EMAIL_PATTERN.test(trimmed)) return 'Enter a valid email address.'
-  return null
-}
-
-/**
- * Deterministic failure address for the e2e/unit error path (the frozen form
- * surfaces a toast + inline error when the lookup throws).
+/*
+ * Removed 2026-12-06. This module used to expose an email-based upload-status
+ * lookup that returned `UPLOAD_STATUS_FIXTURE`, and the gallery rendered it as a
+ * "Check Your Upload Status" panel - so real visitors saw invented data.
+ * Owner-ratified R19/OD-2 requires the lookup to be gated behind the guest share
+ * token rather than an email, and that surface already exists at `/guest/:token`,
+ * so the panel and this lookup are gone.
  */
-export const UPLOAD_LOOKUP_FAILURE_EMAIL = 'lookup-error@example.com'
-
-/** TODO(Wave3): call `fetchGuestUploadStatus` from the typed `shared/data` layer. */
-export function lookupUploadStatus(email: string): Promise<GuestUploadStatus> {
-  const trimmed = email.trim()
-  const validationError = validateUploadLookupEmail(trimmed)
-  if (validationError) return Promise.reject(new Error(validationError))
-  if (trimmed.toLowerCase() === UPLOAD_LOOKUP_FAILURE_EMAIL) {
-    return Promise.reject(new Error('Unable to look up status right now. Please try again.'))
-  }
-  return Promise.resolve({ ...UPLOAD_STATUS_FIXTURE, guest_email: trimmed })
-}

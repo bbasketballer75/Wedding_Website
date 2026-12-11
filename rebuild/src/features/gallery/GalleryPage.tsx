@@ -2,16 +2,18 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { usePageMeta } from '@/app/seo/usePageMeta'
 import type { PhotoViewerEngagement } from '@/features/photo-viewer'
+import { extensionFromUrl, sanitizeFileName } from '@/shared/lib/download'
+import { sharePhoto, shouldPreferNativeShare } from '@/shared/lib/share'
 import { PAGE_SIZE, type CollectionTab } from './constants'
 import {
   parseGallerySearch,
   queuedPhotosForIds,
   useDownloadQueue,
-  useGalleryEngagement,
+  EMPTY_PHOTO_ENGAGEMENT,
+  type PhotoEngagementView,
   useGalleryPhotos,
   type GalleryPhotosSource,
   type GalleryPhoto,
-  type GuestUploadStatus,
 } from './data'
 import { GalleryControlPanel } from './GalleryControlPanel'
 import { GalleryGrid } from './GalleryGrid'
@@ -19,7 +21,6 @@ import { GalleryHeader } from './GalleryHeader'
 import { GalleryLightboxSlot } from './GalleryLightboxSlot'
 import { mapGalleryPhotoToViewerPhoto } from './mapGalleryPhotoToViewerPhoto'
 import { GallerySelectionActionsBar } from './GallerySelectionActionsBar'
-import { GalleryUploadLookup } from './GalleryUploadLookup'
 import { DownloadQueuePanel } from './DownloadQueuePanel'
 import { ProgressModal } from './ProgressModal'
 import { useGalleryDownloads, type GalleryToastKind } from './useGalleryDownloads'
@@ -41,10 +42,14 @@ export interface GalleryPageProps {
   search?: Record<string, unknown>
   /** Data source seam: the Lead swaps this for `shared/data` hooks after Wave 3. */
   source?: GalleryPhotosSource
-  /** Upload-lookup seam (tests / future data layer). */
-  lookupStatus?: (email: string) => Promise<GuestUploadStatus>
   /** Share-link origin (tests); defaults to `window.location.origin`. */
   shareOrigin?: string
+  /**
+   * Injected engagement hook for the photo the lightbox is showing. The app
+   * layer passes the real one; the default returns an inert view so the page
+   * stays renderable in isolation. Called unconditionally, as a hook.
+   */
+  usePhotoEngagement?: (photoId: string | null) => PhotoEngagementView
 }
 
 /**
@@ -57,7 +62,14 @@ export interface GalleryPageProps {
  * lookup, curated fallback, infinite paging, query-param handling and the
  * lightbox slot seam (lightbox itself is W5-2).
  */
-export function GalleryPage({ search, source, lookupStatus, shareOrigin }: GalleryPageProps) {
+const inertPhotoEngagement = (): PhotoEngagementView => EMPTY_PHOTO_ENGAGEMENT
+
+export function GalleryPage({
+  search,
+  source,
+  shareOrigin,
+  usePhotoEngagement = inertPhotoEngagement,
+}: GalleryPageProps) {
   const rawSearch = useMemo(() => {
     if (search) return search
     if (typeof window === 'undefined') return {}
@@ -94,7 +106,6 @@ export function GalleryPage({ search, source, lookupStatus, shareOrigin }: Galle
     })
 
   const selection = useDownloadQueue(initialQueue)
-  const { toggleLike, submitComment } = useGalleryEngagement()
 
   const [toasts, setToasts] = useState<
     Array<{ id: number; message: string; kind: GalleryToastKind }>
@@ -106,14 +117,24 @@ export function GalleryPage({ search, source, lookupStatus, shareOrigin }: Galle
     setToasts(previous => [...previous.slice(-2), { id, message, kind }])
   }, [])
 
+  // The lightbox can download a photo that is not in the selection queue, so
+  // the downloads hook resolves ids against the full photo set.
+  const resolveDownloadablePhoto = useCallback(
+    (photoId: string) => queuedPhotosForIds(photos, [photoId])[0],
+    [photos]
+  )
+
   const downloads = useGalleryDownloads({
     queue: selection.queue,
     ...(shareOrigin === undefined ? {} : { origin: shareOrigin }),
     addToast: pushToast,
+    resolvePhoto: resolveDownloadablePhoto,
   })
 
   const [isQueuePanelOpen, setQueuePanelOpen] = useState(false)
   const [lightboxPhotoId, setLightboxPhotoId] = useState<string | null>(null)
+  // Live engagement for the open photo; `null` while the lightbox is closed.
+  const photoEngagement = usePhotoEngagement(lightboxPhotoId)
   const openLightbox = useCallback((photoId: string) => setLightboxPhotoId(photoId), [])
   const closeLightbox = useCallback(() => setLightboxPhotoId(null), [])
 
@@ -196,6 +217,22 @@ export function GalleryPage({ search, source, lookupStatus, shareOrigin }: Galle
     [filteredPhotos]
   )
 
+  // Live like/comment state for the photo the lightbox is showing.
+  const viewerPhotosWithEngagement = useMemo(() => {
+    if (lightboxPhotoId === null) return viewerPhotos
+    return viewerPhotos.map(photo =>
+      photo.id === lightboxPhotoId
+        ? {
+            ...photo,
+            liked: photoEngagement.liked,
+            likes: photoEngagement.likeCount,
+            comments: photoEngagement.comments,
+            commentCount: photoEngagement.comments.length,
+          }
+        : photo
+    )
+  }, [viewerPhotos, lightboxPhotoId, photoEngagement])
+
   const lightboxIndex = useMemo(
     () =>
       lightboxPhotoId === null
@@ -206,15 +243,33 @@ export function GalleryPage({ search, source, lookupStatus, shareOrigin }: Galle
 
   const lightboxEngagement = useMemo<PhotoViewerEngagement>(
     () => ({
-      onToggleLike: photoId => {
-        void toggleLike(photoId)
+      onToggleLike: () => {
+        photoEngagement.toggleLike()
       },
-      onSubmitComment: async (photoId, payload) => {
-        await submitComment(photoId, payload.content)
-        return true
-      },
+      onSubmitComment: async (_photoId, payload) =>
+        photoEngagement.submitComment(payload.content),
+      isSubmittingComment: photoEngagement.isSubmittingComment,
     }),
-    [submitComment, toggleLike]
+    [photoEngagement]
+  )
+
+  // On touch devices the lightbox Share button hands the real image to the OS
+  // share sheet; on desktop the existing share modal stays the only surface.
+  const handleSharePhoto = useCallback(
+    (photoId: string) => {
+      if (!shouldPreferNativeShare()) return
+      const photo = photos.find(candidate => candidate.id === photoId)
+      if (!photo) return
+      const url = photo.downloadUrl ?? photo.url
+      void sharePhoto({
+        url,
+        filename: `${sanitizeFileName(photo.caption, 'theporadas-photo')}.${extensionFromUrl(url)}`,
+        title: 'Austin & Jordyn',
+        text: "Check out this photo from Austin & Jordyn's wedding.",
+        ...(typeof window === 'undefined' ? {} : { pageUrl: window.location.href }),
+      })
+    },
+    [photos]
   )
 
   const requestedPhotoId = useMemo(() => {
@@ -285,8 +340,6 @@ export function GalleryPage({ search, source, lookupStatus, shareOrigin }: Galle
             </div>
           )}
 
-          <GalleryUploadLookup {...(lookupStatus === undefined ? {} : { lookupStatus })} />
-
           <div className='mb-5'>
             <h2 className='font-display text-3xl text-charcoal-900 sm:text-4xl'>
               {selectedCollection}
@@ -313,7 +366,6 @@ export function GalleryPage({ search, source, lookupStatus, shareOrigin }: Galle
                   const photo = displayedItems[index]
                   if (photo) openLightbox(photo.id)
                 }}
-                onLike={photoId => void toggleLike(photoId)}
                 onToggleSelect={handleTogglePhotoSelection}
                 onLoadMore={loadMore}
                 emptyStateTitle={emptyStateTitle}
@@ -328,11 +380,14 @@ export function GalleryPage({ search, source, lookupStatus, shareOrigin }: Galle
       <GalleryLightboxSlot
         requestedPhotoId={requestedPhotoId}
         onOpen={openLightbox}
-        photos={viewerPhotos}
+        photos={viewerPhotosWithEngagement}
         isOpen={lightboxIndex >= 0}
         initialIndex={lightboxIndex < 0 ? 0 : lightboxIndex}
         onClose={closeLightbox}
         engagement={lightboxEngagement}
+        onDownload={photoId => void downloads.handleDownload(photoId)}
+        onShare={handleSharePhoto}
+        isDownloading={downloads.downloadingId !== null}
       />
       {lightboxPhotoId && (
         <span data-testid='gallery-lightbox-request' className='sr-only'>
@@ -369,4 +424,4 @@ export default GalleryPage
 
 // Re-export the selection type surface so callers (router/Lead wiring) have a
 // single import site for the page contract.
-export type { GalleryPhoto, GalleryPhotosSource, GuestUploadStatus }
+export type { GalleryPhoto, GalleryPhotosSource }

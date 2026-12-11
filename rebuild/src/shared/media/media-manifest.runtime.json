@@ -1,0 +1,1568 @@
+{
+  "schemaVersion": 1,
+  "images": {
+    "/images/couple/495660452_23961794676737340_6440789571967380360_n.webp": {
+      "source": "/images/couple/495660452_23961794676737340_6440789571967380360_n.webp",
+      "width": 1281,
+      "height": 1921,
+      "aspectRatio": 0.6668,
+      "dominantColor": "#f8f8f8",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-320.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-320.webp"
+          },
+          "jpg": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-320.jpg"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-480.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-480.webp"
+          },
+          "jpg": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-480.jpg"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-640.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-640.webp"
+          },
+          "jpg": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-640.jpg"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-768.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-768.webp"
+          },
+          "jpg": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-768.jpg"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-1024.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-1024.webp"
+          },
+          "jpg": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-1024.jpg"
+          }
+        },
+        "1280": {
+          "avif": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-1280.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-1280.webp"
+          },
+          "jpg": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-1280.jpg"
+          }
+        },
+        "1281": {
+          "avif": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-1281.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-1281.webp"
+          },
+          "jpg": {
+            "path": "/images/optimized/couple/495660452-23961794676737340-6440789571967380360-n-webp-1281.jpg"
+          }
+        }
+      }
+    },
+    "/images/couple/496093297_9839735762736111_2592755804783153377_n.webp": {
+      "source": "/images/couple/496093297_9839735762736111_2592755804783153377_n.webp",
+      "width": 1365,
+      "height": 2048,
+      "aspectRatio": 0.6665,
+      "dominantColor": "#f8f8f8",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-320.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-320.webp"
+          },
+          "jpg": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-320.jpg"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-480.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-480.webp"
+          },
+          "jpg": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-480.jpg"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-640.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-640.webp"
+          },
+          "jpg": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-640.jpg"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-768.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-768.webp"
+          },
+          "jpg": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-768.jpg"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-1024.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-1024.webp"
+          },
+          "jpg": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-1024.jpg"
+          }
+        },
+        "1280": {
+          "avif": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-1280.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-1280.webp"
+          },
+          "jpg": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-1280.jpg"
+          }
+        },
+        "1365": {
+          "avif": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-1365.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-1365.webp"
+          },
+          "jpg": {
+            "path": "/images/optimized/couple/496093297-9839735762736111-2592755804783153377-n-webp-1365.jpg"
+          }
+        }
+      }
+    },
+    "/images/couple/austin.png": {
+      "source": "/images/couple/austin.png",
+      "width": 6863,
+      "height": 10292,
+      "aspectRatio": 0.6668,
+      "dominantColor": "#f8f8f8",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-png-320.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-png-320.webp"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-png-480.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-png-480.webp"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-png-640.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-png-640.webp"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-png-768.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-png-768.webp"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-png-1024.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-png-1024.webp"
+          }
+        },
+        "1280": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-png-1280.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-png-1280.webp"
+          }
+        },
+        "1600": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-png-1600.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-png-1600.webp"
+          }
+        },
+        "1920": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-png-1920.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-png-1920.webp"
+          }
+        }
+      }
+    },
+    "/images/couple/austin.webp": {
+      "source": "/images/couple/austin.webp",
+      "width": 6863,
+      "height": 10292,
+      "aspectRatio": 0.6668,
+      "dominantColor": "#f8f8f8",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-webp-320.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-webp-320.webp"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-webp-480.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-webp-480.webp"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-webp-640.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-webp-640.webp"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-webp-768.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-webp-768.webp"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-webp-1024.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-webp-1024.webp"
+          }
+        },
+        "1280": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-webp-1280.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-webp-1280.webp"
+          }
+        },
+        "1600": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-webp-1600.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-webp-1600.webp"
+          }
+        },
+        "1920": {
+          "avif": {
+            "path": "/images/optimized/couple/austin-webp-1920.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/austin-webp-1920.webp"
+          }
+        }
+      }
+    },
+    "/images/couple/jordyn.png": {
+      "source": "/images/couple/jordyn.png",
+      "width": 6863,
+      "height": 10292,
+      "aspectRatio": 0.6668,
+      "dominantColor": "#f8f8f8",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-png-320.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-png-320.webp"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-png-480.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-png-480.webp"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-png-640.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-png-640.webp"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-png-768.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-png-768.webp"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-png-1024.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-png-1024.webp"
+          }
+        },
+        "1280": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-png-1280.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-png-1280.webp"
+          }
+        },
+        "1600": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-png-1600.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-png-1600.webp"
+          }
+        },
+        "1920": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-png-1920.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-png-1920.webp"
+          }
+        }
+      }
+    },
+    "/images/couple/jordyn.webp": {
+      "source": "/images/couple/jordyn.webp",
+      "width": 6863,
+      "height": 10292,
+      "aspectRatio": 0.6668,
+      "dominantColor": "#f8f8f8",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-webp-320.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-webp-320.webp"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-webp-480.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-webp-480.webp"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-webp-640.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-webp-640.webp"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-webp-768.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-webp-768.webp"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-webp-1024.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-webp-1024.webp"
+          }
+        },
+        "1280": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-webp-1280.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-webp-1280.webp"
+          }
+        },
+        "1600": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-webp-1600.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-webp-1600.webp"
+          }
+        },
+        "1920": {
+          "avif": {
+            "path": "/images/optimized/couple/jordyn-webp-1920.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/couple/jordyn-webp-1920.webp"
+          }
+        }
+      }
+    },
+    "/images/home/intro-video-poster.png": {
+      "source": "/images/home/intro-video-poster.png",
+      "width": 1920,
+      "height": 1080,
+      "aspectRatio": 1.7778,
+      "dominantColor": "#080808",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/home/intro-video-poster-png-320.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/home/intro-video-poster-png-320.webp"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/home/intro-video-poster-png-480.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/home/intro-video-poster-png-480.webp"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/home/intro-video-poster-png-640.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/home/intro-video-poster-png-640.webp"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/home/intro-video-poster-png-768.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/home/intro-video-poster-png-768.webp"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/home/intro-video-poster-png-1024.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/home/intro-video-poster-png-1024.webp"
+          }
+        },
+        "1280": {
+          "avif": {
+            "path": "/images/optimized/home/intro-video-poster-png-1280.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/home/intro-video-poster-png-1280.webp"
+          }
+        },
+        "1600": {
+          "avif": {
+            "path": "/images/optimized/home/intro-video-poster-png-1600.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/home/intro-video-poster-png-1600.webp"
+          }
+        },
+        "1920": {
+          "avif": {
+            "path": "/images/optimized/home/intro-video-poster-png-1920.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/home/intro-video-poster-png-1920.webp"
+          }
+        }
+      }
+    },
+    "/images/parents/christine.webp": {
+      "source": "/images/parents/christine.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/parents/christine-webp-320.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/christine-webp-320.webp"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/parents/christine-webp-480.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/christine-webp-480.webp"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/parents/christine-webp-640.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/christine-webp-640.webp"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/parents/christine-webp-768.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/christine-webp-768.webp"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/parents/christine-webp-1024.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/christine-webp-1024.webp"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/parents/christine-webp-1200.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/christine-webp-1200.webp"
+          }
+        }
+      }
+    },
+    "/images/parents/heather.webp": {
+      "source": "/images/parents/heather.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/parents/heather-webp-320.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/heather-webp-320.webp"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/parents/heather-webp-480.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/heather-webp-480.webp"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/parents/heather-webp-640.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/heather-webp-640.webp"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/parents/heather-webp-768.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/heather-webp-768.webp"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/parents/heather-webp-1024.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/heather-webp-1024.webp"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/parents/heather-webp-1200.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/heather-webp-1200.webp"
+          }
+        }
+      }
+    },
+    "/images/parents/jerame.webp": {
+      "source": "/images/parents/jerame.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/parents/jerame-webp-320.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/jerame-webp-320.webp"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/parents/jerame-webp-480.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/jerame-webp-480.webp"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/parents/jerame-webp-640.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/jerame-webp-640.webp"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/parents/jerame-webp-768.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/jerame-webp-768.webp"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/parents/jerame-webp-1024.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/jerame-webp-1024.webp"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/parents/jerame-webp-1200.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/jerame-webp-1200.webp"
+          }
+        }
+      }
+    },
+    "/images/parents/melony.webp": {
+      "source": "/images/parents/melony.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/parents/melony-webp-320.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/melony-webp-320.webp"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/parents/melony-webp-480.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/melony-webp-480.webp"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/parents/melony-webp-640.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/melony-webp-640.webp"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/parents/melony-webp-768.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/melony-webp-768.webp"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/parents/melony-webp-1024.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/melony-webp-1024.webp"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/parents/melony-webp-1200.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/parents/melony-webp-1200.webp"
+          }
+        }
+      }
+    },
+    "/images/wedding-party/bridesmaids/brinnah-helsel.webp": {
+      "source": "/images/wedding-party/bridesmaids/brinnah-helsel.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/brinnah-helsel-webp-320.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/brinnah-helsel-webp-320.webp"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/brinnah-helsel-webp-480.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/brinnah-helsel-webp-480.webp"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/brinnah-helsel-webp-640.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/brinnah-helsel-webp-640.webp"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/brinnah-helsel-webp-768.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/brinnah-helsel-webp-768.webp"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/brinnah-helsel-webp-1024.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/brinnah-helsel-webp-1024.webp"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/brinnah-helsel-webp-1200.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/brinnah-helsel-webp-1200.webp"
+          }
+        }
+      }
+    },
+    "/images/wedding-party/bridesmaids/caitie-helsel.webp": {
+      "source": "/images/wedding-party/bridesmaids/caitie-helsel.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/caitie-helsel-webp-320.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/caitie-helsel-webp-320.webp"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/caitie-helsel-webp-480.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/caitie-helsel-webp-480.webp"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/caitie-helsel-webp-640.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/caitie-helsel-webp-640.webp"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/caitie-helsel-webp-768.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/caitie-helsel-webp-768.webp"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/caitie-helsel-webp-1024.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/caitie-helsel-webp-1024.webp"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/caitie-helsel-webp-1200.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/caitie-helsel-webp-1200.webp"
+          }
+        }
+      }
+    },
+    "/images/wedding-party/bridesmaids/emily-aurandt.webp": {
+      "source": "/images/wedding-party/bridesmaids/emily-aurandt.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/emily-aurandt-webp-320.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/emily-aurandt-webp-320.webp"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/emily-aurandt-webp-480.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/emily-aurandt-webp-480.webp"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/emily-aurandt-webp-640.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/emily-aurandt-webp-640.webp"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/emily-aurandt-webp-768.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/emily-aurandt-webp-768.webp"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/emily-aurandt-webp-1024.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/emily-aurandt-webp-1024.webp"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/emily-aurandt-webp-1200.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/emily-aurandt-webp-1200.webp"
+          }
+        }
+      }
+    },
+    "/images/wedding-party/bridesmaids/hannah-porada.webp": {
+      "source": "/images/wedding-party/bridesmaids/hannah-porada.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/hannah-porada-webp-320.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/hannah-porada-webp-320.webp"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/hannah-porada-webp-480.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/hannah-porada-webp-480.webp"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/hannah-porada-webp-640.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/hannah-porada-webp-640.webp"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/hannah-porada-webp-768.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/hannah-porada-webp-768.webp"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/hannah-porada-webp-1024.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/hannah-porada-webp-1024.webp"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/hannah-porada-webp-1200.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/hannah-porada-webp-1200.webp"
+          }
+        }
+      }
+    },
+    "/images/wedding-party/bridesmaids/lexi-berkebile.webp": {
+      "source": "/images/wedding-party/bridesmaids/lexi-berkebile.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/lexi-berkebile-webp-320.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/lexi-berkebile-webp-320.webp"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/lexi-berkebile-webp-480.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/lexi-berkebile-webp-480.webp"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/lexi-berkebile-webp-640.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/lexi-berkebile-webp-640.webp"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/lexi-berkebile-webp-768.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/lexi-berkebile-webp-768.webp"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/lexi-berkebile-webp-1024.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/lexi-berkebile-webp-1024.webp"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/lexi-berkebile-webp-1200.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/lexi-berkebile-webp-1200.webp"
+          }
+        }
+      }
+    },
+    "/images/wedding-party/bridesmaids/maria-mccray.webp": {
+      "source": "/images/wedding-party/bridesmaids/maria-mccray.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/maria-mccray-webp-320.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/maria-mccray-webp-320.webp"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/maria-mccray-webp-480.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/maria-mccray-webp-480.webp"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/maria-mccray-webp-640.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/maria-mccray-webp-640.webp"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/maria-mccray-webp-768.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/maria-mccray-webp-768.webp"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/maria-mccray-webp-1024.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/maria-mccray-webp-1024.webp"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/maria-mccray-webp-1200.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/maria-mccray-webp-1200.webp"
+          }
+        }
+      }
+    },
+    "/images/wedding-party/bridesmaids/micaela-helsel.webp": {
+      "source": "/images/wedding-party/bridesmaids/micaela-helsel.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/micaela-helsel-webp-320.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/micaela-helsel-webp-320.webp"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/micaela-helsel-webp-480.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/micaela-helsel-webp-480.webp"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/micaela-helsel-webp-640.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/micaela-helsel-webp-640.webp"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/micaela-helsel-webp-768.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/micaela-helsel-webp-768.webp"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/micaela-helsel-webp-1024.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/micaela-helsel-webp-1024.webp"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/bridesmaids/micaela-helsel-webp-1200.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/bridesmaids/micaela-helsel-webp-1200.webp"
+          }
+        }
+      }
+    },
+    "/images/wedding-party/groomsmen/alex-molnar.webp": {
+      "source": "/images/wedding-party/groomsmen/alex-molnar.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/alex-molnar-webp-320.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/alex-molnar-webp-320.webp"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/alex-molnar-webp-480.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/alex-molnar-webp-480.webp"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/alex-molnar-webp-640.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/alex-molnar-webp-640.webp"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/alex-molnar-webp-768.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/alex-molnar-webp-768.webp"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/alex-molnar-webp-1024.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/alex-molnar-webp-1024.webp"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/alex-molnar-webp-1200.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/alex-molnar-webp-1200.webp"
+          }
+        }
+      }
+    },
+    "/images/wedding-party/groomsmen/brosonan-mccray.webp": {
+      "source": "/images/wedding-party/groomsmen/brosonan-mccray.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/brosonan-mccray-webp-320.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/brosonan-mccray-webp-320.webp"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/brosonan-mccray-webp-480.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/brosonan-mccray-webp-480.webp"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/brosonan-mccray-webp-640.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/brosonan-mccray-webp-640.webp"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/brosonan-mccray-webp-768.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/brosonan-mccray-webp-768.webp"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/brosonan-mccray-webp-1024.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/brosonan-mccray-webp-1024.webp"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/brosonan-mccray-webp-1200.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/brosonan-mccray-webp-1200.webp"
+          }
+        }
+      }
+    },
+    "/images/wedding-party/groomsmen/ean-pringle.webp": {
+      "source": "/images/wedding-party/groomsmen/ean-pringle.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/ean-pringle-webp-320.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/ean-pringle-webp-320.webp"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/ean-pringle-webp-480.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/ean-pringle-webp-480.webp"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/ean-pringle-webp-640.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/ean-pringle-webp-640.webp"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/ean-pringle-webp-768.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/ean-pringle-webp-768.webp"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/ean-pringle-webp-1024.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/ean-pringle-webp-1024.webp"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/ean-pringle-webp-1200.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/ean-pringle-webp-1200.webp"
+          }
+        }
+      }
+    },
+    "/images/wedding-party/groomsmen/eddie-migut.webp": {
+      "source": "/images/wedding-party/groomsmen/eddie-migut.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/eddie-migut-webp-320.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/eddie-migut-webp-320.webp"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/eddie-migut-webp-480.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/eddie-migut-webp-480.webp"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/eddie-migut-webp-640.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/eddie-migut-webp-640.webp"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/eddie-migut-webp-768.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/eddie-migut-webp-768.webp"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/eddie-migut-webp-1024.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/eddie-migut-webp-1024.webp"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/eddie-migut-webp-1200.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/eddie-migut-webp-1200.webp"
+          }
+        }
+      }
+    },
+    "/images/wedding-party/groomsmen/ian-porada.webp": {
+      "source": "/images/wedding-party/groomsmen/ian-porada.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/ian-porada-webp-320.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/ian-porada-webp-320.webp"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/ian-porada-webp-480.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/ian-porada-webp-480.webp"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/ian-porada-webp-640.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/ian-porada-webp-640.webp"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/ian-porada-webp-768.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/ian-porada-webp-768.webp"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/ian-porada-webp-1024.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/ian-porada-webp-1024.webp"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/ian-porada-webp-1200.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/ian-porada-webp-1200.webp"
+          }
+        }
+      }
+    },
+    "/images/wedding-party/groomsmen/nate-berkebile.webp": {
+      "source": "/images/wedding-party/groomsmen/nate-berkebile.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/nate-berkebile-webp-320.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/nate-berkebile-webp-320.webp"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/nate-berkebile-webp-480.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/nate-berkebile-webp-480.webp"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/nate-berkebile-webp-640.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/nate-berkebile-webp-640.webp"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/nate-berkebile-webp-768.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/nate-berkebile-webp-768.webp"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/nate-berkebile-webp-1024.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/nate-berkebile-webp-1024.webp"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/nate-berkebile-webp-1200.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/nate-berkebile-webp-1200.webp"
+          }
+        }
+      }
+    },
+    "/images/wedding-party/groomsmen/tyler-sharpe.webp": {
+      "source": "/images/wedding-party/groomsmen/tyler-sharpe.webp",
+      "width": 1200,
+      "height": 1200,
+      "aspectRatio": 1,
+      "dominantColor": "#080808",
+      "derivatives": {
+        "320": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/tyler-sharpe-webp-320.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/tyler-sharpe-webp-320.webp"
+          }
+        },
+        "480": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/tyler-sharpe-webp-480.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/tyler-sharpe-webp-480.webp"
+          }
+        },
+        "640": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/tyler-sharpe-webp-640.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/tyler-sharpe-webp-640.webp"
+          }
+        },
+        "768": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/tyler-sharpe-webp-768.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/tyler-sharpe-webp-768.webp"
+          }
+        },
+        "1024": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/tyler-sharpe-webp-1024.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/tyler-sharpe-webp-1024.webp"
+          }
+        },
+        "1200": {
+          "avif": {
+            "path": "/images/optimized/wedding-party/groomsmen/tyler-sharpe-webp-1200.avif"
+          },
+          "webp": {
+            "path": "/images/optimized/wedding-party/groomsmen/tyler-sharpe-webp-1200.webp"
+          }
+        }
+      }
+    }
+  }
+}

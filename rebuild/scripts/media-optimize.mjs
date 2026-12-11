@@ -46,7 +46,12 @@ import {
   readImageDimensions,
   serializeMediaManifest,
 } from '../src/shared/media/media-pipeline.ts'
-import { parseMediaManifest } from '../src/shared/media/media-manifest.ts'
+import {
+  parseMediaManifest,
+  parseRuntimeManifest,
+  serializeRuntimeManifest,
+  toRuntimeManifest,
+} from '../src/shared/media/media-manifest.ts'
 
 const REBUILD_ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)))
 const DEFAULT_CONFIG_PATH = join(REBUILD_ROOT, 'perf', 'media.config.json')
@@ -349,7 +354,7 @@ async function generate(plans, config, options) {
         generator: config.generator,
       },
       images: previous ? { [plan.source]: previous } : {},
-    })
+    }, { outputDir: config.outputDir, publicPath: config.publicPath })
 
     if (!options.force && isFresh(previous, sourceSha, configHash, expectedFiles, REBUILD_ROOT)) {
       summary.skipped += plan.derivatives.length
@@ -359,7 +364,15 @@ async function generate(plans, config, options) {
 
     const derivativeMap = {}
     const dominantColor = await dominantColorOf(sharp, buffer)
-    for (const target of plan.derivatives) {
+    // D2: JPEG has no alpha channel, so a cut-out flattened onto black rendered
+    // wrong on light surfaces (28.9-31.0% of pixels over the parity threshold).
+    // Skip JPEG for alpha sources; the manifest then carries no jpg derivative
+    // and `getFallbackSource` falls back to the original file.
+    const metadata = await sharp(buffer).metadata()
+    const targets = metadata.hasAlpha
+      ? plan.derivatives.filter(target => target.format !== 'jpg')
+      : plan.derivatives
+    for (const target of targets) {
       const outputPath = join(outputRoot, target.fileName)
       mkdirSync(dirname(outputPath), { recursive: true })
 
@@ -407,6 +420,20 @@ async function generate(plans, config, options) {
     item.buffer = null
   }
 
+  // Drop entries for sources outside this run's scope. Without this, shrinking
+  // `config.include` never shrank the manifest: `images` is seeded from the
+  // existing file, so removed sources lingered and `--check` kept demanding
+  // derivative files that no longer exist. `--only`, `--from-contract` and
+  // `--limit` are deliberate partial runs and must preserve existing entries.
+  const isFullScopeRun =
+    options.only.length === 0 && options.fromContract === null && options.limit === null
+  if (isFullScopeRun) {
+    const inScope = new Set(plans.map(item => item.plan.source))
+    for (const source of Object.keys(images)) {
+      if (!inScope.has(source)) delete images[source]
+    }
+  }
+
   const manifest = {
     schemaVersion: 1,
     config: {
@@ -433,7 +460,14 @@ async function generate(plans, config, options) {
 
   mkdirSync(dirname(manifestPath), { recursive: true })
   writeFileSync(manifestPath, serializeMediaManifest(manifest))
-  return { sharp, summary, configHash, manifestPath, sourceRoot }
+  // The runtime manifest is what the browser imports; it drops bytes/sha256/
+  // configHash, which only `--check` needs (defect D4).
+  const runtimeManifestPath = resolve(REBUILD_ROOT, config.manifestPath).replace(
+    /\.json$/,
+    '.runtime.json'
+  )
+  writeFileSync(runtimeManifestPath, serializeRuntimeManifest(toRuntimeManifest(manifest)))
+  return { sharp, summary, configHash, manifestPath, runtimeManifestPath, sourceRoot }
 }
 
 function walkOutput(dir) {
@@ -489,7 +523,10 @@ function check(config) {
     }
   }
 
-  for (const file of expectedDerivativeFiles(manifest)) {
+  for (const file of expectedDerivativeFiles(manifest, {
+    outputDir: config.outputDir,
+    publicPath: config.publicPath,
+  })) {
     total++
     const absolute = join(REBUILD_ROOT, file.filePath)
     if (!existsSync(absolute)) {
@@ -500,6 +537,22 @@ function check(config) {
     if (bytes.length !== file.bytes || sha256(bytes) !== file.sha256) {
       stale.push(file.publicPath)
     }
+  }
+
+  // The runtime manifest is what the browser imports, so it must not drift from
+  // the full one. Without this, a stale runtime file would silently ship.
+  const runtimePath = manifestPath.replace(/\.json$/, '.runtime.json')
+  if (!existsSync(runtimePath)) {
+    stale.push('media-manifest.runtime.json (missing)')
+  } else {
+    const actual = readFileSync(runtimePath, 'utf8')
+    try {
+      parseRuntimeManifest(JSON.parse(actual))
+    } catch (error) {
+      stale.push(`media-manifest.runtime.json (invalid: ${error.message})`)
+    }
+    const expected = serializeRuntimeManifest(toRuntimeManifest(manifest))
+    if (actual !== expected) stale.push('media-manifest.runtime.json (out of sync)')
   }
 
   return { ok: missing.length === 0 && stale.length === 0, missing, stale, total }

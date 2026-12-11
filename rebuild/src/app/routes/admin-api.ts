@@ -179,7 +179,7 @@ function parseAdminGuestbookMessages(raw: readonly unknown[]): AdminGuestbookMes
 
 /**
  * GAP 1: admin guestbook read (rows + email + replies).
- * TODO(shared/data guestbook): add `fetchAdminGuestbookMessages(client?)` with
+ * Implemented locally here; could move to shared/data as `fetchAdminGuestbookMessages(client?)` with
  * this exact select/order and the `AdminGuestbookMessage` view model, then call
  * it here and delete this helper.
  */
@@ -203,7 +203,7 @@ async function readAdminGuestbookMessages(
 
 /**
  * GAP 2a: updated upload rows after a moderation transition.
- * TODO(shared/data guestUploads): expose `fetchGuestUploadsByIds(ids, client?)`
+ * Implemented locally here; could move to shared/data as `fetchGuestUploadsByIds(ids, client?)`
  * (select '*' ordered by created_at desc) or return the updated row from the
  * mutation, then delete this helper.
  */
@@ -237,7 +237,7 @@ async function readUploadRowById(
 
 /**
  * GAP 2b: the updated claim after approve/reject.
- * TODO(shared/data claims): expose `fetchClaimById(id, client?)` with the
+ * Implemented locally here; could move to shared/data as `fetchClaimById(id, client?)` with the
  * relations select (already centralised as `CLAIM_RELATIONS_SELECT` there) and
  * reuse it here.
  */

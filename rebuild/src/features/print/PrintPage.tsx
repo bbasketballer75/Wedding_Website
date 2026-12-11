@@ -230,7 +230,7 @@ export function PrintPage({ loadAlbumPhotos, loadGuestbook }: PrintPageProps = {
             data-testid='print-button'
             onClick={() => window.print()}
             disabled={!canPrint}
-            className='gap-1.5 bg-gold-500 text-white hover:bg-gold-600'
+            className='gap-1.5'
             size='sm'
           >
             <Printer className='h-4 w-4' aria-hidden='true' />

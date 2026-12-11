@@ -107,11 +107,24 @@ describe('image header parsing', () => {
 })
 
 describe('deterministic naming', () => {
-  it('slugs nested paths predictably', () => {
-    expect(sanitizeSlug('home/intro-video-poster.png')).toBe('home-intro-video-poster')
-    expect(sanitizeSlug('engagement/PoradaProposal-29.webp')).toBe('engagement-poradaproposal-29')
-    expect(sanitizeSlug('parent-film-cards/christine.webp')).toBe('parent-film-cards-christine')
-    expect(sanitizeSlug('  Couple/Austin.JPG ')).toBe('couple-austin')
+  it('slugs nested paths predictably and keeps the source extension', () => {
+    expect(sanitizeSlug('home/intro-video-poster.png')).toBe('home/intro-video-poster-png')
+    expect(sanitizeSlug('engagement/PoradaProposal-29.webp')).toBe(
+      'engagement/poradaproposal-29-webp'
+    )
+    expect(sanitizeSlug('parent-film-cards/christine.webp')).toBe(
+      'parent-film-cards/christine-webp'
+    )
+    expect(sanitizeSlug('  Couple/Austin.JPG ')).toBe('couple/austin-jpg')
+  })
+
+  it('never collapses two sources onto one slug (defect D1)', () => {
+    // Same basename, different format: the regression that overwrote 48 of 582
+    // derivative files and made the manifest disagree with the disk.
+    expect(sanitizeSlug('couple/austin.png')).not.toBe(sanitizeSlug('couple/austin.webp'))
+    expect(sanitizeSlug('couple/jordyn.png')).not.toBe(sanitizeSlug('couple/jordyn.webp'))
+    // Same flattened name, different directory depth.
+    expect(sanitizeSlug('a/b-c.png')).not.toBe(sanitizeSlug('a/b/c.png'))
   })
 
   it('names derivative files and public paths', () => {
@@ -137,10 +150,12 @@ describe('planning', () => {
     )
 
     expect(plan.source).toBe('/images/engagement/photo.webp')
-    expect(plan.slug).toBe('engagement-photo')
+    expect(plan.slug).toBe('engagement/photo-webp')
     expect(plan.widths).toEqual([320, 640, 1024])
     expect(plan.derivatives).toHaveLength(9)
-    expect(plan.derivatives[0]?.publicPath).toBe('/images/optimized/engagement-photo-320.avif')
+    expect(plan.derivatives[0]?.publicPath).toBe(
+      '/images/optimized/engagement/photo-webp-320.avif'
+    )
     expect(plan.derivatives.map(item => item.format)).toEqual([
       'avif',
       'webp',
@@ -257,7 +272,9 @@ describe('planning', () => {
       width: 320,
       format: 'avif',
     })
-    expect(expected[0]?.filePath).toBe('images/optimized/b-second-320.avif')
+    // The on-disk path must resolve through `outputDir` (public/**), not the
+    // public URL prefix (defect D5).
+    expect(expected[0]?.filePath).toBe('public/images/optimized/b/second-png-320.avif')
   })
 })
 

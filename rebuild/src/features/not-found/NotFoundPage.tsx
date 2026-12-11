@@ -18,7 +18,7 @@ export function NotFoundPage() {
   })
 
   return (
-    <div className='min-h-screen bg-cream-50 flex items-center justify-center px-4'>
+    <div className='min-h-screen flex items-center justify-center px-4'>
       <div className='shell-enter-notfound text-center max-w-lg'>
         {/* Decorative Icon */}
         <div className='shell-enter-pop w-24 h-24 bg-gold-100 rounded-full flex items-center justify-center mx-auto mb-8'>
@@ -26,11 +26,13 @@ export function NotFoundPage() {
         </div>
 
         {/* 404 Text */}
-        <h1 className='font-display text-8xl text-charcoal-900 mb-4'>404</h1>
+        <h1 className='font-display text-8xl text-[color:var(--ui-text)] mb-4'>404</h1>
 
-        <h2 className='font-display text-3xl text-charcoal-800 mb-4'>Page Not Found</h2>
+        <h2 className='font-display text-3xl text-[color:var(--ui-text)] mb-4'>
+          Page Not Found
+        </h2>
 
-        <p className='text-charcoal-600 text-lg mb-8 leading-relaxed'>
+        <p className='text-[color:var(--ui-muted)] text-lg mb-8 leading-relaxed'>
           Oops! It seems this page wandered off like a wedding guest looking for the open bar.
           Let&apos;s get you back to the celebration!
         </p>

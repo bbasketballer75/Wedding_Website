@@ -16,7 +16,7 @@
  *   SocialPlatformIcon -> src/components/ui/SocialPlatformIcon.tsx
  *   RevealText      -> src/components/ui/RevealText.tsx
  *   ChapterTitle    -> src/components/ui/ChapterTitle.tsx
- *   OptimizedImage  -> src/components/ui/OptimizedImage.tsx
+ *   (OptimizedImage was ported but never used; ResponsivePicture replaced it)
  *   PageLoader      -> src/components/ui/PageLoader.tsx
  */
 
@@ -78,13 +78,14 @@ export { RevealText, type RevealTextProps } from './RevealText'
 export { ChapterTitle, type ChapterTitleProps } from './ChapterTitle'
 
 // Images
+// `ResponsivePicture` owns the manifest-driven responsive path. The frozen
+// `OptimizedImage` / `ResponsiveImage` / `ProgressiveImage` family was ported
+// but never used by any component; keeping it in the barrel meant a future
+// import would silently pull the media manifest back into the shared chunk.
 export {
-  OptimizedImage,
-  ResponsiveImage,
-  ProgressiveImage,
-  type OptimizedImageProps,
-  type ResponsiveImageProps,
-} from './OptimizedImage'
+  ResponsivePicture,
+  type ResponsivePictureProps,
+} from './ResponsivePicture'
 
 // Loading
 export { PageLoader } from './PageLoader'

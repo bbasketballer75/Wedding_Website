@@ -9,7 +9,7 @@
  * - `usePrintAlbums({ loadAlbumPhotos })`
  * - `usePrintGuestbook({ loadGuestbook })`
  *
- * TODO(Wave4 Lead): wire the route (`rebuild/src/app/router.tsx`) to
+ * The route (`rebuild/src/app/router.tsx`) is wired to
  * `PrintPage`. The default loaders already bind to the real data layer, so the
  * route needs no data props; the seams stay for parity/e2e fixtures.
  */

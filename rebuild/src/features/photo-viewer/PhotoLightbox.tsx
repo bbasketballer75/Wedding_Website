@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
   Camera,
   ChevronLeft,
@@ -8,6 +8,8 @@ import {
   Heart,
   Loader2,
   MessageCircle,
+  Pause,
+  Play,
   Printer,
   Send,
   Share2,
@@ -26,6 +28,7 @@ import { PrintModal } from './PrintModal'
 import { ShareModal } from './ShareModal'
 import type { PhotoLightboxProps, ViewerFace } from './types'
 import { useFocusTrap } from './useFocusTrap'
+import { useSlideshow } from './useSlideshow'
 import { useTouchGestures } from './useTouchGestures'
 
 /** Frozen comment-author storage key (`src/components/gallery/constants.ts`). */
@@ -136,23 +139,44 @@ function PhotoLightboxSession({
   // mounted session per open means the requested `initialIndex` is selected
   // without a setState-in-effect sync.
 
+  // Slideshow advance wraps; manual next/prev do not, matching the frozen
+  // arrows. Wrapping is what makes an unattended slideshow usable.
+  const advanceSlide = useCallback(() => {
+    setCurrentIndex(index => {
+      if (photos.length < 2) return index
+      setZoom(ZOOM_MIN)
+      setSelectedFace(null)
+      return (index + 1) % photos.length
+    })
+  }, [photos.length])
+
+  const prefersReducedMotion = useReducedMotion()
+  const slideshow = useSlideshow({
+    isOpen: isOpen && Boolean(photos[currentIndex]),
+    photoCount: photos.length,
+    onAdvance: advanceSlide,
+    reducedMotion: prefersReducedMotion ?? false,
+  })
+
   const handlePrevious = useCallback(() => {
+    slideshow.stop()
     setCurrentIndex(index => {
       if (index <= 0) return index
       setZoom(ZOOM_MIN)
       setSelectedFace(null)
       return index - 1
     })
-  }, [])
+  }, [slideshow])
 
   const handleNext = useCallback(() => {
+    slideshow.stop()
     setCurrentIndex(index => {
       if (index >= photos.length - 1) return index
       setZoom(ZOOM_MIN)
       setSelectedFace(null)
       return index + 1
     })
-  }, [photos.length])
+  }, [photos.length, slideshow])
 
   // Wire pinch-to-zoom (frozen: scale clamped to the same 1–3× range).
   useTouchGestures(lightboxContentRef, {
@@ -478,9 +502,32 @@ function PhotoLightboxSession({
                 <Heart className={cn('w-5 h-5', currentPhoto.liked && 'fill-current')} />
                 <span>{photoLikeCount(currentPhoto)}</span>
               </button>
+              {/*
+                Slideshow control. Hidden entirely under `prefers-reduced-motion`
+                rather than silently ignored, and any manual navigation stops it.
+              */}
+              {slideshow.isSupported && (
+                <button
+                  onClick={event => {
+                    event.stopPropagation()
+                    slideshow.toggle()
+                  }}
+                  type='button'
+                  aria-label={slideshow.isPlaying ? 'Pause slideshow' : 'Play slideshow'}
+                  aria-pressed={slideshow.isPlaying}
+                  className='flex min-h-11 items-center gap-2 px-4 py-2 rounded-full bg-white/10 text-white/80 hover:bg-white/20 transition-colors'
+                >
+                  {slideshow.isPlaying ? (
+                    <Pause className='w-5 h-5' />
+                  ) : (
+                    <Play className='w-5 h-5' />
+                  )}
+                </button>
+              )}
               <button
                 onClick={event => {
                   event.stopPropagation()
+                  slideshow.stop()
                   onShare?.(currentPhoto.id)
                   // Update URL with ?shared= so copied link reflects the shared photo
                   const url = new URL(window.location.href)

@@ -191,14 +191,31 @@ export function readImageDimensions(bytes: Uint8Array): ImageDimensions {
 /* Deterministic naming + planning                                           */
 /* ------------------------------------------------------------------------- */
 
-/** `home/intro-video-poster.png` → `home-intro-video-poster`. */
+/**
+ * `home/intro-video-poster.png` → `home/intro-video-poster-png`.
+ *
+ * Directory structure AND the source extension are preserved. Without them,
+ * `couple/austin.png` and `couple/austin.webp` collapsed onto the single slug
+ * `couple-austin`, so their derivatives overwrote each other and the manifest
+ * disagreed with the files on disk (defect D1). Keeping the extension also
+ * keeps `a/b-c.png` and `a/b/c.png` distinct.
+ */
 export function sanitizeSlug(relativePath: string): string {
   return relativePath
     .trim()
-    .replace(/\.[a-z0-9]+$/i, '')
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '')
+    .split('/')
+    .map(segment => {
+      const lowered = segment.toLowerCase()
+      const dotIndex = lowered.lastIndexOf('.')
+      const stem = dotIndex > 0 ? lowered.slice(0, dotIndex) : lowered
+      const extension = dotIndex > 0 ? lowered.slice(dotIndex + 1) : ''
+      const cleanStem = stem.replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
+      const cleanExtension = extension.replace(/[^a-z0-9]+/g, '')
+      if (!cleanStem) return ''
+      return cleanExtension ? `${cleanStem}-${cleanExtension}` : cleanStem
+    })
+    .filter(segment => segment.length > 0)
+    .join('/')
 }
 
 export function derivativeFileName(slug: string, width: number, format: ImageFormat): string {
@@ -377,9 +394,31 @@ export interface ExpectedDerivativeFile {
   configHash: string
 }
 
+/**
+ * Where derivatives live: the public URL prefix and the matching directory on
+ * disk. They are NOT interchangeable — `publicPath` is `/images/optimized`
+ * while `outputDir` is `public/images/optimized`, because Vite serves
+ * `public/**` at the site root. Resolving the on-disk path from the public path
+ * alone made `--check` look one directory too high (defect D5).
+ */
+export interface DerivativeLayout {
+  outputDir: string
+  publicPath: string
+}
+
+export const DEFAULT_DERIVATIVE_LAYOUT: DerivativeLayout = {
+  outputDir: DEFAULT_MEDIA_PIPELINE_CONFIG.outputDir,
+  publicPath: DEFAULT_MEDIA_PIPELINE_CONFIG.publicPath,
+}
+
 /** Flatten a manifest into the expected on-disk derivative files (`--check`). */
-export function expectedDerivativeFiles(manifest: MediaManifest): ExpectedDerivativeFile[] {
+export function expectedDerivativeFiles(
+  manifest: MediaManifest,
+  layout: DerivativeLayout = DEFAULT_DERIVATIVE_LAYOUT
+): ExpectedDerivativeFile[] {
   const expected: ExpectedDerivativeFile[] = []
+  const publicPrefix = layout.publicPath.replace(/\/+$/, '')
+  const outputPrefix = layout.outputDir.replace(/\/+$/, '')
   for (const source of Object.keys(manifest.images).sort()) {
     const entry = manifest.images[source]
     if (!entry) continue
@@ -392,12 +431,15 @@ export function expectedDerivativeFiles(manifest: MediaManifest): ExpectedDeriva
       for (const format of IMAGE_FORMATS) {
         const derivative = formats[format]
         if (!derivative) continue
+        const relativeName = derivative.path.startsWith(`${publicPrefix}/`)
+          ? derivative.path.slice(publicPrefix.length + 1)
+          : derivative.path.replace(/^\//, '')
         expected.push({
           source,
           width,
           format,
           publicPath: derivative.path,
-          filePath: derivative.path.replace(/^\//, ''),
+          filePath: `${outputPrefix}/${relativeName}`,
           bytes: derivative.bytes,
           sha256: derivative.sha256,
           sourceSha256: entry.sourceSha256,

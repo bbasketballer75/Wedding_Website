@@ -1,7 +1,9 @@
 import { act, renderHook } from '@testing-library/react'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { useGalleryDownloads } from './useGalleryDownloads'
 import type { QueuedPhoto } from './data'
+
+const encoder = new TextEncoder()
 
 function makeQueue(count: number): QueuedPhoto[] {
   return Array.from({ length: count }, (_, index) => ({
@@ -14,9 +16,30 @@ function makeQueue(count: number): QueuedPhoto[] {
   }))
 }
 
+function stubDownloadEnvironment(): { fetchMock: ReturnType<typeof vi.fn> } {
+  vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:mock/1')
+  vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined)
+  HTMLAnchorElement.prototype.click = function click() {
+    /* jsdom navigation is a no-op */
+  }
+  const fetchMock = vi.fn().mockResolvedValue({
+    ok: true,
+    status: 200,
+    arrayBuffer: () => Promise.resolve(encoder.encode('bytes').buffer),
+  })
+  vi.stubGlobal('fetch', fetchMock)
+  return { fetchMock }
+}
+
+afterEach(() => {
+  vi.restoreAllMocks()
+  vi.unstubAllGlobals()
+})
+
 describe('useGalleryDownloads', () => {
-  it('plans a client zip for <=20 photos and drives progress to completion', async () => {
+  it('plans a client zip for <=20 photos and really fetches every photo', async () => {
     const addToast = vi.fn()
+    const { fetchMock } = stubDownloadEnvironment()
     const { result } = renderHook(() => useGalleryDownloads({ queue: makeQueue(20), addToast }))
 
     let plan = null
@@ -27,13 +50,41 @@ describe('useGalleryDownloads', () => {
     expect(plan).toEqual({ strategy: 'client-zip', count: 20, endpoint: null })
     expect(result.current.batchPlan?.strategy).toBe('client-zip')
     expect(result.current.isDownloadingPack).toBe(false)
-    expect(addToast).not.toHaveBeenCalled()
+    expect(fetchMock).toHaveBeenCalledTimes(20)
     expect(result.current.progress).toBe(100)
-    expect(result.current.progressStatus).toContain('later wave')
+    expect(result.current.progressStatus).toContain('Downloaded 20 photos')
+    expect(addToast).toHaveBeenCalledWith('Downloaded 20 photos.', 'success')
+  })
+
+  it('warns when some photos in a batch could not be fetched', async () => {
+    const addToast = vi.fn()
+    stubDownloadEnvironment()
+    vi.stubGlobal(
+      'fetch',
+      vi
+        .fn()
+        .mockResolvedValueOnce({
+          ok: true,
+          status: 200,
+          arrayBuffer: () => Promise.resolve(encoder.encode('bytes').buffer),
+        })
+        .mockRejectedValueOnce(new Error('CORS'))
+    )
+    const { result } = renderHook(() => useGalleryDownloads({ queue: makeQueue(2), addToast }))
+
+    await act(async () => {
+      await result.current.handleDownloadPack()
+    })
+
+    expect(addToast).toHaveBeenCalledWith(
+      'Downloaded 1 photo; 1 could not be fetched.',
+      'warning'
+    )
   })
 
   it('plans the server download-pack path for 21-50 photos', async () => {
     const addToast = vi.fn()
+    stubDownloadEnvironment()
     const { result } = renderHook(() => useGalleryDownloads({ queue: makeQueue(21), addToast }))
 
     let plan = null
@@ -98,14 +149,54 @@ describe('useGalleryDownloads', () => {
     expect(addToast).not.toHaveBeenCalled()
   })
 
-  it('tracks single-photo download state', async () => {
+  it('downloads a single photo with real bytes and clears the busy state', async () => {
+    const addToast = vi.fn()
+    const { fetchMock } = stubDownloadEnvironment()
     const { result } = renderHook(() =>
-      useGalleryDownloads({ queue: makeQueue(1), addToast: vi.fn() })
+      useGalleryDownloads({ queue: makeQueue(1), addToast })
     )
     expect(result.current.downloadingId).toBeNull()
+
     await act(async () => {
       await result.current.handleDownload('photo-1')
     })
+
+    expect(fetchMock).toHaveBeenCalledWith('/images/engagement/PoradaProposal-1.webp', {})
     expect(result.current.downloadingId).toBeNull()
+    expect(addToast).not.toHaveBeenCalled()
+  })
+
+  it('resolves a single download outside the queue', async () => {
+    const addToast = vi.fn()
+    const { fetchMock } = stubDownloadEnvironment()
+    const outside = makeQueue(1)[0]!
+    const { result } = renderHook(() =>
+      useGalleryDownloads({
+        queue: [],
+        addToast,
+        resolvePhoto: id => (id === outside.id ? outside : undefined),
+      })
+    )
+
+    await act(async () => {
+      await result.current.handleDownload(outside.id)
+    })
+
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+  })
+
+  it('reports an unknown photo instead of silently doing nothing', async () => {
+    const addToast = vi.fn()
+    stubDownloadEnvironment()
+    const { result } = renderHook(() => useGalleryDownloads({ queue: [], addToast }))
+
+    await act(async () => {
+      await result.current.handleDownload('missing')
+    })
+
+    expect(addToast).toHaveBeenCalledWith(
+      'That photo is no longer available to download.',
+      'error'
+    )
   })
 })
