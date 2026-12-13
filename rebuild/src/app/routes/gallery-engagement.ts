@@ -31,7 +31,7 @@ function readSessionId(): string {
   const created =
     typeof crypto !== 'undefined' && 'randomUUID' in crypto
       ? crypto.randomUUID()
-      : `session-${Date.now()}-${Math.random().toString(36).slice(2)}`
+      : `session-${Date.now()}-${Array.from(globalThis.crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('')}`
   window.localStorage.setItem(SESSION_KEY, created)
   return created
 }
