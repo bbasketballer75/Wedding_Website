@@ -2,10 +2,10 @@ import { useCallback, useState } from 'react'
 import {
   buildSelectionShareUrl,
   planBatchDownload,
-  runBatchDownloadStub,
   type BatchDownloadPlan,
   type QueuedPhoto,
 } from './data'
+import { downloadQueuedPhoto, executeBatchDownload } from './downloadExecutor'
 
 export type GalleryToastKind = 'success' | 'warning' | 'error'
 
@@ -14,6 +14,12 @@ export interface GalleryDownloadsOptions {
   /** Injectable for tests; defaults to the browser origin. */
   origin?: string
   addToast: (message: string, kind?: GalleryToastKind) => void
+  /**
+   * Resolve a photo id to a downloadable entry. The lightbox can download a
+   * photo that is not in the selection queue, so the hook cannot rely on
+   * `queue` alone. Defaults to searching `queue`.
+   */
+  resolvePhoto?: (photoId: string) => QueuedPhoto | undefined
 }
 
 export interface GalleryDownloadsResult {
@@ -31,15 +37,15 @@ export interface GalleryDownloadsResult {
  * Port of the frozen `useGalleryDownloads`: single-photo download state, batch
  * download plan/state and the clipboard share link.
  *
- * TODO(Wave3/Wave8): the batch executor only drives progress state in Wave 5 —
- * byte packaging needs the `download-pack` function contract or an approved
- * client zip dependency (frozen used jszip). The strategy split (client <=20,
- * server 21–50) is implemented and unit-tested.
+ * Unlike the Wave-5 port, every path here delivers real bytes: the client ZIP
+ * (<=20) and the `download-pack` server function (21-50) both produce a file,
+ * and a single download saves the photo instead of resolving a no-op promise.
  */
 export function useGalleryDownloads({
   queue,
   origin,
   addToast,
+  resolvePhoto,
 }: GalleryDownloadsOptions): GalleryDownloadsResult {
   const [downloadingId, setDownloadingId] = useState<string | null>(null)
   const [isDownloadingPack, setIsDownloadingPack] = useState(false)
@@ -47,15 +53,30 @@ export function useGalleryDownloads({
   const [progressStatus, setProgressStatus] = useState('')
   const [batchPlan, setBatchPlan] = useState<BatchDownloadPlan | null>(null)
 
-  const handleDownload = useCallback(async (photoId: string) => {
-    setDownloadingId(photoId)
-    try {
-      // TODO(Wave3): bytes come from the media layer; Wave 5 tracks UI state only.
-      await Promise.resolve()
-    } finally {
-      setDownloadingId(null)
-    }
-  }, [])
+  const findPhoto = useCallback(
+    (photoId: string): QueuedPhoto | undefined =>
+      resolvePhoto?.(photoId) ?? queue.find(entry => entry.id === photoId),
+    [queue, resolvePhoto]
+  )
+
+  const handleDownload = useCallback(
+    async (photoId: string) => {
+      const photo = findPhoto(photoId)
+      if (!photo) {
+        addToast('That photo is no longer available to download.', 'error')
+        return
+      }
+      setDownloadingId(photoId)
+      try {
+        await downloadQueuedPhoto(photo)
+      } catch {
+        addToast('That photo could not be downloaded. Please try again.', 'error')
+      } finally {
+        setDownloadingId(null)
+      }
+    },
+    [addToast, findPhoto]
+  )
 
   const handleDownloadPack = useCallback(async (): Promise<BatchDownloadPlan | null> => {
     const plan = planBatchDownload(queue.map(entry => entry.id))
@@ -68,13 +89,26 @@ export function useGalleryDownloads({
     setProgress(0)
     setProgressStatus('Initializing downloads...')
     try {
-      await runBatchDownloadStub(plan, (nextProgress, status) => {
-        setProgress(nextProgress)
-        setProgressStatus(status)
+      const result = await executeBatchDownload({
+        plan,
+        photos: queue,
+        onProgress: (nextProgress, status) => {
+          setProgress(nextProgress)
+          setProgressStatus(status)
+        },
       })
+      if (result.failed > 0) {
+        addToast(
+          `Downloaded ${result.delivered} photo${result.delivered === 1 ? '' : 's'}; ${result.failed} could not be fetched.`,
+          'warning'
+        )
+      } else {
+        addToast(`Downloaded ${result.delivered} photos.`, 'success')
+      }
     } catch (error) {
-      setProgressStatus(error instanceof Error ? error.message : 'Download failed')
-      addToast(error instanceof Error ? error.message : 'Download failed', 'error')
+      const message = error instanceof Error ? error.message : 'Download failed'
+      setProgressStatus(message)
+      addToast(message, 'error')
     } finally {
       setIsDownloadingPack(false)
     }

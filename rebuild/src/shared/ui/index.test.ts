@@ -50,9 +50,10 @@ describe('shared/ui barrel', () => {
     expect(ui.SocialPlatformIcon).toBeTypeOf('function')
     expect(ui.RevealText).toBeTypeOf('function')
     expect(ui.ChapterTitle).toBeTypeOf('function')
-    expect(ui.OptimizedImage).toBeDefined()
-    expect(ui.ResponsiveImage).toBeTypeOf('function')
-    expect(ui.ProgressiveImage).toBeTypeOf('function')
+    // The frozen OptimizedImage / ResponsiveImage / ProgressiveImage family was
+    // ported but never used by any component, and is gone: ResponsivePicture
+    // owns the manifest-driven responsive path.
+    expect(ui.ResponsivePicture).toBeTypeOf('function')
     expect(ui.PageLoader).toBeTypeOf('function')
   })
 })

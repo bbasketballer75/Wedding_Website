@@ -3,13 +3,13 @@
  *
  * Deterministic stubs + the typed `UploadApi` contract the page injects.
  *
- * TODO(Wave3): the Lead wires the real boundaries:
- *   requestUploadSlot   -> POST '/.netlify/functions/guest-upload-url' ({ uploadUrl, publicUrl })
- *   insertGuestUpload   -> guest_uploads insert (status 'pending'); NOTE: shared/data/guestUploads.ts
- *                          does not export an insert helper yet — it must be added there (or in a
- *                          thin app route) with this input shape.
+ * `createDefaultUploadApi()` returns the real Supabase adapter when
+ * `VITE_UPLOAD_MODE=live` and the deterministic stub otherwise. The real
+ * boundaries are:
+ *   requestUploadSlot   -> POST '<SUPABASE_URL>/functions/v1/guest-upload-url'
+ *   insertGuestUpload   -> guest_uploads insert (status 'pending')
  *   getOrCreateShareToken -> shared/data/claims.ts getOrCreateShareToken(email, uploadId)
- *   lookupClaimIdentity -> claims identity lookup seam (ClaimModal/claims wizard is W5-2 scope)
+ *   lookupClaimIdentity -> token-gated seam (owner-ratified D-09/R19); returns nothing
  */
 import type { ClaimIdentityLookup, UploadApi, UploadSlotRequest } from './types'
 import { createSupabaseUploadApi } from './supabase-api'

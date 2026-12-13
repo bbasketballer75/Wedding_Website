@@ -19,6 +19,12 @@ export interface GalleryLightboxSlotProps {
   onClose?: () => void
   engagement?: PhotoViewerEngagement
   verifiedNames?: string[]
+  /** Download handler for the viewer toolbar (real bytes, not a no-op). */
+  onDownload?: (photoId: string) => void
+  /** Native-share handler for the viewer toolbar (touch devices only). */
+  onShare?: (photoId: string) => void
+  /** A single-photo download is in flight. */
+  isDownloading?: boolean
 }
 
 /**
@@ -39,6 +45,9 @@ export function GalleryLightboxSlot({
   onClose,
   engagement,
   verifiedNames,
+  onDownload,
+  onShare,
+  isDownloading = false,
 }: GalleryLightboxSlotProps) {
   const lastOpenedRef = useRef<string | null>(null)
 
@@ -61,6 +70,9 @@ export function GalleryLightboxSlot({
         onClose={onClose ?? (() => undefined)}
         {...(engagement ? { engagement } : {})}
         {...(verifiedNames ? { verifiedNames } : {})}
+        {...(onDownload ? { onDownload } : {})}
+        {...(onShare ? { onShare } : {})}
+        isDownloading={isDownloading}
       />
     </Suspense>
   )

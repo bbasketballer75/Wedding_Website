@@ -12,7 +12,7 @@
  * Order matters: the frozen page renders API order (no client sort), and the
  * captured oracle order is the fixture order (Jamie first).
  *
- * TODO(Wave3): delete this module when `useGuestPhotosData` is wired to
+ * Kept as the deterministic fallback for `useGuestPhotosData`; production
  * `shared/data/guestUploads.ts` (`fetchApprovedGuestUploads` + `mapGuestUploadRow`).
  */
 import type { GuestPhotoUpload } from './types'

@@ -5,7 +5,8 @@
  * typed, deterministic in-memory implementation for Wave 7 so the shell, pages,
  * tests and parity captures are stable before the shared data layer is bound.
  *
- * TODO(Wave3): the Lead replaces `createInMemoryAdminApi()` with adapters over
+ * The in-memory API is the deterministic fallback for tests. Production uses
+ * `createSupabaseAdminApi()` from `app/routes/admin-api.ts`, which adapts over
  * `shared/data`:
  *   fetchDashboardCounts  -> `fetchDashboardCounts()` + W7-2 review/tagging counts
  *   fetchUploads          -> `fetchGuestUploadsByStatus(status)`

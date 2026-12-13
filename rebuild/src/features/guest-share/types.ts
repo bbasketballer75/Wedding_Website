@@ -75,4 +75,8 @@ export interface GuestShareLightboxSlotProps {
   engagement?: PhotoViewerEngagement
   /** Verified identity display names (empty until the data layer exposes them). */
   verifiedNames?: string[]
+  /** Download handler for the viewer toolbar (real bytes, not a no-op). */
+  onDownload?: (photoId: string) => void
+  /** A single-photo download is in flight. */
+  isDownloading?: boolean
 }

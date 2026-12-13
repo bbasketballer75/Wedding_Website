@@ -9,9 +9,9 @@ import { expect, test, type Locator, type Page } from '@playwright/test'
  * route that mounts the full shared chrome (Header + main + Footer) in Wave 1/2.
  *
  * Contract:
- *  - axe: zero CRITICAL violations in every viewport/theme (strict, no exception);
- *    zero SERIOUS violations except ONE documented inherited defect described below;
- *    the light theme must be completely clean (0 violations of any impact).
+ *  - axe: zero violations of ANY impact in every viewport/theme. The previously
+ *    tolerated dark-theme contrast exception (risk register R27) was fixed on
+ *    2026-12-05 by making the 404 surface theme-aware, so the gate is now strict.
  *  - keyboard: skip link is the first Tab stop and activation moves focus to the
  *    named <main>; the desktop header order is logo -> 5 nav links -> theme toggle,
  *    and the toggle flips the theme with both Enter and Space; on mobile the
@@ -34,39 +34,8 @@ import { expect, test, type Locator, type Page } from '@playwright/test'
  */
 
 const NOT_FOUND_PATH = '/people'
-const HEADER_SELECTOR = '[data-testid="public-header"]'
 const DESKTOP_VIEWPORT = { width: 1440, height: 900 }
 const MOBILE_VIEWPORT = { width: 390, height: 844 }
-
-/**
- * The single documented SERIOUS axe exception (owner-approved, Wave 2).
- *
- * Inherited frozen defect (risk register R27): the frozen 404 page hard-codes
- * the light `cream-50` surface while the DARK theme palette is applied to the
- * shared shell. On `/people` in the dark theme this mismatches two regions:
- *  - the fixed header uses light-on-light nav labels (`--ui-muted` /
- *    `--ui-accent-strong` over the cream page), and
- *  - the 404 main content's secondary "Back to Home" button uses the dark
- *    theme `--ui-accent-strong` gold on the cream page (1.38:1).
- * axe reports both as `color-contrast` (impact: serious), 5 nodes total.
- *
- * Why it is tolerated instead of fixed: fixing it changes 404 dark-theme
- * pixels, which the parity gate forbids until cutover. It is a deliberate,
- * owner-approved post-cutover visual change (R27), NOT part of the greenfield
- * port. The exception is deliberately narrow:
- *  - only the `color-contrast` rule,
- *  - only on this route and the dark theme,
- *  - only when EVERY contrast failure on the page is inside the two known
- *    mismatched regions (`[data-testid="public-header"]` + `#main-content`);
- *    a contrast node anywhere else (e.g. the footer) still fails.
- * Any other serious rule, route, theme or region still fails the gate.
- */
-const DOCUMENTED_DARK_CONTRAST_EXCEPTION = {
-  ruleId: 'color-contrast',
-  route: NOT_FOUND_PATH,
-  theme: 'dark',
-  regions: [HEADER_SELECTOR, '#main-content'],
-} as const
 
 test.use({ serviceWorkers: 'block', reducedMotion: 'reduce' })
 
@@ -91,112 +60,38 @@ async function gotoShell(page: Page, { theme = 'dark' }: { theme?: 'dark' | 'lig
 }
 
 /**
- * The shell's framer-motion entrance animations (header 0.45s, page 0.6s) leave
- * inline `opacity` < 1 while running. axe must not measure a half-transparent
- * page (it would compute blend colours and report false contrast failures), so
- * wait for every motion-controlled element to reach its final state.
+ * axe must not measure a half-transparent page (it would compute blended
+ * colours and report false contrast failures), so wait for the shell's entrance
+ * animations to settle before scanning.
+ *
+ * These are CSS keyframes now: framer-motion was moved off the critical path,
+ * so `PageTransition` renders `<div className='shell-enter-up'>` and there is no
+ * inline `opacity` left to poll. The previous implementation required at least
+ * one `[style*="opacity"]` element and therefore never resolved once the shell
+ * became plain CSS — every axe test timed out at the 60s limit instead of
+ * scanning the page, so this gate was silently dead.
  */
 async function waitForEntranceMotion(page: Page) {
-  await page.waitForFunction(() => {
-    const animated = [...document.querySelectorAll<HTMLElement>('[style*="opacity"]')]
-    if (animated.length === 0) return false
-    return animated.every(
-      element => Number.parseFloat(window.getComputedStyle(element).opacity) >= 0.999
-    )
-  })
-}
-
-function formatViolations(
-  severity: string,
-  violations: ReadonlyArray<{ id: string; impact?: string | null; nodes: unknown[] }>
-): string {
-  if (violations.length === 0) return 'none'
-  return violations
-    .map(
-      violation =>
-        `${severity}:${violation.id}:${violation.impact}:${violation.nodes.length}node(s)`
-    )
-    .join(', ')
-}
-
-/**
- * Count axe `color-contrast` nodes inside the given regions. Comparing this
- * with the full-page count proves "every contrast failure is inside the
- * documented regions" without relying on brittle CSS-selector resolution of
- * axe node targets.
- */
-async function countColorContrastNodes(page: Page, regions: readonly string[]) {
-  let builder = new AxeBuilder({ page }).withRules('color-contrast')
-  for (const region of regions) builder = builder.include(region)
-  const results = await builder.analyze()
-  return results.violations
-    .filter(violation => violation.id === 'color-contrast')
-    .reduce((count, violation) => count + violation.nodes.length, 0)
-}
-
-/**
- * Dark-theme gate: critical is strict; serious may only be the documented
- * inherited header/404 contrast exception, and only when the full-page
- * contrast node set is entirely contained in the documented regions.
- */
-async function expectDarkThemeGate(page: Page) {
-  const results = await new AxeBuilder({ page }).analyze()
-  const critical = results.violations.filter(violation => violation.impact === 'critical')
-  expect(
-    critical.map(violation => `${violation.id} (${violation.nodes.length} node(s))`),
-    `critical axe violations: ${formatViolations('critical', critical)}`
-  ).toEqual([])
-
-  const allContrastNodes = results.violations
-    .filter(violation => violation.id === 'color-contrast')
-    .reduce((count, violation) => count + violation.nodes.length, 0)
-  const knownRegionContrastNodes = await countColorContrastNodes(
-    page,
-    DOCUMENTED_DARK_CONTRAST_EXCEPTION.regions
+  await page.waitForFunction(() =>
+    document.getAnimations().every(animation => {
+      const timing = animation.effect?.getComputedTiming()
+      // Looping animations never finish; ignore them.
+      if (timing?.iterations === Number.POSITIVE_INFINITY) return true
+      return animation.playState === 'finished' || animation.playState === 'idle'
+    })
   )
-  const everyContrastFailureIsInKnownRegions =
-    allContrastNodes > 0 && allContrastNodes === knownRegionContrastNodes
-
-  const blockingSerious: string[] = []
-  const documented: string[] = []
-  for (const violation of results.violations) {
-    if (violation.impact !== 'serious') continue
-    const isDocumented =
-      violation.id === DOCUMENTED_DARK_CONTRAST_EXCEPTION.ruleId &&
-      DOCUMENTED_DARK_CONTRAST_EXCEPTION.route === NOT_FOUND_PATH &&
-      DOCUMENTED_DARK_CONTRAST_EXCEPTION.theme === 'dark' &&
-      everyContrastFailureIsInKnownRegions
-    if (isDocumented) {
-      documented.push(`${violation.id}:${violation.nodes.length}node(s)`)
-    } else {
-      blockingSerious.push(`${violation.id} (${violation.help})`)
-    }
-  }
-  expect(
-    blockingSerious,
-    `serious axe violations outside the documented exception: ${blockingSerious.join('; ')}`
-  ).toEqual([])
-
-  test.info().annotations.push({
-    type: 'axe',
-    description:
-      `/people dark (${page.viewportSize()?.width}px): critical=${critical.length}, ` +
-      `serious-tolerated=${documented.join('+') || '0'} ` +
-      `(contrast nodes in documented regions: ${knownRegionContrastNodes}/${allContrastNodes}), ` +
-      `serious-blocking=${blockingSerious.length}, all-violations=${results.violations.length}`,
-  })
 }
 
-/** Light-theme gate: completely clean — zero violations of any impact. */
-async function expectNoAxeViolations(page: Page) {
+/** Strict gate: zero axe violations of any impact, in either theme. */
+async function expectNoAxeViolations(page: Page, label: string) {
   const results = await new AxeBuilder({ page }).analyze()
   const summary = results.violations.map(
     violation => `${violation.id}:${violation.impact}:${violation.nodes.length}node(s)`
   )
-  expect(summary, `axe violations in the light theme: ${summary.join(', ')}`).toEqual([])
+  expect(summary, `axe violations on ${label}: ${summary.join(', ')}`).toEqual([])
   test.info().annotations.push({
     type: 'axe',
-    description: `/people light (${page.viewportSize()?.width}px): 0 violations`,
+    description: `${label} (${page.viewportSize()?.width}px): 0 violations`,
   })
 }
 
@@ -236,12 +131,12 @@ test.describe('axe — 404 shell accessibility scan', () => {
 
     test('light theme is clean (0 violations of any impact)', async ({ page }) => {
       await gotoShell(page, { theme: 'light' })
-      await expectNoAxeViolations(page)
+      await expectNoAxeViolations(page, '/people light')
     })
 
-    test('dark theme has no critical and only the documented header contrast', async ({ page }) => {
+    test('dark theme is clean (0 violations of any impact)', async ({ page }) => {
       await gotoShell(page, { theme: 'dark' })
-      await expectDarkThemeGate(page)
+      await expectNoAxeViolations(page, '/people dark')
     })
   })
 
@@ -250,12 +145,12 @@ test.describe('axe — 404 shell accessibility scan', () => {
 
     test('light theme is clean (0 violations of any impact)', async ({ page }) => {
       await gotoShell(page, { theme: 'light' })
-      await expectNoAxeViolations(page)
+      await expectNoAxeViolations(page, '/people light')
     })
 
-    test('dark theme has no critical and only the documented header contrast', async ({ page }) => {
+    test('dark theme is clean (0 violations of any impact)', async ({ page }) => {
       await gotoShell(page, { theme: 'dark' })
-      await expectDarkThemeGate(page)
+      await expectNoAxeViolations(page, '/people dark')
     })
   })
 })

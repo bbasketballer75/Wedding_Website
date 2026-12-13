@@ -22,6 +22,8 @@ export function GuestShareLightboxSlot({
   onClose,
   engagement,
   verifiedNames,
+  onDownload,
+  isDownloading = false,
 }: GuestShareLightboxSlotProps) {
   return (
     <Suspense fallback={null}>
@@ -32,6 +34,8 @@ export function GuestShareLightboxSlot({
         onClose={onClose}
         {...(engagement ? { engagement } : {})}
         {...(verifiedNames ? { verifiedNames } : {})}
+        {...(onDownload ? { onDownload } : {})}
+        isDownloading={isDownloading}
       />
     </Suspense>
   )

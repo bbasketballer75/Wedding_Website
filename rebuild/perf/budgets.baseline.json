@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "documentedAt": "2026-11-20",
-  "source": "rebuild/dist @ 2026-11-20 (shell motion moved off the initial path)",
+  "documentedAt": "2026-12-05",
+  "source": "rebuild/dist @ 2026-12-05 (working downloads + native share + hero picture)",
   "compression": "gzip level 9 / brotli default over raw emitted bytes (zlib)",
   "targets": {
     "initialJsGzKiB": 180,
@@ -10,127 +10,135 @@
     "initialCssGzKiB": 40
   },
   "measured": {
-    "initialJsGzBytes": 122803,
-    "initialCssGzBytes": 28045,
-    "totalJsGzBytes": 421792,
+    "initialJsGzBytes": 122712,
+    "initialCssGzBytes": 28024,
+    "totalJsGzBytes": 426586,
     "byRoute": {
-      "/": 19766,
-      "/activity": 5112,
-      "/admin/*": 24909,
-      "/film": 20691,
-      "/gallery": 15533,
-      "/guest-photos": 3420,
-      "/guest/:token": 6779,
-      "/guestbook": 9618,
-      "/print": 3549,
-      "/upload": 12718,
-      "shared": 176894
+      "/": 19935,
+      "/activity": 4878,
+      "/admin/*": 25912,
+      "/film": 20693,
+      "/gallery": 16902,
+      "/guest-photos": 3283,
+      "/guest/:token": 7664,
+      "/guestbook": 9622,
+      "/print": 3537,
+      "/upload": 12721,
+      "shared": 178727
     }
   },
   "chunks": [
     {
-      "file": "index-3LdJsx33.js",
+      "file": "index-3gVyBeGX.js",
       "kind": "entry",
       "route": "initial",
-      "rawBytes": 373119,
-      "gzipBytes": 118124,
-      "brotliBytes": 102031
+      "rawBytes": 372723,
+      "gzipBytes": 118033,
+      "brotliBytes": 102007
     },
     {
-      "file": "schema-Fr4dArvh.js",
+      "file": "schema-Crkovl26.js",
       "kind": "lazy",
       "route": "shared",
-      "rawBytes": 421286,
-      "gzipBytes": 117595,
-      "brotliBytes": 101781
+      "rawBytes": 341561,
+      "gzipBytes": 95285,
+      "brotliBytes": 82544
     },
     {
-      "file": "admin-routes-DgySw-fC.js",
+      "file": "ui-CBwnsTym.js",
+      "kind": "lazy",
+      "route": "shared",
+      "rawBytes": 97306,
+      "gzipBytes": 28073,
+      "brotliBytes": 22936
+    },
+    {
+      "file": "admin-routes-DlZdkctm.js",
       "kind": "lazy",
       "route": "/admin/*",
-      "rawBytes": 95124,
-      "gzipBytes": 24909,
-      "brotliBytes": 21461
+      "rawBytes": 99217,
+      "gzipBytes": 25912,
+      "brotliBytes": 22295
     },
     {
-      "file": "film-B14WE9FM.js",
+      "file": "film-CpsK9X8R.js",
       "kind": "lazy",
       "route": "/film",
       "rawBytes": 76777,
-      "gzipBytes": 20691,
-      "brotliBytes": 17976
+      "gzipBytes": 20693,
+      "brotliBytes": 18008
     },
     {
-      "file": "home-AciwTNBf.js",
+      "file": "home-DC2mm9c4.js",
       "kind": "lazy",
       "route": "/",
-      "rawBytes": 69714,
-      "gzipBytes": 19766,
-      "brotliBytes": 17263
+      "rawBytes": 70180,
+      "gzipBytes": 19935,
+      "brotliBytes": 17419
     },
     {
-      "file": "gallery-route-Zs_la8Px.js",
+      "file": "gallery-route-BNnFkXxS.js",
       "kind": "lazy",
       "route": "/gallery",
-      "rawBytes": 63388,
-      "gzipBytes": 15533,
-      "brotliBytes": 13496
+      "rawBytes": 66801,
+      "gzipBytes": 16902,
+      "brotliBytes": 14618
     },
     {
-      "file": "UploadPage-CNM3JPxe.js",
+      "file": "UploadPage-CceRq5vr.js",
       "kind": "lazy",
       "route": "/upload",
-      "rawBytes": 46838,
-      "gzipBytes": 12718,
-      "brotliBytes": 11111
+      "rawBytes": 46821,
+      "gzipBytes": 12721,
+      "brotliBytes": 11112
     },
     {
-      "file": "guestbook-route-CC5XeNkP.js",
+      "file": "guestbook-route-CInZ4v5-.js",
       "kind": "lazy",
       "route": "/guestbook",
       "rawBytes": 31027,
-      "gzipBytes": 9618,
-      "brotliBytes": 8492
+      "gzipBytes": 9622,
+      "brotliBytes": 8503
     },
     {
-      "file": "photo-viewer-D8LHk0cN.js",
+      "file": "photo-viewer-DCGhp_AY.js",
       "kind": "lazy",
       "route": "shared",
       "rawBytes": 28824,
-      "gzipBytes": 8387,
-      "brotliBytes": 7400
+      "gzipBytes": 8390,
+      "brotliBytes": 7373
     },
     {
-      "file": "AlbumOrganizerPage-ckcx22jW.js",
+      "file": "guest-share-route-Cc3jzSz-.js",
+      "kind": "lazy",
+      "route": "/guest/:token",
+      "rawBytes": 22149,
+      "gzipBytes": 7664,
+      "brotliBytes": 6788
+    },
+    {
+      "file": "AlbumOrganizerPage-JqqBF41U.js",
       "kind": "lazy",
       "route": "shared",
       "rawBytes": 25460,
-      "gzipBytes": 7115,
-      "brotliBytes": 6382
+      "gzipBytes": 7117,
+      "brotliBytes": 6389
     },
     {
-      "file": "guest-share-route-BlP8H2bZ.js",
-      "kind": "lazy",
-      "route": "/guest/:token",
-      "rawBytes": 19711,
-      "gzipBytes": 6779,
-      "brotliBytes": 6002
-    },
-    {
-      "file": "PeopleReviewPage-BAVD9uO1.js",
+      "file": "PeopleReviewPage-D_wLgz0C.js",
       "kind": "lazy",
       "route": "shared",
-      "rawBytes": 18759,
-      "gzipBytes": 5076,
-      "brotliBytes": 4536
+      "rawBytes": 18727,
+      "gzipBytes": 5071,
+      "brotliBytes": 4510
     },
     {
-      "file": "auth-BMFjVQ1V.js",
+      "file": "activity-route-fGmZCKXM.js",
       "kind": "lazy",
-      "route": "shared",
-      "rawBytes": 13792,
-      "gzipBytes": 4723,
-      "brotliBytes": 4293
+      "route": "/activity",
+      "rawBytes": 13012,
+      "gzipBytes": 4878,
+      "brotliBytes": 4348
     },
     {
       "file": "createLucideIcon-D1Rbj1GU.js",
@@ -141,148 +149,140 @@
       "brotliBytes": 4223
     },
     {
-      "file": "ui-DGOV9zRz.js",
-      "kind": "lazy",
-      "route": "shared",
-      "rawBytes": 12331,
-      "gzipBytes": 4563,
-      "brotliBytes": 4066
-    },
-    {
-      "file": "activity-route-83mlgQSd.js",
-      "kind": "lazy",
-      "route": "/activity",
-      "rawBytes": 11892,
-      "gzipBytes": 4430,
-      "brotliBytes": 3945
-    },
-    {
-      "file": "FeaturedContentPage-plOyw0Il.js",
+      "file": "FeaturedContentPage-D6Qe2uRv.js",
       "kind": "lazy",
       "route": "shared",
       "rawBytes": 14436,
-      "gzipBytes": 4125,
-      "brotliBytes": 3615
+      "gzipBytes": 4127,
+      "brotliBytes": 3620
     },
     {
-      "file": "PrintPage-CqYAP3jS.js",
+      "file": "auth-CFiaCR3k.js",
+      "kind": "lazy",
+      "route": "shared",
+      "rawBytes": 9662,
+      "gzipBytes": 3556,
+      "brotliBytes": 3263
+    },
+    {
+      "file": "PrintPage-B4IywTgN.js",
       "kind": "lazy",
       "route": "/print",
-      "rawBytes": 11486,
-      "gzipBytes": 3549,
-      "brotliBytes": 3166
+      "rawBytes": 11445,
+      "gzipBytes": 3537,
+      "brotliBytes": 3160
     },
     {
-      "file": "guest-photos-route-B6yK8PMJ.js",
+      "file": "guest-photos-route-DgyPosIm.js",
       "kind": "lazy",
       "route": "/guest-photos",
-      "rawBytes": 9668,
-      "gzipBytes": 3420,
-      "brotliBytes": 3016
+      "rawBytes": 9424,
+      "gzipBytes": 3283,
+      "brotliBytes": 2903
     },
     {
-      "file": "AnimatePresence-CrKF7vmU.js",
+      "file": "AnimatePresence-Bahj555D.js",
       "kind": "lazy",
       "route": "shared",
       "rawBytes": 5654,
-      "gzipBytes": 2402,
+      "gzipBytes": 2401,
       "brotliBytes": 2164
     },
     {
-      "file": "guestUploads-0O85WvlC.js",
+      "file": "guestUploads-Cuc5NAqE.js",
       "kind": "lazy",
       "route": "shared",
       "rawBytes": 6701,
       "gzipBytes": 2284,
-      "brotliBytes": 2006
+      "brotliBytes": 2001
     },
     {
-      "file": "AnalyticsPage-CG19GFbK.js",
+      "file": "AnalyticsPage-CSMDIm-T.js",
       "kind": "lazy",
       "route": "shared",
       "rawBytes": 6414,
       "gzipBytes": 2224,
-      "brotliBytes": 1942
+      "brotliBytes": 1948
     },
     {
-      "file": "claims-BzkFXGHe.js",
+      "file": "zip-_f519cuM.js",
+      "kind": "lazy",
+      "route": "shared",
+      "rawBytes": 4192,
+      "gzipBytes": 1819,
+      "brotliBytes": 1575
+    },
+    {
+      "file": "claims-BPs5L1MP.js",
       "kind": "lazy",
       "route": "shared",
       "rawBytes": 4594,
-      "gzipBytes": 1801,
-      "brotliBytes": 1571
+      "gzipBytes": 1803,
+      "brotliBytes": 1569
     },
     {
-      "file": "hooks-DHEQIwXF.js",
+      "file": "hooks-BvEWQElF.js",
       "kind": "lazy",
       "route": "shared",
-      "rawBytes": 4369,
-      "gzipBytes": 1575,
-      "brotliBytes": 1404
+      "rawBytes": 4274,
+      "gzipBytes": 1523,
+      "brotliBytes": 1352
     },
     {
-      "file": "editorial-CSbA1eEL.js",
+      "file": "editorial-CboJlnuJ.js",
       "kind": "lazy",
       "route": "shared",
       "rawBytes": 3854,
-      "gzipBytes": 1485,
-      "brotliBytes": 1305
+      "gzipBytes": 1486,
+      "brotliBytes": 1311
     },
     {
-      "file": "settings-D7yNAgeR.js",
+      "file": "settings-C8g3SDmU.js",
       "kind": "lazy",
       "route": "shared",
-      "rawBytes": 4720,
-      "gzipBytes": 1436,
-      "brotliBytes": 1127
+      "rawBytes": 4742,
+      "gzipBytes": 1438,
+      "brotliBytes": 1119
     },
     {
-      "file": "photos-CcODg_tH.js",
+      "file": "photos-C-YnPtfl.js",
       "kind": "lazy",
       "route": "shared",
       "rawBytes": 3380,
-      "gzipBytes": 1421,
-      "brotliBytes": 1253
+      "gzipBytes": 1422,
+      "brotliBytes": 1250
     },
     {
-      "file": "guestbook-CZEsmqWo.js",
+      "file": "guestbook-DLXJ3_eK.js",
       "kind": "lazy",
       "route": "shared",
       "rawBytes": 3059,
-      "gzipBytes": 1270,
-      "brotliBytes": 1105
+      "gzipBytes": 1271,
+      "brotliBytes": 1095
     },
     {
-      "file": "Label-BnpxEze4.js",
+      "file": "Label-yL_u-Fkh.js",
       "kind": "lazy",
       "route": "shared",
       "rawBytes": 2265,
-      "gzipBytes": 890,
-      "brotliBytes": 777
+      "gzipBytes": 891,
+      "brotliBytes": 776
     },
     {
-      "file": "Avatar-DsqCsRSh.js",
+      "file": "Avatar-wg4kBqM8.js",
       "kind": "lazy",
       "route": "shared",
       "rawBytes": 1080,
-      "gzipBytes": 687,
-      "brotliBytes": 608
+      "gzipBytes": 688,
+      "brotliBytes": 607
     },
     {
-      "file": "activity-fZZFbflX.js",
-      "kind": "lazy",
-      "route": "/activity",
-      "rawBytes": 1203,
-      "gzipBytes": 682,
-      "brotliBytes": 565
-    },
-    {
-      "file": "media-BhYemjCt.js",
+      "file": "media-CWXMj_lM.js",
       "kind": "lazy",
       "route": "shared",
-      "rawBytes": 643,
-      "gzipBytes": 396,
-      "brotliBytes": 353
+      "rawBytes": 697,
+      "gzipBytes": 419,
+      "brotliBytes": 374
     },
     {
       "file": "shield-check--UZXtJq0.js",
@@ -485,12 +485,12 @@
       "brotliBytes": 161
     },
     {
-      "file": "use-reduced-motion-CMO4hNzN.js",
+      "file": "use-reduced-motion-CwHC9R5j.js",
       "kind": "lazy",
       "route": "shared",
       "rawBytes": 214,
       "gzipBytes": 182,
-      "brotliBytes": 183
+      "brotliBytes": 179
     },
     {
       "file": "square-DQnNLkb-.js",
@@ -536,6 +536,6 @@
   "notes": [
     "QUALITY_BAR targets: initial JS ≤180 KiB gz, any route ≤120 KiB gz, total JS ≤450 KiB gz.",
     "Measured with scripts/check-budgets.mjs (Lead-built rebuild/dist; no build run by this script).",
-    "framer-motion removed from the app shell (Header, ThemeToggle, PageTransition, PageLoader) and from the router's statically-imported notFoundComponent; enter animations are now CSS keyframes. initial JS 160.1 -> 119.9 KiB (-40.2). The same bytes now sit in a lazy shared chunk, so the 'shared route chunk' metric rises 131.9 -> 172.7: this is code MOVING from first paint to on-demand, not code being added (total JS 410.7 -> 411.9). Re-baselined deliberately; future growth in either metric still fails."
+    "Deliberate +4.2 KiB total JS: this buys the gallery download feature that previously wrote no bytes (zip writer, download primitives, batch executor, server-pack call), the touch-only native share path, and the manifest-driven hero picture. All QUALITY_BAR targets still pass: initial 119.8/180, largest route chunk under 120, total 416.2/450 KiB gzip."
   ]
 }

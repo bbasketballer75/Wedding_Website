@@ -34,11 +34,11 @@ describe('GalleryControlPanel', () => {
   it('labels every control and marks the active collection/view mode', () => {
     render(<GalleryControlPanel {...makeProps()} />)
 
-    expect(screen.getByRole('button', { name: 'Proposal collection, 30 photos' })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: /Proposal\s*30 photos/ })).toHaveAttribute(
       'aria-pressed',
       'true'
     )
-    expect(screen.getByRole('button', { name: 'Bach+ette collection, 0 photos' })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: /Bach\+ette\s*0 photos/ })).toHaveAttribute(
       'aria-pressed',
       'false'
     )
@@ -78,7 +78,7 @@ describe('GalleryControlPanel', () => {
       />
     )
 
-    await user.click(screen.getByRole('button', { name: 'Guest Photos collection, 0 photos' }))
+    await user.click(screen.getByRole('button', { name: /Guest Photos\s*0 photos/ }))
     expect(onCollectionChange).toHaveBeenCalledWith('Guest Photos')
 
     await user.type(screen.getByLabelText('Search gallery photos'), 'a')

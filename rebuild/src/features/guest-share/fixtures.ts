@@ -8,7 +8,7 @@
  *   notes:     the three mocked guestbook fixture rows (the capture's mocked
  *              `/guestbook_messages` response), which is why the count is 3
  *
- * TODO(Wave3): delete this module when `useGuestShareAlbum` is wired to
+ * Kept as the deterministic fallback for `useGuestShareAlbum`; production
  * `shared/data/claims.ts` (`fetchGuestContributionsByToken`).
  */
 import type { GuestShareAlbum, GuestSharePhoto } from './types'

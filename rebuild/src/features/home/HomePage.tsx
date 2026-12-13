@@ -19,7 +19,7 @@ import { useHomeContent } from './useHomeContent'
  *   guest highlight reel → three editorial slots, separated by ElegantDividers.
  *
  * Static copy/sections are literal ports; the data-driven pieces (guest reel,
- * editorial slots) come from `useHomeContent`, whose `TODO(Wave3)` implementation
+ * editorial slots) come from `useHomeContent`, which is wired to the typed
  * returns empty deterministic data until the Lead wires `shared/data`.
  */
 export function HomePage() {

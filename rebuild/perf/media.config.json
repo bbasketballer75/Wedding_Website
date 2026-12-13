@@ -8,14 +8,6 @@
   "formats": ["avif", "webp", "jpg"],
   "quality": { "avif": 55, "webp": 80, "jpg": 82 },
   "generator": "scripts/media-optimize.mjs",
-  "include": [
-    "home/",
-    "film/",
-    "couple/",
-    "engagement/",
-    "parents/",
-    "parent-film-cards/",
-    "wedding-party/"
-  ],
+  "include": ["home/", "couple/", "parents/", "wedding-party/"],
   "exclude": []
 }

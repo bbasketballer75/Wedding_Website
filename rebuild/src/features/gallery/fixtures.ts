@@ -115,16 +115,3 @@ export const LIVE_PHOTOS: GalleryPhoto[] = [
     albumSortOrder: 5,
   },
 ]
-
-/** Frozen upload-status fixture shape (`contracts/fixtures/guestUploads.json`). */
-export const UPLOAD_STATUS_FIXTURE = {
-  guest_name: 'Jamie Rivera',
-  guest_email: 'jamie@example.com',
-  status: 'approved' as const,
-  rejection_reason: null,
-  photo_urls: [
-    '/images/engagement/PoradaProposal-29.webp',
-    '/images/engagement/PoradaProposal-11.webp',
-    '/images/engagement/PoradaProposal-150.webp',
-  ],
-}

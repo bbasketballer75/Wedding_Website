@@ -85,19 +85,22 @@ describe('VideoPlayer', () => {
   it('wires the captions toggle with aria-pressed', () => {
     renderPlayer()
 
-    const captionsButton = screen.getByLabelText('Turn on captions')
+    // WCAG 2.5.3: the accessible name must contain the visible "CC" label.
+    const captionsButton = screen.getByLabelText('CC, turn on captions')
     expect(captionsButton).toHaveAttribute('aria-pressed', 'false')
 
     fireEvent.click(captionsButton)
 
-    const offButton = screen.getByLabelText('Turn off captions')
+    const offButton = screen.getByLabelText('CC, turn off captions')
     expect(offButton).toHaveAttribute('aria-pressed', 'true')
   })
 
   it('opens the chapter menu and closes it after a chapter jump', async () => {
     renderPlayer()
 
-    fireEvent.click(screen.getByLabelText('Show chapters'))
+    // No aria-label any more: the accessible name is the visible text plus a
+    // visually-hidden action, so it still contains the visible label (WCAG 2.5.3).
+    fireEvent.click(screen.getByRole('button', { name: /Show chapters/ }))
     expect(document.getElementById('video-chapter-menu')).not.toBeNull()
 
     fireEvent.click(screen.getByRole('button', { name: /^Vows/ }))

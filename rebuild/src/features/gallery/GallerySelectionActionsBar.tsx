@@ -39,7 +39,7 @@ export function GallerySelectionActionsBar({
               type='button'
               onClick={() => void onDownload()}
               disabled={isDownloadingPack}
-              className='inline-flex items-center gap-1.5 rounded-full bg-gold-500 px-4 py-2 text-sm font-medium text-white shadow-sm transition-colors hover:bg-gold-600 disabled:opacity-60'
+              className='inline-flex items-center gap-1.5 rounded-full bg-gold-500 px-4 py-2 text-sm font-medium text-charcoal-900 shadow-sm transition-colors hover:bg-gold-600 disabled:opacity-60'
             >
               {isDownloadingPack ? (
                 <Loader2 className='h-3.5 w-3.5 animate-spin' aria-hidden='true' />

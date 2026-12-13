@@ -35,7 +35,7 @@ export function OurStoryBreak() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 1, delay: 0.8 }}
-          className='text-[11px] uppercase tracking-[0.3em] text-gold-400/55'
+          className='text-[11px] uppercase tracking-[0.3em] text-gold-300'
         >
           May 10, 2025 · Shared with love
         </motion.p>
