@@ -278,10 +278,19 @@ export function VideoPlayer({
                     id='video-chapter-toggle'
                     onClick={() => setShowChapterMenu(!showChapterMenu)}
                     className='mt-2 flex w-full items-start gap-1.5 text-left text-xs text-gold-300 transition-colors hover:text-candle-100 sm:text-sm'
-                    aria-label={`${showChapterMenu ? 'Hide' : 'Show'} chapters`}
                     aria-expanded={showChapterMenu}
                     aria-controls='video-chapter-menu'
                   >
+                    {/*
+                      No aria-label here: WCAG 2.5.3 requires the accessible name to
+                      contain the visible text, and an aria-label of "Show chapters"
+                      replaced "Now playing Chapter 1: ..." entirely. The action is
+                      appended as visually-hidden text instead, so the name keeps the
+                      visible label and still announces what activating it does.
+                    */}
+                    <span className='sr-only'>
+                      {showChapterMenu ? 'Hide chapters. ' : 'Show chapters. '}
+                    </span>
                     <span className='shrink-0 text-cinematic-muted'>Now playing</span>
                     <span className='min-w-0 flex-1 text-cinematic-primary'>
                       Chapter {Math.max(activeChapter, 0) + 1}:{' '}
@@ -485,7 +494,10 @@ export function VideoPlayer({
                           : 'border-gold-200/10 bg-white/6 text-cinematic-muted hover:text-cinematic-primary'
                       )}
                       aria-pressed={captionsEnabled}
-                      aria-label={captionsEnabled ? 'Turn off captions' : 'Turn on captions'}
+                      // WCAG 2.5.3: the name must contain the visible "CC" label.
+                      aria-label={
+                        captionsEnabled ? 'CC, turn off captions' : 'CC, turn on captions'
+                      }
                     >
                       CC
                     </button>

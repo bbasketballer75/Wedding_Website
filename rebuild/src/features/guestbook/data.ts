@@ -1,11 +1,11 @@
 /**
  * Guestbook data boundary (Wave 6 W6-1).
  *
- * Deterministic stub hooks + fixtures so the page renders/tests parity before
- * the typed data layer is wired.
+ * Deterministic fallback hooks + fixtures for tests and the parity harness.
  *
- * TODO(Wave3): the Lead swaps this module for the real `shared/data/guestbook.ts`
- * exports. The injected `GuestbookApi` interface is a 1:1 mirror of:
+ * Production injects the real adapter (`app/routes/guestbook-api.ts`); an
+ * uninjected boundary throws outside a sandbox via `assertLiveDataBoundary`.
+ * The injected `GuestbookApi` interface is a 1:1 mirror of:
  *   loadMessages   -> fetchGuestbookMessages()
  *   submitMessage  -> submitGuestbookMessage(input)         (RPC + documented fallback)
  *   setReactions   -> updateGuestbookReactions(messageId, reactions)
@@ -13,6 +13,7 @@
  * so wiring is mechanical; no component changes are needed.
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { assertLiveDataBoundary } from '@/shared/lib/require-live-api'
 import { COMPOSER_LIMITS, CLIENT_RATE_LIMIT, GUESTBOOK_COPY } from './constants'
 import { createRateLimiter, formatTimeRemaining, type RateLimiter } from './rateLimit'
 import {
@@ -75,7 +76,7 @@ export const GUESTBOOK_FIXTURE: GuestbookMessage[] = [
 ]
 
 /* -------------------------------------------------------------------------- */
-/* Stub API (deterministic; TODO(Wave3): replace with shared/data/guestbook)  */
+/* Fallback API (deterministic; tests and parity only)                       */
 /* -------------------------------------------------------------------------- */
 
 export function createStubGuestbookApi(): GuestbookApi {
@@ -128,6 +129,7 @@ export interface UseGuestbookFeedResult {
 }
 
 export function useGuestbookFeed({ api }: UseGuestbookFeedOptions = {}): UseGuestbookFeedResult {
+  assertLiveDataBoundary('Guestbook', api !== undefined)
   const client = useMemo(() => api ?? createStubGuestbookApi(), [api])
   const [messages, setMessages] = useState<GuestbookMessage[]>([])
   const [isLoading, setIsLoading] = useState(true)

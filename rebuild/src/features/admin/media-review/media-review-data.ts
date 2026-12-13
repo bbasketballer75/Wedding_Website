@@ -10,7 +10,7 @@
  * (`@/shared/data/mediaReview`), which already mirrors `media_review_*` RLS
  * writes. Tests inject `PEOPLE_REVIEW_FIXTURES`.
  *
- * TODO(Wave3/Lead): W7-1 owns `features/admin/data.ts`. If the shared admin API
+ * `features/admin/data.ts` owns the shared admin API. If it
  * grows equivalent reads/writes, re-export from there and delete these bindings;
  * the payload shapes (`UpdateMediaReviewClusterInput` /
  * `UpdateMediaReviewFaceInput`) must stay identical because they mirror the

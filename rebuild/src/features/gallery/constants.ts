@@ -66,8 +66,8 @@ export const collectionMeta: Record<
  * through the media CDN (`getMediaPath`); Wave 5 stubs use same-origin files so
  * the page renders without a data/media layer.
  *
- * TODO(Wave3): switch to `shared/data/media`'s `getMediaPath` once the typed
- * data layer owns media URL normalization (parity re-captures with the CDN mock).
+ * The non-engagement covers below already resolve through `shared/data/media`'s
+ * `getMediaPath`; the engagement cover stays same-origin by design.
  */
 export const COLLECTION_COVERS: Record<CollectionTab, string> = {
   Proposal: '/images/engagement/PoradaProposal-29.webp',

@@ -17,7 +17,7 @@ import type {
  * (`fetchGuestbookForPrint`). The loader is injectable for tests and for
  * parity/e2e fixtures.
  *
- * TODO(Wave4 Lead): no additional wiring is required for production data; keep
+ * No additional wiring is required for production data; keep
  * the seam if the route later needs a Query-cache-backed loader.
  */
 const defaultLoadGuestbook: LoadPrintGuestbook = () => fetchGuestbookForPrint()

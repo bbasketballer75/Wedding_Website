@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { Images, Play } from 'lucide-react'
+import { ResponsivePicture } from '@/shared/ui/ResponsivePicture'
 import { HERO_POSTER } from '../content/wedding'
 
 /**
@@ -23,14 +24,22 @@ export function HomeHero() {
       data-testid='home-hero'
       className='relative min-h-[100svh] w-full overflow-hidden bg-[#050403] md:min-h-screen'
     >
+      {/*
+        The hero's headline is baked into the poster image, so the page had no
+        level-one heading at all and failed axe's page-has-heading-one rule.
+        This names the page for screen readers without changing the visual.
+      */}
+      <h1 className='sr-only'>Austin &amp; Jordyn&apos;s Wedding Archive</h1>
+
       <motion.div
         style={{ scale: heroScale }}
         className='absolute inset-0 flex items-center justify-center will-change-transform'
       >
-        <img
+        <ResponsivePicture
           src={HERO_POSTER}
           alt=''
           aria-hidden='true'
+          sizes='heroPoster'
           className='max-h-[66svh] w-[min(92vw,72rem)] object-contain opacity-95 sm:max-h-[70vh]'
         />
       </motion.div>

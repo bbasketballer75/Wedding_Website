@@ -8,6 +8,10 @@
   command = "npm run build:prod"
   publish = "dist"
 
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
 [build.environment]
   NODE_VERSION = "22"
   NPM_VERSION = "11.11.0"

@@ -10,27 +10,32 @@
  *
  * Frozen sizing evidence lives on `DEFAULT_MEDIA_WIDTHS` / `IMAGE_SIZES` below.
  */
-import defaultManifestJson from './media-manifest.json'
+import defaultManifestJson from './media-manifest.runtime.json'
 import {
-  EMPTY_MEDIA_MANIFEST,
-  parseMediaManifest,
+  EMPTY_RUNTIME_MANIFEST,
+  parseRuntimeManifest,
   type ImageFormat,
-  type MediaManifest,
-  type MediaManifestEntry,
+  type RuntimeManifestEntry,
+  type RuntimeMediaManifest,
 } from './media-manifest'
 
 export {
   DEFAULT_MEDIA_QUALITY,
   DEFAULT_MEDIA_WIDTHS,
   EMPTY_MEDIA_MANIFEST,
+  EMPTY_RUNTIME_MANIFEST,
   IMAGE_FORMATS,
   IMAGE_MIME_TYPES,
   parseMediaManifest,
+  parseRuntimeManifest,
   type ImageFormat,
   type MediaDerivative,
   type MediaManifest,
   type MediaManifestConfig,
   type MediaManifestEntry,
+  type RuntimeDerivative,
+  type RuntimeManifestEntry,
+  type RuntimeMediaManifest,
 } from './media-manifest'
 
 /**
@@ -55,15 +60,15 @@ export type ImageSizesPreset = keyof typeof IMAGE_SIZES
  * fails fast (it is generated, not hand-written). Falls back to the empty
  * manifest for a fresh checkout before the pipeline has run.
  */
-function loadDefaultManifest(): MediaManifest {
+function loadDefaultManifest(): RuntimeMediaManifest {
   try {
-    return parseMediaManifest(defaultManifestJson)
+    return parseRuntimeManifest(defaultManifestJson)
   } catch {
-    return EMPTY_MEDIA_MANIFEST
+    return EMPTY_RUNTIME_MANIFEST
   }
 }
 
-export const defaultMediaManifest: MediaManifest = loadDefaultManifest()
+export const defaultMediaManifest: RuntimeMediaManifest = loadDefaultManifest()
 
 const RASTER_EXTENSION = /\.(avif|webp|jpe?g|png)$/i
 
@@ -78,7 +83,7 @@ export function isOptimizableImageUrl(src: string): boolean {
   return RASTER_EXTENSION.test(src.split('?')[0] ?? '')
 }
 
-function sortedWidths(derivatives: MediaManifestEntry['derivatives']): number[] {
+function sortedWidths(derivatives: RuntimeManifestEntry['derivatives']): number[] {
   return Object.keys(derivatives)
     .map(Number)
     .filter(width => Number.isFinite(width) && width > 0)
@@ -86,7 +91,7 @@ function sortedWidths(derivatives: MediaManifestEntry['derivatives']): number[] 
 }
 
 /** Build a `srcset` for one format, ascending width order. Empty string when absent. */
-export function buildSrcSet(entry: MediaManifestEntry, format: ImageFormat): string {
+export function buildSrcSet(entry: RuntimeManifestEntry, format: ImageFormat): string {
   return sortedWidths(entry.derivatives)
     .map(width => {
       const derivative = entry.derivatives[String(width)]?.[format]
@@ -97,7 +102,7 @@ export function buildSrcSet(entry: MediaManifestEntry, format: ImageFormat): str
 }
 
 /** Largest available derivative path for the fallback `<img src>`. */
-export function getFallbackSource(entry: MediaManifestEntry): string {
+export function getFallbackSource(entry: RuntimeManifestEntry): string {
   const widths = sortedWidths(entry.derivatives)
   for (let index = widths.length - 1; index >= 0; index--) {
     const width = widths[index]
@@ -126,7 +131,7 @@ export interface ResponsiveImageSources {
  */
 export function getResponsiveImageSources(
   src: string,
-  manifest: MediaManifest = defaultMediaManifest
+  manifest: RuntimeMediaManifest = defaultMediaManifest
 ): ResponsiveImageSources | null {
   const normalizedSrc = src.split('?')[0] ?? src
   if (!isOptimizableImageUrl(normalizedSrc)) return null

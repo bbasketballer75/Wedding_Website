@@ -186,30 +186,28 @@
  *   rebuild body before this rule: "Instrument Sans", system-ui, sans-serif;
  *                color rgb(255,247,235); background-color rgb(9,6,5)
  *
- * The inherited font stack was the cause of parity run 1's 1.8% 404 diff: every
- * wrapping line reflowed because the glyph metrics came from a different face.
- * `Inter` is referenced by the frozen shell but NEVER loaded — only Instrument
- * Sans, Cormorant Garamond and Pinyon Script are imported — so the oracle
- * renders body copy with the generic `sans-serif` fallback. Reproducing the
- * stack (rather than merely dropping `font-body` from body) is what makes the
- * text metrics identical on both sides.
+ * HISTORY: this block used to declare `font-family: 'Inter', sans-serif`.
+ * Inter is referenced by the frozen shell but NEVER loaded — only Instrument
+ * Sans, Cormorant Garamond and Pinyon Script are imported — so that stack
+ * silently rendered body copy in the generic `sans-serif` fallback while the
+ * design token `--font-body` asked for Instrument Sans. It was reproduced during
+ * the rebuild to hold pixel parity with the frozen oracle (risk register R25).
  *
- * Keep this block unlayered and keep the layered `@layer base body` rule above
- * it unchanged: the pair mirrors the oracle's structure exactly, so an explicit
- * `.font-body` utility still works on descendants (as it does in the oracle)
- * while body copy inherits the same fallback. The body colour/background are
- * invisible on every current route (the opaque `.theme-canvas` wrapper covers
- * the body element) but are declared here because they are the oracle's
- * computed body style and a future route must not inherit a different one.
- * Restoring Instrument Sans to body copy is a deliberate later product
- * decision, not part of the faithful port.
+ * POST-CUTOVER (2026-12-05, owner-approved): the oracle is no longer the
+ * product, so the declaration was removed. Body copy now renders in the
+ * intended Instrument Sans, which is bundled. This is a deliberate, visible
+ * typography change, so any seeded visual baseline containing body copy must be
+ * re-captured rather than compared against the old fallback metrics.
+ *
+ * The colour/background declarations below stay: they are invisible on every
+ * current route (the opaque `.theme-canvas` wrapper covers the body element)
+ * but keep the body's computed style stable for future routes.
  */
 body {
   color: #fff;
   background-color: #000;
   margin: 0;
   padding: 0;
-  font-family: 'Inter', sans-serif;
   overflow-x: hidden;
 }
 
@@ -220,6 +218,27 @@ body {
 /* ============================================
    UTILITY CLASSES
    ============================================ */
+
+/*
+ * Input defaults live in `components`, not `utilities`.
+ *
+ * As a custom utility declared after Tailwind's generated ones, `.theme-input`
+ * won over a caller's own `text-*`/`bg-*` classes. The gallery search field
+ * passed `text-charcoal-900` on a cream background and still rendered the dark
+ * theme's `#fff7eb`, a 1.04:1 contrast failure. In the components layer the
+ * shared defaults still apply, but a caller's utility now overrides them.
+ */
+@layer components {
+  .theme-input {
+    border-color: var(--ui-border);
+    background: var(--ui-surface-elevated);
+    color: var(--ui-text);
+  }
+
+  .theme-input::placeholder {
+    color: var(--ui-subtle);
+  }
+}
 
 @layer utilities {
   .theme-canvas {
@@ -241,21 +260,30 @@ body {
     backdrop-filter: blur(18px);
   }
 
+  /*
+   * Fixed chrome surface for the header.
+   *
+   * The header floats above pages whose own surface is not always theme-aware:
+   * `/film` and `/gallery` hard-code `bg-cream-50`, so a 7%-opacity
+   * `--ui-surface` panel let the dark theme's light nav labels sit on a cream
+   * page and become unreadable (the default theme, on two public routes).
+   *
+   * This surface is near-opaque canvas, so the header's contrast depends only on
+   * the theme and never on the page behind it.
+   */
+  .header-panel {
+    border: 1px solid var(--ui-border);
+    background: color-mix(in srgb, var(--ui-canvas) 94%, transparent);
+    color: var(--ui-text);
+    box-shadow: var(--ui-shadow);
+    backdrop-filter: blur(18px);
+  }
+
   .theme-card {
     border: 1px solid var(--ui-border);
     background: var(--ui-surface-elevated);
     color: var(--ui-text);
     box-shadow: var(--ui-shadow);
-  }
-
-  .theme-input {
-    border-color: var(--ui-border);
-    background: var(--ui-surface-elevated);
-    color: var(--ui-text);
-  }
-
-  .theme-input::placeholder {
-    color: var(--ui-subtle);
   }
 
   .theme-muted {
@@ -317,7 +345,11 @@ body {
     font-weight: 600;
     letter-spacing: 0.34em;
     text-transform: uppercase;
-    color: rgba(133, 99, 59, 0.92);
+    /* gold-700. The previous rgba(133, 99, 59, 0.92) blended toward the chip's
+       own white background and measured 3.24:1; even fully opaque it still
+       sampled 3.72:1 while a colour transition was in flight. This clears AA
+       with headroom. */
+    color: rgb(94, 69, 30);
     box-shadow: 0 12px 24px -20px rgba(46, 33, 13, 0.28);
     backdrop-filter: blur(14px);
   }

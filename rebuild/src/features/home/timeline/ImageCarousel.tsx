@@ -339,7 +339,9 @@ export function ImageCarousel({
         )}
 
         {/* Image Counter */}
-        <div className='absolute top-3 left-3 px-2.5 py-1 bg-black/50 backdrop-blur-sm rounded-full text-xs text-white font-medium z-20'>
+        {/* bg-black/70, not /50: over a bright photo a 50% scrim rendered the
+            white counter text at 3.94:1, below the 4.5:1 AA minimum. */}
+        <div className='absolute top-3 left-3 px-2.5 py-1 bg-black/70 backdrop-blur-sm rounded-full text-xs text-white font-medium z-20'>
           {currentIndex + 1} / {images.length}
         </div>
       </div>

@@ -123,7 +123,7 @@ function HeaderContent() {
           data-testid='public-header'
           className='shell-enter-down fixed left-1/2 top-3 z-50 w-[calc(100vw-0.75rem)] max-w-[40rem] -translate-x-1/2 px-0 sm:top-6 sm:w-[calc(100vw-1rem)] sm:max-w-[42rem]'
         >
-          <div className='theme-panel flex w-full items-center gap-0.5 overflow-x-auto scroll-smooth rounded-full px-1 py-1.5 hide-scrollbar sm:justify-between sm:gap-0 sm:px-2 sm:py-2'>
+          <div className='header-panel flex w-full items-center gap-0.5 overflow-x-auto scroll-smooth rounded-full px-1 py-1.5 hide-scrollbar sm:justify-between sm:gap-0 sm:px-2 sm:py-2'>
             <Link
               to='/'
               className='shrink-0 px-3 py-2 font-display text-lg text-[color:var(--ui-text)] transition-colors hover:text-[color:var(--ui-accent-strong)] max-[360px]:px-2.5 max-[360px]:text-base sm:px-4 sm:text-xl'
@@ -178,7 +178,7 @@ function HeaderContent() {
 
           {/* Mobile menu overlay - hidden on desktop */}
           {isMobileMenuOpen && (
-            <div className='shell-enter-menu theme-panel sm:hidden mt-2 rounded-2xl px-4 py-4'>
+            <div className='shell-enter-menu header-panel sm:hidden mt-2 rounded-2xl px-4 py-4'>
               <nav className='flex flex-col gap-1'>
                 {publicNavLinks.map(link => (
                   <HeaderLink

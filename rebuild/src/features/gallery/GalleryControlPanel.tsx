@@ -76,7 +76,11 @@ export function GalleryControlPanel({
                 type='button'
                 onClick={() => onCollectionChange(tab)}
                 aria-pressed={isActive}
-                aria-label={`${tab} collection, ${collectionCounts[tab]} photos`}
+                // No aria-label: WCAG 2.5.3 requires the accessible name to contain
+                // the visible text, and "{tab} collection, {n} photos" inserted a
+                // word between the two visible runs. The visible text ("Proposal
+                // 35 photos") is already a complete label and aria-pressed carries
+                // the selection state.
                 className={cn(
                   'relative h-40 cursor-pointer overflow-hidden rounded-2xl bg-gold-100 transition-all duration-300',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2',
@@ -148,7 +152,7 @@ export function GalleryControlPanel({
                       'inline-flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-2 text-sm transition-all sm:px-4',
                       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2',
                       isActive
-                        ? 'bg-gold-500 text-white shadow-sm'
+                        ? 'bg-gold-500 text-charcoal-900 shadow-sm'
                         : 'text-charcoal-500 hover:bg-white hover:text-charcoal-700'
                     )}
                   >
@@ -167,7 +171,7 @@ export function GalleryControlPanel({
                 'inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-3 py-2 text-sm transition-all sm:px-4',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2',
                 selectMode
-                  ? 'border-gold-400 bg-gold-500 text-white shadow-sm'
+                  ? 'border-gold-400 bg-gold-500 text-charcoal-900 shadow-sm'
                   : 'border-gold-200/70 bg-cream-50/90 text-charcoal-500 hover:bg-white hover:text-charcoal-700'
               )}
             >

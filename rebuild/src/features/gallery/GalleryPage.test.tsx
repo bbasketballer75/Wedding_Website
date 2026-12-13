@@ -34,7 +34,7 @@ describe('GalleryPage', () => {
     ).toBeInTheDocument()
 
     const controlBar = screen.getByTestId('gallery-control-bar')
-    const tabs = within(controlBar).getAllByRole('button', { name: /collection, \d+ photos/ })
+    const tabs = within(controlBar).getAllByRole('button', { name: /\d+ photos/ })
     expect(tabs).toHaveLength(4)
     expect(tabs.map(tab => tab.textContent)).toEqual([
       'Proposal35 photos',
@@ -45,7 +45,7 @@ describe('GalleryPage', () => {
 
     // Proposal is the default collection: frozen h2 + 30-photo count.
     expect(screen.getByRole('heading', { level: 2, name: 'Proposal' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Proposal collection, 35 photos' })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: /Proposal\s*35 photos/ })).toHaveAttribute(
       'aria-pressed',
       'true'
     )
@@ -67,7 +67,7 @@ describe('GalleryPage', () => {
     const user = userEvent.setup()
     render(<GalleryPage />)
 
-    await user.click(screen.getByRole('button', { name: 'Wedding Photos collection, 5 photos' }))
+    await user.click(screen.getByRole('button', { name: /Wedding Photos\s*5 photos/ }))
     expect(
       await screen.findByRole('heading', { level: 2, name: 'Wedding Photos' })
     ).toBeInTheDocument()
@@ -75,7 +75,7 @@ describe('GalleryPage', () => {
     // AnimatePresence waits for the old grid's exit animation before mounting.
     await waitFor(() => expect(photoButtons()).toHaveLength(5))
 
-    await user.click(screen.getByRole('button', { name: 'Bach+ette collection, 0 photos' }))
+    await user.click(screen.getByRole('button', { name: /Bach\+ette\s*0 photos/ }))
     expect(
       await screen.findByText('Bachelor and bachelorette memories is waiting for the next upload')
     ).toBeInTheDocument()
@@ -83,7 +83,7 @@ describe('GalleryPage', () => {
     expect(screen.getByRole('button', { name: 'Return to all collections' })).toBeInTheDocument()
 
     // The empty-state copy is derived per collection from the frozen metadata.
-    await user.click(screen.getByRole('button', { name: 'Guest Photos collection, 0 photos' }))
+    await user.click(screen.getByRole('button', { name: /Guest Photos\s*0 photos/ }))
     expect(
       await screen.findByText('Guest Perspectives is waiting for the next upload')
     ).toBeInTheDocument()
@@ -255,10 +255,15 @@ describe('GalleryPage', () => {
     expect(screen.getByText('0 visible')).toBeInTheDocument()
   })
 
-  it('exposes the upload-status lookup and a labelled landmark structure', () => {
+  it('no longer renders the upload-status panel and keeps a labelled landmark structure', () => {
     render(<GalleryPage />)
-    expect(screen.getByRole('heading', { name: 'Check Your Upload Status' })).toBeInTheDocument()
-    expect(screen.getByLabelText('Email address used for your upload')).toBeInTheDocument()
+    // Owner-ratified R19/OD-2: the lookup must be token-gated, not email-based,
+    // and that surface already exists at /guest/:token. The email panel showed
+    // fixture data to real visitors, so it is gone.
+    expect(
+      screen.queryByRole('heading', { name: 'Check Your Upload Status' })
+    ).not.toBeInTheDocument()
+    expect(screen.queryByLabelText('Email address used for your upload')).not.toBeInTheDocument()
     expect(screen.getByTestId('gallery-results')).toBeInTheDocument()
     expect(screen.queryAllByRole('main')).toHaveLength(0) // the shell, not the page, owns <main>
     expect(LIVE_PHOTOS).toHaveLength(5)
