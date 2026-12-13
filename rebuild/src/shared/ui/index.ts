@@ -82,10 +82,7 @@ export { ChapterTitle, type ChapterTitleProps } from './ChapterTitle'
 // `OptimizedImage` / `ResponsiveImage` / `ProgressiveImage` family was ported
 // but never used by any component; keeping it in the barrel meant a future
 // import would silently pull the media manifest back into the shared chunk.
-export {
-  ResponsivePicture,
-  type ResponsivePictureProps,
-} from './ResponsivePicture'
+export { ResponsivePicture, type ResponsivePictureProps } from './ResponsivePicture'
 
 // Loading
 export { PageLoader } from './PageLoader'

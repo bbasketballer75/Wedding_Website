@@ -246,8 +246,7 @@ export function GalleryPage({
       onToggleLike: () => {
         photoEngagement.toggleLike()
       },
-      onSubmitComment: async (_photoId, payload) =>
-        photoEngagement.submitComment(payload.content),
+      onSubmitComment: async (_photoId, payload) => photoEngagement.submitComment(payload.content),
       isSubmittingComment: photoEngagement.isSubmittingComment,
     }),
     [photoEngagement]

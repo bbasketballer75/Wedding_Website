@@ -25,7 +25,10 @@ interface ShareCapableNavigator {
 
 /** True when this browser can share at all. */
 export function canNativeShare(): boolean {
-  return typeof navigator !== 'undefined' && typeof (navigator as ShareCapableNavigator).share === 'function'
+  return (
+    typeof navigator !== 'undefined' &&
+    typeof (navigator as ShareCapableNavigator).share === 'function'
+  )
 }
 
 /**
@@ -77,6 +80,8 @@ export async function sharePhoto(options: SharePhotoOptions): Promise<ShareOutco
     return 'link'
   } catch (error) {
     // A user dismissing the share sheet is not a failure.
-    return error instanceof DOMException && error.name === 'AbortError' ? 'cancelled' : 'unsupported'
+    return error instanceof DOMException && error.name === 'AbortError'
+      ? 'cancelled'
+      : 'unsupported'
   }
 }

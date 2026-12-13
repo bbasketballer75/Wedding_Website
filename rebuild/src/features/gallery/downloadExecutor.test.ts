@@ -191,9 +191,9 @@ describe('executeBatchDownload', () => {
       })
     ).rejects.toThrow('Select between 1 and 50 photos')
 
-    await expect(
-      executeBatchDownload({ plan: clientPlan, photos: [] })
-    ).rejects.toThrow('Select between 1 and 50 photos')
+    await expect(executeBatchDownload({ plan: clientPlan, photos: [] })).rejects.toThrow(
+      'Select between 1 and 50 photos'
+    )
   })
 })
 

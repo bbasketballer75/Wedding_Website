@@ -68,7 +68,10 @@ describe('fetchBinary', () => {
   it('returns the response bytes', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn().mockResolvedValue({ ok: true, arrayBuffer: () => Promise.resolve(encoder.encode('ok').buffer) })
+      vi.fn().mockResolvedValue({
+        ok: true,
+        arrayBuffer: () => Promise.resolve(encoder.encode('ok').buffer),
+      })
     )
     const bytes = await fetchBinary('/a.webp')
     expect(Array.from(bytes)).toEqual(Array.from(encoder.encode('ok')))
@@ -103,7 +106,10 @@ describe('downloadSingleFile', () => {
     stubObjectUrl()
     vi.stubGlobal(
       'fetch',
-      vi.fn().mockResolvedValue({ ok: true, arrayBuffer: () => Promise.resolve(encoder.encode('img').buffer) })
+      vi.fn().mockResolvedValue({
+        ok: true,
+        arrayBuffer: () => Promise.resolve(encoder.encode('img').buffer),
+      })
     )
     await expect(downloadSingleFile({ url: '/a.webp', filename: 'a.webp' })).resolves.toBe('bytes')
   })

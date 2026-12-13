@@ -28,9 +28,7 @@ export function NotFoundPage() {
         {/* 404 Text */}
         <h1 className='font-display text-8xl text-[color:var(--ui-text)] mb-4'>404</h1>
 
-        <h2 className='font-display text-3xl text-[color:var(--ui-text)] mb-4'>
-          Page Not Found
-        </h2>
+        <h2 className='font-display text-3xl text-[color:var(--ui-text)] mb-4'>Page Not Found</h2>
 
         <p className='text-[color:var(--ui-muted)] text-lg mb-8 leading-relaxed'>
           Oops! It seems this page wandered off like a wedding guest looking for the open bar.

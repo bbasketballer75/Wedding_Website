@@ -55,7 +55,10 @@ export async function downloadGuestAlbum(
       concurrency: FETCH_CONCURRENCY,
       ...(signal ? { signal } : {}),
       onProgress: ({ completed }) => {
-        onProgress?.(Math.round((completed / total) * 90), `Downloading photos (${completed}/${total})...`)
+        onProgress?.(
+          Math.round((completed / total) * 90),
+          `Downloading photos (${completed}/${total})...`
+        )
       },
     }
   )

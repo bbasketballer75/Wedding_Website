@@ -153,9 +153,7 @@ describe('planning', () => {
     expect(plan.slug).toBe('engagement/photo-webp')
     expect(plan.widths).toEqual([320, 640, 1024])
     expect(plan.derivatives).toHaveLength(9)
-    expect(plan.derivatives[0]?.publicPath).toBe(
-      '/images/optimized/engagement/photo-webp-320.avif'
-    )
+    expect(plan.derivatives[0]?.publicPath).toBe('/images/optimized/engagement/photo-webp-320.avif')
     expect(plan.derivatives.map(item => item.format)).toEqual([
       'avif',
       'webp',

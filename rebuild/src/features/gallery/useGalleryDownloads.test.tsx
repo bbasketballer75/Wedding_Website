@@ -76,10 +76,7 @@ describe('useGalleryDownloads', () => {
       await result.current.handleDownloadPack()
     })
 
-    expect(addToast).toHaveBeenCalledWith(
-      'Downloaded 1 photo; 1 could not be fetched.',
-      'warning'
-    )
+    expect(addToast).toHaveBeenCalledWith('Downloaded 1 photo; 1 could not be fetched.', 'warning')
   })
 
   it('plans the server download-pack path for 21-50 photos', async () => {
@@ -152,9 +149,7 @@ describe('useGalleryDownloads', () => {
   it('downloads a single photo with real bytes and clears the busy state', async () => {
     const addToast = vi.fn()
     const { fetchMock } = stubDownloadEnvironment()
-    const { result } = renderHook(() =>
-      useGalleryDownloads({ queue: makeQueue(1), addToast })
-    )
+    const { result } = renderHook(() => useGalleryDownloads({ queue: makeQueue(1), addToast }))
     expect(result.current.downloadingId).toBeNull()
 
     await act(async () => {
@@ -194,9 +189,6 @@ describe('useGalleryDownloads', () => {
       await result.current.handleDownload('missing')
     })
 
-    expect(addToast).toHaveBeenCalledWith(
-      'That photo is no longer available to download.',
-      'error'
-    )
+    expect(addToast).toHaveBeenCalledWith('That photo is no longer available to download.', 'error')
   })
 })

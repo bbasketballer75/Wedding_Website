@@ -66,7 +66,10 @@ describe('sharePhoto', () => {
     })
     vi.stubGlobal(
       'fetch',
-      vi.fn().mockResolvedValue({ ok: true, blob: () => Promise.resolve(new Blob(['img'], { type: 'image/webp' })) })
+      vi.fn().mockResolvedValue({
+        ok: true,
+        blob: () => Promise.resolve(new Blob(['img'], { type: 'image/webp' })),
+      })
     )
 
     await expect(
@@ -93,7 +96,11 @@ describe('sharePhoto', () => {
     )
 
     await expect(
-      sharePhoto({ url: '/a.webp', filename: 'a.webp', pageUrl: 'https://www.theporadas.com/gallery' })
+      sharePhoto({
+        url: '/a.webp',
+        filename: 'a.webp',
+        pageUrl: 'https://www.theporadas.com/gallery',
+      })
     ).resolves.toBe('link')
     expect((share.mock.calls[0]?.[0] as ShareData).url).toBe('https://www.theporadas.com/gallery')
   })

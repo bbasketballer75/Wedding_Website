@@ -11,17 +11,7 @@
  * Characters Windows/macOS reject, or that would let a name escape a folder.
  * The backslash is built from its code point so the source stays readable.
  */
-const UNSAFE_FILENAME_CHARS = [
-  '<',
-  '>',
-  ':',
-  '"',
-  '/',
-  String.fromCharCode(92),
-  '|',
-  '?',
-  '*',
-]
+const UNSAFE_FILENAME_CHARS = ['<', '>', ':', '"', '/', String.fromCharCode(92), '|', '?', '*']
 
 function isUnsafeFileNameChar(character: string): boolean {
   return character.charCodeAt(0) < 0x20 || UNSAFE_FILENAME_CHARS.includes(character)
@@ -135,7 +125,10 @@ export async function mapWithProgress<T, R>(
     onProgress?: (report: ProgressReport) => void
     signal?: AbortSignal
   } = {}
-): Promise<{ results: Array<{ index: number; value: R }>; failures: Array<{ index: number; error: Error }> }> {
+): Promise<{
+  results: Array<{ index: number; value: R }>
+  failures: Array<{ index: number; error: Error }>
+}> {
   const concurrency = Math.max(1, Math.min(options.concurrency ?? 4, items.length || 1))
   const results: Array<{ index: number; value: R }> = []
   const failures: Array<{ index: number; error: Error }> = []

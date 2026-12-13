@@ -345,16 +345,19 @@ async function generate(plans, config, options) {
     const { plan, buffer } = item
     const sourceSha = sha256(buffer)
     const previous = images[plan.source]
-    const expectedFiles = expectedDerivativeFiles({
-      schemaVersion: 1,
-      config: {
-        widths: [...config.widths],
-        formats: [...config.formats],
-        quality,
-        generator: config.generator,
+    const expectedFiles = expectedDerivativeFiles(
+      {
+        schemaVersion: 1,
+        config: {
+          widths: [...config.widths],
+          formats: [...config.formats],
+          quality,
+          generator: config.generator,
+        },
+        images: previous ? { [plan.source]: previous } : {},
       },
-      images: previous ? { [plan.source]: previous } : {},
-    }, { outputDir: config.outputDir, publicPath: config.publicPath })
+      { outputDir: config.outputDir, publicPath: config.publicPath }
+    )
 
     if (!options.force && isFresh(previous, sourceSha, configHash, expectedFiles, REBUILD_ROOT)) {
       summary.skipped += plan.derivatives.length

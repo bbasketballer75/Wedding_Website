@@ -81,7 +81,12 @@ describe('download-pack handler', () => {
   it('normalises relative DB media paths to absolute URLs and returns a zip', async () => {
     selectIn.mockResolvedValue({
       data: [
-        { id: 'a', url: 'media/Bach+ette/Photos/a.jpg', download_url: null, caption: 'First dance' },
+        {
+          id: 'a',
+          url: 'media/Bach+ette/Photos/a.jpg',
+          download_url: null,
+          caption: 'First dance',
+        },
         { id: 'b', url: '/images/couple/austin.png', download_url: null, caption: null },
       ],
       error: null,
@@ -96,9 +101,7 @@ describe('download-pack handler', () => {
 
     // `media/...` goes to the CDN; `/images/...` stays on the site origin.
     const requested = fetchMock.mock.calls.map(call => String(call[0]))
-    expect(requested).toContain(
-      'https://media.wedding.theporadas.com/media/Bach+ette/Photos/a.jpg'
-    )
+    expect(requested).toContain('https://media.wedding.theporadas.com/media/Bach+ette/Photos/a.jpg')
     expect(requested).toContain('https://www.theporadas.com/images/couple/austin.png')
 
     const archive = new Uint8Array(Buffer.from(response.body, 'base64'))

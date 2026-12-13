@@ -288,9 +288,7 @@ export function parseRuntimeManifest(input: unknown): RuntimeMediaManifest {
     const derivatives: Record<string, Partial<Record<ImageFormat, RuntimeDerivative>>> = {}
     for (const [width, formats] of Object.entries(rawEntry.derivatives)) {
       if (!isPlainObject(formats)) {
-        throw new TypeError(
-          `runtime manifest: images["${key}"].derivatives["${width}"] invalid`
-        )
+        throw new TypeError(`runtime manifest: images["${key}"].derivatives["${width}"] invalid`)
       }
       const parsedFormats: Partial<Record<ImageFormat, RuntimeDerivative>> = {}
       for (const format of IMAGE_FORMATS) {

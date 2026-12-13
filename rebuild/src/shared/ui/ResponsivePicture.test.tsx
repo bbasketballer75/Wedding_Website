@@ -22,12 +22,28 @@ const manifest: MediaManifest = {
       configHash: 'b'.repeat(64),
       derivatives: {
         '320': {
-          avif: { path: '/images/optimized/home/intro-video-poster-png-320.avif', bytes: 1, sha256: 'c' },
-          webp: { path: '/images/optimized/home/intro-video-poster-png-320.webp', bytes: 1, sha256: 'c' },
+          avif: {
+            path: '/images/optimized/home/intro-video-poster-png-320.avif',
+            bytes: 1,
+            sha256: 'c',
+          },
+          webp: {
+            path: '/images/optimized/home/intro-video-poster-png-320.webp',
+            bytes: 1,
+            sha256: 'c',
+          },
         },
         '1024': {
-          avif: { path: '/images/optimized/home/intro-video-poster-png-1024.avif', bytes: 1, sha256: 'c' },
-          webp: { path: '/images/optimized/home/intro-video-poster-png-1024.webp', bytes: 1, sha256: 'c' },
+          avif: {
+            path: '/images/optimized/home/intro-video-poster-png-1024.avif',
+            bytes: 1,
+            sha256: 'c',
+          },
+          webp: {
+            path: '/images/optimized/home/intro-video-poster-png-1024.webp',
+            bytes: 1,
+            sha256: 'c',
+          },
         },
       },
     },
@@ -36,7 +52,9 @@ const manifest: MediaManifest = {
 
 describe('ResponsivePicture', () => {
   it('emits AVIF and WebP sources and keeps the original as the img src', () => {
-    render(<ResponsivePicture src='/images/home/intro-video-poster.png' alt='' manifest={manifest} />)
+    render(
+      <ResponsivePicture src='/images/home/intro-video-poster.png' alt='' manifest={manifest} />
+    )
 
     const img = screen.getByRole('presentation', { hidden: true })
     expect(img).toHaveAttribute('src', '/images/home/intro-video-poster.png')
@@ -50,7 +68,9 @@ describe('ResponsivePicture', () => {
   })
 
   it('omits the JPEG srcset when the source has no jpg derivative', () => {
-    render(<ResponsivePicture src='/images/home/intro-video-poster.png' alt='' manifest={manifest} />)
+    render(
+      <ResponsivePicture src='/images/home/intro-video-poster.png' alt='' manifest={manifest} />
+    )
     expect(screen.getByRole('presentation', { hidden: true })).not.toHaveAttribute('srcset')
   })
 
@@ -75,12 +95,20 @@ describe('ResponsivePicture', () => {
   it('renders a plain img for URLs the pipeline does not own', () => {
     render(<ResponsivePicture src='https://cdn.test/a.webp' alt='CDN' manifest={manifest} />)
     expect(document.querySelector('picture')).toBeNull()
-    expect(screen.getByRole('img', { name: 'CDN' })).toHaveAttribute('src', 'https://cdn.test/a.webp')
+    expect(screen.getByRole('img', { name: 'CDN' })).toHaveAttribute(
+      'src',
+      'https://cdn.test/a.webp'
+    )
   })
 
   it('can be forced to a plain img', () => {
     render(
-      <ResponsivePicture src='/images/home/intro-video-poster.png' alt='' manifest={manifest} responsive={false} />
+      <ResponsivePicture
+        src='/images/home/intro-video-poster.png'
+        alt=''
+        manifest={manifest}
+        responsive={false}
+      />
     )
     expect(document.querySelector('picture')).toBeNull()
   })
