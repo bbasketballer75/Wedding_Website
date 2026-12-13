@@ -10,10 +10,41 @@ import { fileURLToPath } from 'url'
 import { defineConfig, loadEnv } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 import packageJson from './package.json' with { type: 'json' }
+import { sentryVitePlugin } from '@sentry/vite-plugin'
+import { resolveSentryBuildConfig } from './scripts/lib/sentry-upload-config.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 const DEFAULT_SITE_URL = 'https://www.theporadas.com'
+
+// Sentry release identity and upload configuration.
+//
+// The release MUST change on every deploy: it is the key that ties a stack frame
+// in Sentry to the source map artifacts uploaded for that build. A static label
+// (the previous behaviour: `VITE_APP_VERSION="2026-04-14-launch"` set once in
+// Netlify) meant every deploy shared one release, so artifacts could never be
+// associated per deploy and regressions could not be attributed to a commit.
+//
+// Netlify exposes the deploy commit as COMMIT_REF; local builds fall back to the
+// optional VITE_APP_VERSION label and finally to the package version.
+//
+// All of the presence/normalization rules live in scripts/lib/sentry-upload-config.js
+// so the build gate and `npm run verify:env` cannot drift apart. That module
+// trims every variable, treats whitespace-only as absent everywhere (a
+// whitespace-only triple used to pass the guard and still enable the upload),
+// refuses a partial set instead of silently dropping to "no source maps", and
+// refuses to upload from a deploy build that has no COMMIT_REF (a constant
+// release cannot be matched to per-deploy artifacts). The same resolver now
+// returns the trimmed credentials, and those (never raw process.env) are what
+// the upload plugin receives.
+const sentryBuild = resolveSentryBuildConfig(process.env, packageJson.version)
+const releaseVersion = sentryBuild.releaseVersion
+const sentryCredentials = sentryBuild.credentials
+
+// Source maps are only emitted when they can be uploaded and then deleted from
+// the published output. Without credentials we would either ship readable maps
+// publicly or ship none at all — so we ship none.
+const sentryUploadEnabled = sentryBuild.uploadEnabled
 
 function getNodeModulePackage(id) {
   const normalized = id.replace(/\\/g, '/')
@@ -256,6 +287,29 @@ export default defineConfig(({ mode }) => {
           gzipSize: true,
           brotliSize: true,
         }),
+      // Upload source maps for this exact release, then delete them from dist so
+      // they are never served publicly. Injects debug IDs into the bundle, which
+      // lets Sentry symbolicate even if the release label ever drifts.
+      sentryUploadEnabled &&
+        sentryVitePlugin({
+          org: sentryCredentials.org,
+          project: sentryCredentials.project,
+          authToken: sentryCredentials.authToken,
+          telemetry: false,
+          // Fail the build instead of warning. A deploy that silently ships
+          // without symbolication is exactly the failure this configuration
+          // exists to prevent; unset SENTRY_AUTH_TOKEN to skip upload entirely.
+          errorHandler: error => {
+            throw error
+          },
+          release: {
+            name: releaseVersion,
+          },
+          sourcemaps: {
+            assets: ['./dist/**'],
+            filesToDeleteAfterUpload: ['./dist/**/*.map'],
+          },
+        }),
     ].filter(Boolean),
     resolve: {
       alias: {
@@ -301,6 +355,10 @@ export default defineConfig(({ mode }) => {
           drop_debugger: mode === 'production',
         },
       },
+      // 'hidden' keeps the maps out of the bundle's sourceMappingURL comment; the
+      // Sentry plugin uploads them and removes them from dist. Only enabled when
+      // upload credentials exist — see sentryUploadEnabled above.
+      sourcemap: sentryUploadEnabled ? 'hidden' : false,
     },
     server: {
       port: 5173,
@@ -335,7 +393,8 @@ export default defineConfig(({ mode }) => {
     },
     define: {
       __DEV__: process.env.NODE_ENV === 'development',
-      __APP_VERSION__: JSON.stringify(process.env.VITE_APP_VERSION || packageJson.version),
+      // Consumed by ErrorLoggingService as the Sentry release.
+      __APP_VERSION__: JSON.stringify(releaseVersion),
     },
   }
 })

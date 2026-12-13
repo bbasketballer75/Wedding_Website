@@ -45,20 +45,39 @@ export function initErrorTracking(): void {
     return
   }
 
-  // One-line smoke signal: visible in DevTools console and grep-able in
-  // the production bundle, so a deploy can be verified end-to-end without
-  // a full error event. See /Users/bbask/Documents/Hermes-Workspace/.agents/sentry-onboarding.md
-  // for the full verification recipe.
-  if (typeof console !== 'undefined') {
-    console.info('[sentry] initialized:', true)
-  }
-
+  // Deploy verification surface (no console marker — production builds run
+  // terser with `drop_console`, so any console signal here is stripped):
+  //   1. the emitted bundle contains `release:"<deployed commit>"`,
+  //   2. loading the site issues a request to the DSN host (envelope/session),
+  //      which requires that host to be allowlisted in public/_headers CSP.
+  // Regression coverage: src/services/ErrorLoggingService.test.ts and
+  // src/__tests__/sentryCspHeaders.test.ts.
   Sentry.init({
     dsn,
     environment: getEnvironment(),
-    release: import.meta.env.VITE_APP_VERSION || __APP_VERSION__ || 'development',
+    // __APP_VERSION__ is the build-time release identity (deploy commit ref).
+    // Reading VITE_APP_VERSION here would let a stale static env value win.
+    release: __APP_VERSION__ || 'development',
     enabled: import.meta.env.PROD,
-    sendDefaultPii: false,
+    // v11 removed `sendDefaultPii` in favour of `dataCollection`. This is a
+    // behaviour change, not a rename: an unset `dataCollection` collects
+    // everything (user info, cookies, headers, bodies, DB query data, genAI
+    // input/output), whereas v10's unset `sendDefaultPii` was restrictive.
+    // So the old `sendDefaultPii: false` baseline is restated explicitly here —
+    // dropping the option would silently start sending guest PII.
+    dataCollection: {
+      userInfo: false,
+      cookies: false,
+      httpHeaders: {
+        request: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
+        response: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
+      },
+      httpBodies: [],
+      urlQueryParams: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
+      genAI: { inputs: false, outputs: false },
+      databaseQueryData: false,
+      graphQL: { document: false, variables: false },
+    },
 
     // Performance monitoring (optional)
     tracesSampleRate: import.meta.env.PROD ? 0.1 : 1.0,
