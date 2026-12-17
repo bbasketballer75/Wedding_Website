@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { GalleryPage } from './GalleryPage'
 import { CURATED_PHOTOS, LIVE_PHOTOS } from './fixtures'
-import type { GalleryPhoto } from './data'
+import type { GalleryPhoto, PhotoEngagementView } from './data'
 
 function makeManyPhotos(count: number): GalleryPhoto[] {
   return Array.from({ length: count }, (_, index) => ({
@@ -228,6 +228,92 @@ describe('GalleryPage', () => {
     await user.keyboard('{Escape}')
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
     await waitFor(() => expect(firstPhotoButton).toHaveFocus())
+  })
+
+  it('follows lightbox navigation for engagement and carries the comment author through', async () => {
+    const user = userEvent.setup()
+    const toggleLike = vi.fn()
+    const submitComment = vi.fn().mockResolvedValue(true)
+    const usePhotoEngagement = vi.fn((photoId: string | null): PhotoEngagementView => ({
+      liked: photoId === 'curated-2',
+      likeCount: photoId === 'curated-2' ? 56 : 24,
+      comments: [],
+      isLoading: false,
+      isSubmittingComment: false,
+      toggleLike,
+      submitComment,
+    }))
+    render(<GalleryPage usePhotoEngagement={usePhotoEngagement} />)
+
+    await user.click(photoButtons()[0] as HTMLElement)
+    await screen.findByRole('dialog')
+    expect(usePhotoEngagement).toHaveBeenLastCalledWith('curated-1')
+
+    await user.click(screen.getByRole('button', { name: 'Next photo' }))
+    await waitFor(() => expect(usePhotoEngagement).toHaveBeenLastCalledWith('curated-2'))
+
+    // The like control now belongs to the photo the viewer is displaying.
+    await user.click(await screen.findByRole('button', { name: 'Unlike photo' }))
+    expect(toggleLike).toHaveBeenCalledWith('curated-2')
+    expect(toggleLike).not.toHaveBeenCalledWith('curated-1')
+
+    await user.click(screen.getByRole('button', { name: 'Comments (0)' }))
+    await user.type(screen.getByPlaceholderText('Your name'), '  Bob  ')
+    await user.type(screen.getByPlaceholderText('Add a comment...'), 'Congratulations!')
+    const form = screen.getByPlaceholderText('Add a comment...').closest('form') as HTMLFormElement
+    await user.click(form.querySelector('button[type="submit"]') as HTMLButtonElement)
+
+    await waitFor(() =>
+      expect(submitComment).toHaveBeenCalledWith('curated-2', {
+        author: '  Bob  ',
+        content: 'Congratulations!',
+      })
+    )
+  })
+
+  it('hands touch sharing to the OS and suppresses the in-page dialog', async () => {
+    const user = userEvent.setup()
+    const share = vi.fn().mockResolvedValue(undefined)
+    const originalUrl = window.location.href
+    const originalShare = Object.getOwnPropertyDescriptor(navigator, 'share')
+    const originalMatchMedia = Object.getOwnPropertyDescriptor(window, 'matchMedia')
+    Object.defineProperty(navigator, 'share', { configurable: true, value: share })
+    Object.defineProperty(window, 'matchMedia', {
+      configurable: true,
+      value: vi.fn().mockReturnValue({ matches: true }),
+    })
+    // Force the link fallback so the shared URL can be asserted.
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('CORS')))
+
+    try {
+      render(<GalleryPage />)
+      await user.click(photoButtons()[0] as HTMLElement)
+      await screen.findByRole('dialog')
+      await user.click(screen.getByRole('button', { name: 'Share photo' }))
+
+      await waitFor(() => expect(share).toHaveBeenCalledTimes(1))
+      const payload = share.mock.calls[0]?.[0] as ShareData
+      expect(payload.url).toContain('shared=curated-1')
+      expect(screen.queryByRole('dialog', { name: /Share/ })).not.toBeInTheDocument()
+    } finally {
+      vi.unstubAllGlobals()
+      window.history.replaceState(null, '', originalUrl)
+      if (originalShare) Object.defineProperty(navigator, 'share', originalShare)
+      else delete (navigator as { share?: unknown }).share
+      if (originalMatchMedia) Object.defineProperty(window, 'matchMedia', originalMatchMedia)
+      else delete (window as { matchMedia?: unknown }).matchMedia
+    }
+  })
+
+  it('still opens the in-page share dialog on desktop', async () => {
+    const user = userEvent.setup()
+    render(<GalleryPage />)
+
+    await user.click(photoButtons()[0] as HTMLElement)
+    await screen.findByRole('dialog')
+    await user.click(screen.getByRole('button', { name: 'Share photo' }))
+
+    expect(await screen.findByRole('dialog', { name: /Share/ })).toBeInTheDocument()
   })
 
   it('keeps the curated photos visible when the live fetch fails', () => {

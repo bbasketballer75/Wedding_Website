@@ -119,4 +119,80 @@ describe('sharePhoto', () => {
 
     await expect(sharePhoto({ url: '/a.webp', filename: 'a.webp' })).resolves.toBe('cancelled')
   })
+
+  it('does not fall back to a link share when the file share sheet is dismissed', async () => {
+    const share = vi.fn().mockRejectedValue(new DOMException('dismissed', 'AbortError'))
+    stubNavigator(share)
+    Object.defineProperty(navigator, 'canShare', {
+      configurable: true,
+      writable: true,
+      value: () => true,
+    })
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        blob: () => Promise.resolve(new Blob(['img'], { type: 'image/webp' })),
+      })
+    )
+
+    await expect(
+      sharePhoto({
+        url: '/a.webp',
+        filename: 'a.webp',
+        pageUrl: 'https://www.theporadas.com/gallery',
+      })
+    ).resolves.toBe('cancelled')
+
+    expect(share).toHaveBeenCalledTimes(1)
+    const payload = share.mock.calls[0]?.[0] as ShareData
+    expect(payload.files).toHaveLength(1)
+    expect(payload.url).toBeUndefined()
+  })
+
+  it('falls back to a link share when the file share rejects for another reason', async () => {
+    const share = vi
+      .fn()
+      .mockRejectedValueOnce(new DOMException('not allowed', 'NotAllowedError'))
+      .mockResolvedValueOnce(undefined)
+    stubNavigator(share)
+    Object.defineProperty(navigator, 'canShare', {
+      configurable: true,
+      writable: true,
+      value: () => true,
+    })
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        blob: () => Promise.resolve(new Blob(['img'], { type: 'image/webp' })),
+      })
+    )
+
+    await expect(
+      sharePhoto({
+        url: '/a.webp',
+        filename: 'a.webp',
+        pageUrl: 'https://www.theporadas.com/gallery',
+      })
+    ).resolves.toBe('link')
+
+    expect(share).toHaveBeenCalledTimes(2)
+    expect((share.mock.calls[0]?.[0] as ShareData).files).toHaveLength(1)
+    const fallback = share.mock.calls[1]?.[0] as ShareData
+    expect(fallback.files).toBeUndefined()
+    expect(fallback.url).toBe('https://www.theporadas.com/gallery')
+  })
+
+  it('treats an aborted image fetch as cancelled instead of starting a link share', async () => {
+    const share = vi.fn().mockResolvedValue(undefined)
+    stubNavigator(share)
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new DOMException('aborted', 'AbortError')))
+    const controller = new AbortController()
+
+    await expect(
+      sharePhoto({ url: '/a.webp', filename: 'a.webp', signal: controller.signal })
+    ).resolves.toBe('cancelled')
+    expect(share).not.toHaveBeenCalled()
+  })
 })

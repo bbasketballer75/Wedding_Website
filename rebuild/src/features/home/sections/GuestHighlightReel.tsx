@@ -16,10 +16,10 @@ export interface GuestHighlightReelProps {
 
 /**
  * Frozen `src/components/sections/GuestHighlightReel.tsx`, made presentational:
- * the frozen Supabase fetch lives behind `useHomeContent` (TODO Wave 3) and is
- * passed in as `photos`/`quotes`/`loading`. Empty/loading data hides the whole
- * section exactly like the frozen component did. Markup, classes, carousel and
- * quote-rotation behavior are otherwise verbatim.
+ * the frozen Supabase fetch lives behind `useHomeContent` and is passed in as
+ * `photos`/`quotes`/`loading`. Empty/loading data hides the whole section exactly
+ * like the frozen component did. Markup, classes, carousel and quote-rotation
+ * behavior are otherwise verbatim.
  */
 export function GuestHighlightReel({ photos, quotes, loading }: GuestHighlightReelProps) {
   const [quoteIndex, setQuoteIndex] = useState(0)

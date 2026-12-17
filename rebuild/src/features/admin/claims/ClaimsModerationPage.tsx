@@ -5,9 +5,10 @@
  * Frozen parity: Pending/Approved/Rejected tabs with the pending-count badge,
  * claim cards (status strip, thumbnail + external link, claim type badge, guest
  * name/email, face-tagging line, rejection reason), approve action and the
- * reject-with-reason modal. Approve marks the claim approved (the real data layer
- * also verifies the identity and syncs face names — see `data.ts` wiring TODO);
- * reject requires a non-empty reason and is recorded via `claim_rejected`.
+ * reject-with-reason modal. The injected `AdminApi` adapter
+ * (`app/routes/admin-api.ts`) performs the real claim transition; this page owns
+ * the approve/reject interaction. Reject requires a non-empty reason and is
+ * recorded via `claim_rejected`.
  *
  * DELTAS (W7-1 report): inline result message instead of the toast provider, and
  * the rejection reason is validated in the modal (the frozen form relied on the

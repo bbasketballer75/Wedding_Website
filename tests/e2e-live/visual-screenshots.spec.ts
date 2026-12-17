@@ -21,6 +21,26 @@ async function stabilise(page: Parameters<typeof gotoPage>[0], extraMs = 0) {
   await pauseAllVideos(page)
   if (extraMs > 0) await page.waitForTimeout(extraMs)
 
+  // A slow CDN must not get frozen mid-load into the baseline: on 2026-12-17 a
+  // Linux capture caught the gallery before its cover and tiles had arrived.
+  // Wait for every image in the current viewport to settle (broken images are
+  // `complete` too, so this never waits forever on a genuinely missing file).
+  await page
+    .waitForFunction(
+      () => {
+        const visible = [...document.querySelectorAll<HTMLImageElement>('img')].filter(img => {
+          const rect = img.getBoundingClientRect()
+          return (
+            rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < window.innerHeight
+          )
+        })
+        return visible.every(img => img.complete)
+      },
+      undefined,
+      { timeout: 20_000 }
+    )
+    .catch(() => undefined)
+
   // Disable all CSS animations and transitions for deterministic screenshots
   await page.addStyleTag({
     content: `

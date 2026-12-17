@@ -51,9 +51,11 @@ const getInitials = (name: string) => {
  * `display: contents`, so the wrapper's rounded-full/overflow-hidden styling is
  * unchanged, and URLs the pipeline does not own still render a plain `<img>`.
  *
- * `key={retryToken}` matters: with a `srcset` present the browser ignores the
- * `src` attribute, so appending `?retry=` alone would no longer force a
- * re-request. Remounting the picture preserves the frozen retry behaviour.
+ * The retry drops the responsive sources (`responsive={retryToken === 0}`):
+ * `getResponsiveImageSources` strips the query before resolving the manifest,
+ * so keeping the `srcset` would let the browser ignore the cache-busted `src`
+ * and re-request the same derivative. A plain `<img>` pins the retry to its
+ * `?retry=` URL; `key={retryToken}` remounts it so the request is reissued.
  */
 export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
   (
@@ -103,6 +105,7 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
         {resolvedSrc && !error ? (
           <ResponsivePicture
             key={retryToken}
+            responsive={retryToken === 0}
             src={resolvedSrc}
             alt={alt}
             sizes={sizes}

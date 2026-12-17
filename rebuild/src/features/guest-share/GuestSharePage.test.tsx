@@ -1,6 +1,7 @@
 import { act, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
+import type { PhotoEngagementView } from '@/features/gallery/data'
 import type { ClipboardAdapter } from './clipboard'
 import { GUEST_SHARE_COPY } from './constants'
 import { createStubGuestShareApi, STUB_VALID_TOKEN } from './data'
@@ -250,6 +251,69 @@ describe('GuestSharePage — album content', () => {
     await user.keyboard('{Escape}')
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
     await waitFor(() => expect(second).toHaveFocus())
+  })
+})
+
+describe('GuestSharePage — live engagement', () => {
+  it('likes and comments the displayed photo and follows in-lightbox navigation', async () => {
+    const user = userEvent.setup()
+    const toggleLike = vi.fn()
+    const submitComment = vi.fn().mockResolvedValue(true)
+    const usePhotoEngagement = vi.fn((photoId: string | null): PhotoEngagementView => ({
+      liked: photoId === 'photo-2',
+      likeCount: photoId === 'photo-2' ? 58 : 24,
+      comments:
+        photoId === 'photo-2'
+          ? [
+              {
+                id: 'comment-1',
+                author: 'Prior Guest',
+                content: 'So happy for you',
+                timestamp: 'May 10',
+              },
+            ]
+          : [],
+      isLoading: false,
+      isSubmittingComment: false,
+      toggleLike,
+      submitComment,
+    }))
+
+    await renderReadyPage({ usePhotoEngagement })
+
+    const photos = screen.getAllByTestId('guest-share-photo')
+    await user.click(photos[0] as HTMLElement)
+    await screen.findByRole('dialog')
+    expect(usePhotoEngagement).toHaveBeenLastCalledWith('photo-1')
+
+    await user.click(screen.getByRole('button', { name: 'Like photo' }))
+    expect(toggleLike).toHaveBeenCalledWith('photo-1')
+
+    await user.click(screen.getByRole('button', { name: 'Next photo' }))
+    await waitFor(() => expect(usePhotoEngagement).toHaveBeenLastCalledWith('photo-2'))
+    expect(screen.getByText('2 / 6')).toBeInTheDocument()
+
+    const unlike = await screen.findByRole('button', { name: 'Unlike photo' })
+    expect(unlike).toHaveTextContent('58')
+    await user.click(unlike)
+    expect(toggleLike).toHaveBeenLastCalledWith('photo-2')
+    expect(toggleLike).toHaveBeenCalledTimes(2)
+
+    await user.click(screen.getByRole('button', { name: 'Comments (1)' }))
+    expect(screen.getByText('Prior Guest')).toBeInTheDocument()
+    expect(screen.getByText('So happy for you')).toBeInTheDocument()
+
+    await user.type(screen.getByPlaceholderText('Your name'), '  Bob  ')
+    await user.type(screen.getByPlaceholderText('Add a comment...'), 'Congratulations!')
+    const form = screen.getByPlaceholderText('Add a comment...').closest('form') as HTMLFormElement
+    await user.click(form.querySelector('button[type="submit"]') as HTMLButtonElement)
+
+    await waitFor(() =>
+      expect(submitComment).toHaveBeenCalledWith('photo-2', {
+        author: '  Bob  ',
+        content: 'Congratulations!',
+      })
+    )
   })
 })
 

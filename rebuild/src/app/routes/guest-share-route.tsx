@@ -7,7 +7,10 @@
  */
 import { GuestSharePage } from '@/features/guest-share'
 import { guestShareApi } from './guest-share-api'
+import { usePhotoEngagement } from './gallery-engagement'
 
 export function GuestShareRoute({ token }: { token: string | undefined }) {
-  return <GuestSharePage token={token} api={guestShareApi} />
+  return (
+    <GuestSharePage token={token} api={guestShareApi} usePhotoEngagement={usePhotoEngagement} />
+  )
 }

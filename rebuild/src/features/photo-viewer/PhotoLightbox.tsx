@@ -77,6 +77,7 @@ function PhotoLightboxSession({
   photos,
   initialIndex = 0,
   onClose,
+  onPhotoChange,
   engagement = {},
   verifiedNames = [],
   onDownload,
@@ -108,6 +109,7 @@ function PhotoLightboxSession({
   const doubleTapTimer = useRef<{ x: number; y: number; time: number } | null>(null)
 
   const currentPhoto = photos[currentIndex]
+  const currentPhotoId = currentPhoto?.id ?? null
   const hasMultiplePhotos = photos.length > 1
   const normalizedVerifiedNames = useMemo(() => {
     return verifiedNames.map(name => name.trim().toLowerCase())
@@ -133,6 +135,17 @@ function PhotoLightboxSession({
     () => (currentPhoto?.comments ?? []).filter(comment => !comment.is_hidden),
     [currentPhoto?.comments]
   )
+
+  // Tell the page which photo is actually on screen so engagement is loaded
+  // (and written) for the displayed photo, not just the one originally opened.
+  // Keep the callback in a ref so a parent re-render does not re-notify.
+  const onPhotoChangeRef = useRef(onPhotoChange)
+  useEffect(() => {
+    onPhotoChangeRef.current = onPhotoChange
+  }, [onPhotoChange])
+  useEffect(() => {
+    if (currentPhotoId !== null) onPhotoChangeRef.current?.(currentPhotoId)
+  }, [currentPhotoId])
 
   // Reset navigation state whenever a new open session starts.
   // The expensive one-time work lives in the session wrapper below: one fresh
@@ -238,6 +251,33 @@ function PhotoLightboxSession({
   }
 
   if (!currentPhoto) return null
+
+  const handleShare = (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.stopPropagation()
+    slideshow.stop()
+    // Update ?shared= before invoking the handler so a link fallback shares
+    // the photo that is actually on screen, not the previously shared one.
+    const url = new URL(window.location.href)
+    url.searchParams.set('shared', currentPhoto.id)
+    window.history.pushState(null, '', url.toString())
+
+    const result = onShare?.(currentPhoto.id)
+    if (result === true) return
+    if (
+      result !== undefined &&
+      result !== null &&
+      typeof (result as Promise<boolean | void>).then === 'function'
+    ) {
+      void Promise.resolve(result).then(
+        handled => {
+          if (handled !== true) setShareModalOpen(true)
+        },
+        () => setShareModalOpen(true)
+      )
+      return
+    }
+    setShareModalOpen(true)
+  }
 
   const handleDoubleTapZoom = (clientX: number, clientY: number) => {
     const now = Date.now()
@@ -525,16 +565,7 @@ function PhotoLightboxSession({
                 </button>
               )}
               <button
-                onClick={event => {
-                  event.stopPropagation()
-                  slideshow.stop()
-                  onShare?.(currentPhoto.id)
-                  // Update URL with ?shared= so copied link reflects the shared photo
-                  const url = new URL(window.location.href)
-                  url.searchParams.set('shared', currentPhoto.id)
-                  window.history.pushState(null, '', url.toString())
-                  setShareModalOpen(true)
-                }}
+                onClick={handleShare}
                 type='button'
                 aria-label='Share photo'
                 className='flex min-h-11 items-center gap-2 px-3 py-2 bg-white/10 text-white/80 rounded-full hover:bg-white/20 transition-colors'
@@ -561,6 +592,7 @@ function PhotoLightboxSession({
               <button
                 onClick={event => {
                   event.stopPropagation()
+                  slideshow.stop()
                   setPrintModalOpen(true)
                 }}
                 type='button'

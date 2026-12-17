@@ -6,10 +6,10 @@
  *   /admin       -> <AdminApp />
  *   /admin/$     -> <AdminApp />
  *
- * The Lead passes `runtime` (auth client + admin data API adapters over
- * `shared/data`, see `data.ts` TODOs) and `pages` (W7-2 page components for
- * album-organizer / media-review / featured-content / analytics / settings).
- * Omitting `runtime` uses the deterministic in-memory stub.
+ * The app layer passes `runtime` (auth client + admin data API adapters over
+ * `shared/data`, wired in `app/routes/admin-routes.tsx`) and `pages` (W7-2 page
+ * components for album-organizer / media-review / featured-content / analytics /
+ * settings). Omitting `runtime` uses the deterministic in-memory stub.
  */
 export { AdminApp, AdminGate, AdminLayout } from './AdminApp'
 export { AdminApiProvider } from './api'

@@ -8,8 +8,8 @@ export const FEATURED_NOTE_SLOT = 'home_featured_guestbook_note'
 
 /**
  * Frozen `src/components/sections/FeaturedNoteSection.tsx`, made presentational
- * (data behind `useHomeContent`, TODO Wave 3): rotating featured guestbook note
- * with decorative quote mark and ghost CTA. States and class strings verbatim.
+ * (data behind `useHomeContent`): rotating featured guestbook note with
+ * decorative quote mark and ghost CTA. States and class strings verbatim.
  */
 export function FeaturedNoteSection({ feature, loading, error }: EditorialSlotProps) {
   if (loading) {

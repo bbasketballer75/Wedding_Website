@@ -1,6 +1,8 @@
 /**
  * Native share with an attached image, degrading to a link-only share and then
  * to `unsupported` so the caller can fall back to its clipboard flow.
+ * Dismissing either share sheet is reported as `cancelled` and never opens a
+ * second sheet.
  *
  * On a phone, sharing a real photo file is far better than pasting a URL: the
  * guest's messaging app receives the picture itself.
@@ -21,6 +23,15 @@ export interface SharePhotoOptions {
 interface ShareCapableNavigator {
   share?: (data: ShareData) => Promise<void>
   canShare?: (data?: ShareData) => boolean
+}
+
+/** Web Share rejects with `AbortError` when the visitor dismisses the sheet. */
+function isAbortError(error: unknown): boolean {
+  return (
+    typeof error === 'object' &&
+    error !== null &&
+    (error as { name?: unknown }).name === 'AbortError'
+  )
 }
 
 /** True when this browser can share at all. */
@@ -46,7 +57,9 @@ export function shouldPreferNativeShare(): boolean {
 
 /**
  * Share a photo. Prefers a real file attachment, then a link, and reports
- * `unsupported` when the browser has no Web Share API at all.
+ * `unsupported` when the browser has no Web Share API at all. A dismissed
+ * share sheet (or an aborted image fetch) stops the fallback chain and returns
+ * `cancelled`.
  */
 export async function sharePhoto(options: SharePhotoOptions): Promise<ShareOutcome> {
   const nav = (typeof navigator === 'undefined' ? {} : navigator) as ShareCapableNavigator
@@ -68,8 +81,12 @@ export async function sharePhoto(options: SharePhotoOptions): Promise<ShareOutco
         return 'file'
       }
     }
-  } catch {
-    // Fall through to the link share below.
+  } catch (error) {
+    // Dismissing the file-share sheet is a cancellation, not an attachment
+    // failure: never reopen the sheet as a link-only share. An aborted fetch
+    // (options.signal) is a cancellation too.
+    if (isAbortError(error)) return 'cancelled'
+    // Any other failure falls through to the link share below.
   }
 
   // 2. Link-only share.
@@ -80,8 +97,6 @@ export async function sharePhoto(options: SharePhotoOptions): Promise<ShareOutco
     return 'link'
   } catch (error) {
     // A user dismissing the share sheet is not a failure.
-    return error instanceof DOMException && error.name === 'AbortError'
-      ? 'cancelled'
-      : 'unsupported'
+    return isAbortError(error) ? 'cancelled' : 'unsupported'
   }
 }

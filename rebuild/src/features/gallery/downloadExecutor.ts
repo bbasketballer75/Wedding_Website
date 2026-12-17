@@ -22,6 +22,14 @@ import type { BatchDownloadPlan, QueuedPhoto } from './data'
 /** Frozen server-pack response name. */
 export const BATCH_ARCHIVE_NAME = 'theporadas-photos.zip'
 
+/**
+ * Counts set by `netlify/functions/download-pack.ts` on a 200 ZIP. The function
+ * deploys separately, so the names are duplicated rather than imported; keep
+ * both sides in sync.
+ */
+const DELIVERED_COUNT_HEADER = 'X-Photos-Delivered'
+const FAILED_COUNT_HEADER = 'X-Photos-Failed'
+
 /** Bytes are fetched a few at a time so a 20-photo pack does not stall the UI. */
 const FETCH_CONCURRENCY = 4
 
@@ -45,6 +53,39 @@ export function archiveEntryName(photo: QueuedPhoto, index: number): string {
   const extension = extensionFromUrl(photo.downloadUrl ?? photo.url)
   const caption = photo.caption ? sanitizeFileName(photo.caption) : ''
   return caption ? `${position}-${caption}.${extension}` : `photo-${position}.${extension}`
+}
+
+function readCountHeader(response: Response, name: string): number | null {
+  const raw = response.headers?.get(name)
+  if (raw == null) return null
+  const value = raw.trim()
+  if (!/^\d+$/.test(value)) return null
+  const count = Number(value)
+  return Number.isSafeInteger(count) ? count : null
+}
+
+/**
+ * Resolve how many requested photos the server actually delivered. Older
+ * deployments send no count headers: keep the pre-header assumption that every
+ * requested photo shipped. If only one count arrives, derive the other.
+ */
+function serverPackResult(response: Response, requested: number): BatchDownloadResult {
+  const deliveredHeader = readCountHeader(response, DELIVERED_COUNT_HEADER)
+  const failedHeader = readCountHeader(response, FAILED_COUNT_HEADER)
+  if (deliveredHeader === null && failedHeader === null) {
+    return { delivered: requested, failed: 0 }
+  }
+  const delivered = deliveredHeader ?? Math.max(0, requested - (failedHeader ?? 0))
+  const failed = failedHeader ?? Math.max(0, requested - delivered)
+  return { delivered, failed }
+}
+
+function completionMessage(result: BatchDownloadResult): string {
+  const noun = result.delivered === 1 ? 'photo' : 'photos'
+  if (result.failed > 0) {
+    return `Downloaded ${result.delivered} ${noun}; ${result.failed} could not be fetched.`
+  }
+  return `Downloaded ${result.delivered} ${noun}.`
 }
 
 async function runClientZip(options: BatchDownloadOptions): Promise<BatchDownloadResult> {
@@ -80,8 +121,9 @@ async function runClientZip(options: BatchDownloadOptions): Promise<BatchDownloa
   const archive = createZipArchive(results.map(result => result.value))
   triggerBytesDownload(archive, BATCH_ARCHIVE_NAME)
 
-  onProgress?.(100, `Downloaded ${results.length} photo${results.length === 1 ? '' : 's'}.`)
-  return { delivered: results.length, failed: failures.length }
+  const result: BatchDownloadResult = { delivered: results.length, failed: failures.length }
+  onProgress?.(100, completionMessage(result))
+  return result
 }
 
 async function runServerPack(options: BatchDownloadOptions): Promise<BatchDownloadResult> {
@@ -99,11 +141,12 @@ async function runServerPack(options: BatchDownloadOptions): Promise<BatchDownlo
 
     if (!response.ok) throw new Error(`status ${response.status}`)
 
+    const result = serverPackResult(response, photos.length)
     onProgress?.(85, 'Saving your ZIP file...')
     const bytes = new Uint8Array(await response.arrayBuffer())
     triggerBytesDownload(bytes, BATCH_ARCHIVE_NAME)
-    onProgress?.(100, `Downloaded ${photos.length} photos.`)
-    return { delivered: photos.length, failed: 0 }
+    onProgress?.(100, completionMessage(result))
+    return result
   } catch {
     // The server function only exists once it is deployed. Until then this
     // endpoint 404s, and a guest selecting 21-50 photos would be stranded by

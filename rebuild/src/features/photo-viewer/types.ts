@@ -97,14 +97,24 @@ export interface PhotoLightboxProps {
   initialIndex?: number
   /** Called when the viewer should close (Esc, backdrop, close button). */
   onClose: () => void
+  /**
+   * Called with the currently displayed photo id on mount and whenever the
+   * viewer navigates (arrows, keys, swipe, slideshow). The page uses this to
+   * load engagement for the photo that is actually on screen.
+   */
+  onPhotoChange?: (photoId: string) => void
   /** Like/comment side-effects injected by the gallery page. */
   engagement?: PhotoViewerEngagement
   /** Verified identity display names (lowercased by the caller or normalized here). */
   verifiedNames?: string[]
   /** Called when the user requests a download. */
   onDownload?: (photoId: string) => void
-  /** Called when the user opens the share flow. */
-  onShare?: (photoId: string) => void
+  /**
+   * Called when the user opens the share flow. Return (or resolve to) `true`
+   * when a native share sheet handled the share, so the in-page dialog is not
+   * opened on top of it. Returning `false` / `undefined` opens the dialog.
+   */
+  onShare?: (photoId: string) => boolean | void | Promise<boolean | void>
   /** Download in flight (shows the frozen spinner and disables the button). */
   isDownloading?: boolean
   /** When set, only this face is highlighted and its hotspot is always shown. */

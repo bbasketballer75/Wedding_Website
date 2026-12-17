@@ -427,4 +427,50 @@ describe('PhotoLightbox', () => {
       'bg-charcoal-900'
     )
   })
+
+  it('reports the displayed photo on open and after in-lightbox navigation', async () => {
+    const user = userEvent.setup()
+    const onPhotoChange = vi.fn()
+    render(<Harness onPhotoChange={onPhotoChange} />)
+
+    await waitFor(() => expect(onPhotoChange).toHaveBeenLastCalledWith('photo-1'))
+    await user.click(screen.getByRole('button', { name: 'Next photo' }))
+    await waitFor(() => expect(onPhotoChange).toHaveBeenLastCalledWith('photo-2'))
+  })
+
+  it('does not open the in-page share dialog when onShare reports a native share', async () => {
+    const user = userEvent.setup()
+    const onShare = vi.fn().mockResolvedValue(true)
+    render(<Harness onShare={onShare} />)
+
+    await user.click(screen.getByRole('button', { name: 'Share photo' }))
+    await waitFor(() => expect(onShare).toHaveBeenCalledWith('photo-1'))
+    expect(screen.queryByRole('dialog', { name: /Share/ })).not.toBeInTheDocument()
+  })
+
+  it('opens the share dialog when the native share handler reports it was unavailable', async () => {
+    const user = userEvent.setup()
+    render(<Harness onShare={vi.fn().mockResolvedValue(false)} />)
+
+    await user.click(screen.getByRole('button', { name: 'Share photo' }))
+    expect(await screen.findByRole('dialog', { name: /Share/ })).toBeInTheDocument()
+  })
+
+  it('stops slideshow playback when Order Prints opens', async () => {
+    const user = userEvent.setup()
+    render(<Harness />)
+
+    await user.click(screen.getByRole('button', { name: 'Play slideshow' }))
+    expect(screen.getByRole('button', { name: 'Pause slideshow' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    )
+
+    await user.click(screen.getByRole('button', { name: 'Order physical prints' }))
+    expect(screen.getByRole('dialog', { name: /Order Prints/ })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Play slideshow' })).toHaveAttribute(
+      'aria-pressed',
+      'false'
+    )
+  })
 })

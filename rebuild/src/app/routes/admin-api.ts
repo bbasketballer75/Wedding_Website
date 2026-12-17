@@ -34,7 +34,8 @@
  *      `fetchGuestbookMessages` returns the public shape without email.
  *   2. upload/claim mutations return `void` in shared/data; `AdminApi` returns
  *      the updated row. The adapter re-reads the row(s) after the transition.
- * Both are implemented locally below with a TODO to move into shared/data.
+ * Both are implemented locally below; moving them into shared/data remains a
+ * follow-up, not a blocker for the wired adapter.
  *
  * Wiring (Lead, in `app/routes/admin-routes.tsx`): replace
  *   `const api = useMemo(() => createInMemoryAdminApi(), [])`

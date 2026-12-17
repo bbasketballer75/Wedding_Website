@@ -9,6 +9,10 @@
  *
  * Engagement is loaded per open photo rather than for the whole gallery: the
  * archive holds ~1,300 photos, so hydrating all of them would be wasteful.
+ *
+ * The view (`liked`, `likeCount`, `comments`) belongs to the photo id passed to
+ * the hook; the mutators take the photo id supplied by the viewer, so navigating
+ * inside the lightbox can never write to the previously opened photo.
  */
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useCallback, useMemo } from 'react'
@@ -23,20 +27,44 @@ import type { PhotoEngagementView } from '@/features/gallery/data'
 
 const SESSION_KEY = 'gallery-engagement-session'
 
+/** Fallback when localStorage is blocked (private mode / embedded webview). */
+let memorySessionId: string | null = null
+
 /** Stable per-browser session id; the like RPC keys off it. */
 function readSessionId(): string {
   if (typeof window === 'undefined') return 'server'
-  const existing = window.localStorage.getItem(SESSION_KEY)
-  if (existing) return existing
+  try {
+    const existing = window.localStorage.getItem(SESSION_KEY)
+    if (existing) return existing
+  } catch {
+    // Storage can be unavailable (private mode / blocked third-party storage).
+  }
+  if (memorySessionId) return memorySessionId
   const created =
-    typeof crypto !== 'undefined' && 'randomUUID' in crypto
+    typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
       ? crypto.randomUUID()
       : `session-${Date.now()}-${Array.from(globalThis.crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join('')}`
-  window.localStorage.setItem(SESSION_KEY, created)
+  memorySessionId = created
+  try {
+    window.localStorage.setItem(SESSION_KEY, created)
+  } catch {
+    // Keep the in-memory id; likes still work for this page session.
+  }
   return created
 }
 
 export type { PhotoEngagementView }
+
+interface EngagementSnapshot {
+  liked: boolean
+  likeCount: number
+  comments: ViewerComment[]
+}
+
+/** Query key for one viewer photo + this browser's engagement session. */
+function engagementKey(photoId: string | null, sessionId: string) {
+  return ['photo-engagement', photoId, sessionId] as const
+}
 
 function toViewerComment(row: {
   id: string
@@ -62,17 +90,16 @@ function toViewerComment(row: {
 }
 
 /**
- * Engagement for one photo. Pass `null` when the lightbox is closed.
+ * Engagement for the displayed photo. Pass `null` when the lightbox is closed.
  */
 export function usePhotoEngagement(photoId: string | null): PhotoEngagementView {
   const queryClient = useQueryClient()
   const sessionId = useMemo(() => readSessionId(), [])
-  const queryKey = ['photo-engagement', photoId, sessionId] as const
 
   const query = useQuery({
-    queryKey,
+    queryKey: engagementKey(photoId, sessionId),
     enabled: photoId !== null,
-    queryFn: async () => {
+    queryFn: async (): Promise<EngagementSnapshot> => {
       if (photoId === null) return { liked: false, likeCount: 0, comments: [] }
       const [statuses, commentRows] = await Promise.all([
         fetchPhotoLikeStatuses([photoId], sessionId),
@@ -88,40 +115,52 @@ export function usePhotoEngagement(photoId: string | null): PhotoEngagementView 
   })
 
   const likeMutation = useMutation({
-    mutationFn: async () => {
-      if (photoId === null) throw new Error('no photo')
-      return togglePhotoLike(photoId, sessionId)
-    },
-    onSuccess: result => {
-      queryClient.setQueryData(queryKey, (previous: unknown) => {
-        const base = (previous ?? {}) as { comments?: ViewerComment[] }
-        return {
+    mutationFn: (targetPhotoId: string) => togglePhotoLike(targetPhotoId, sessionId),
+    onSuccess: (result, targetPhotoId) => {
+      queryClient.setQueryData<EngagementSnapshot>(
+        engagementKey(targetPhotoId, sessionId),
+        previous => ({
           liked: result.liked,
           likeCount: result.likesCount,
-          comments: base.comments ?? [],
-        }
-      })
+          comments: previous?.comments ?? [],
+        })
+      )
     },
   })
 
   const commentMutation = useMutation({
-    mutationFn: async (content: string) => {
-      if (photoId === null) throw new Error('no photo')
-      return addPhotoComment({ photoKey: photoId, content, sessionId })
-    },
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey })
+    mutationFn: (input: { photoId: string; author: string; content: string }) =>
+      addPhotoComment({
+        photoKey: input.photoId,
+        author: input.author,
+        content: input.content,
+        sessionId,
+      }),
+    onSuccess: (_created, input) => {
+      void queryClient.invalidateQueries({ queryKey: engagementKey(input.photoId, sessionId) })
     },
   })
 
-  const toggleLike = useCallback(() => {
-    likeMutation.mutate()
-  }, [likeMutation])
+  const toggleLike = useCallback(
+    (targetPhotoId: string) => {
+      likeMutation.mutate(targetPhotoId)
+    },
+    [likeMutation]
+  )
 
   const submitComment = useCallback(
-    async (content: string): Promise<boolean> => {
+    async (
+      targetPhotoId: string,
+      payload: { author: string; content: string }
+    ): Promise<boolean> => {
+      const content = payload.content.trim()
+      if (!content) return false
       try {
-        await commentMutation.mutateAsync(content)
+        await commentMutation.mutateAsync({
+          photoId: targetPhotoId,
+          author: payload.author.trim() || 'Guest',
+          content,
+        })
         return true
       } catch {
         return false

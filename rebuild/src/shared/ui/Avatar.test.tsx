@@ -130,20 +130,26 @@ describe('Avatar', () => {
       )
     })
 
-    it('still retries a failed portrait and then falls back to initials', () => {
+    it('retries a failed portrait as a plain image and then falls back to initials', () => {
       vi.spyOn(Date, 'now').mockReturnValue(99)
       render(
         <Avatar src='/images/parents/christine.webp' alt='Christine' fallback='Christine Porada' />
       )
 
-      fireEvent.error(screen.getByRole('img'))
-      expect(screen.getByRole('img')).toHaveAttribute(
-        'src',
-        '/images/parents/christine.webp?retry=99'
-      )
+      const initial = screen.getByRole('img', { name: 'Christine' })
+      expect(document.querySelector('picture')).not.toBeNull()
+      expect(document.querySelectorAll('[srcset]').length).toBeGreaterThan(0)
 
-      fireEvent.error(screen.getByRole('img'))
+      fireEvent.error(initial)
+      const retried = screen.getByRole('img', { name: 'Christine' })
+      expect(retried).toHaveAttribute('src', '/images/parents/christine.webp?retry=99')
+      expect(retried).not.toHaveAttribute('srcset')
+      expect(document.querySelector('picture')).toBeNull()
+      expect(document.querySelectorAll('[srcset]')).toHaveLength(0)
+
+      fireEvent.error(retried)
       expect(screen.getByText('CP')).toBeInTheDocument()
+      expect(screen.queryByRole('img')).not.toBeInTheDocument()
     })
 
     it('honours a custom sizes value', () => {

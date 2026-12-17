@@ -10,12 +10,10 @@
  * The pure helpers (alias mapping, merge/dedupe, search matcher, URL parsing,
  * download strategy) are data-shape independent and serve both paths.
  *
- * NOT wired: `useGalleryEngagement`. It is still a no-op, and `GalleryPage`
- * passes it to both the grid and the lightbox, so likes and comments do nothing
- * on the live gallery. The database has `toggle_photo_like` and
- * `photo_comments`; wiring it needs a data layer plus an owner decision on
- * whether guest engagement writes are still permitted after the D-02 RLS
- * hardening.
+ * Engagement: the live like/comment hook is injected from
+ * `app/routes/gallery-engagement.ts` through `usePhotoEngagement`. This module
+ * only owns the injectable view contract (`PhotoEngagementView`) and its inert
+ * default, `EMPTY_PHOTO_ENGAGEMENT`.
  */
 import { useCallback, useMemo, useState } from 'react'
 import type { ViewerComment } from '@/features/photo-viewer'
@@ -77,11 +75,9 @@ export interface QueuedPhoto {
 export type DownloadBatchStrategy = 'client-zip' | 'server-pack' | 'none'
 
 /**
- * Live engagement for one photo, injected by the app layer.
- *
- * `useGalleryEngagement()` below is a no-op fallback: it exists so the page
- * renders in isolation, and the app layer injects the real hook instead. See
- * `app/routes/gallery-engagement.ts`.
+ * Live engagement for the photo currently shown in the lightbox, injected by
+ * the app layer. The mutators take the photo id supplied by the viewer so a
+ * navigation inside the lightbox can never write to a previously opened photo.
  */
 export interface PhotoEngagementView {
   liked: boolean
@@ -89,8 +85,8 @@ export interface PhotoEngagementView {
   comments: ViewerComment[]
   isLoading: boolean
   isSubmittingComment: boolean
-  toggleLike: () => void
-  submitComment: (content: string) => Promise<boolean>
+  toggleLike: (photoId: string) => void
+  submitComment: (photoId: string, payload: { author: string; content: string }) => Promise<boolean>
 }
 
 export const EMPTY_PHOTO_ENGAGEMENT: PhotoEngagementView = {
@@ -411,25 +407,6 @@ export function useGalleryPhotos(injectedSource?: GalleryPhotosSource) {
 
 export function useCuratedPhotos(): GalleryPhoto[] {
   return CURATED_PHOTOS
-}
-
-export interface GalleryEngagementActions {
-  toggleLike: (photoId: string) => Promise<void>
-  submitComment: (photoId: string, content: string) => Promise<void>
-}
-
-/**
- * NOT wired: still a no-op, so gallery likes and comments do nothing in
- * production. See the module header for what wiring it requires.
- */
-export function useGalleryEngagement(): GalleryEngagementActions {
-  const toggleLike = useCallback(async () => {
-    await Promise.resolve()
-  }, [])
-  const submitComment = useCallback(async () => {
-    await Promise.resolve()
-  }, [])
-  return { toggleLike, submitComment }
 }
 
 function toQueueEntry(photo: GalleryPhoto): QueuedPhoto {

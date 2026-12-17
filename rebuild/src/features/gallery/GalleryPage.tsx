@@ -133,10 +133,20 @@ export function GalleryPage({
 
   const [isQueuePanelOpen, setQueuePanelOpen] = useState(false)
   const [lightboxPhotoId, setLightboxPhotoId] = useState<string | null>(null)
-  // Live engagement for the open photo; `null` while the lightbox is closed.
-  const photoEngagement = usePhotoEngagement(lightboxPhotoId)
-  const openLightbox = useCallback((photoId: string) => setLightboxPhotoId(photoId), [])
-  const closeLightbox = useCallback(() => setLightboxPhotoId(null), [])
+  // The photo the viewer is currently showing. It starts as the opened photo and
+  // follows in-lightbox navigation via `onPhotoChange`, unlike `lightboxPhotoId`
+  // (the initial open request, which keeps the session/initialIndex stable).
+  const [engagementPhotoId, setEngagementPhotoId] = useState<string | null>(null)
+  // Live engagement for the displayed photo; `null` while the lightbox is closed.
+  const photoEngagement = usePhotoEngagement(engagementPhotoId)
+  const openLightbox = useCallback((photoId: string) => {
+    setLightboxPhotoId(photoId)
+    setEngagementPhotoId(photoId)
+  }, [])
+  const closeLightbox = useCallback(() => {
+    setLightboxPhotoId(null)
+    setEngagementPhotoId(null)
+  }, [])
 
   // The frozen gallery preloads the whole (already fetched) first page below the
   // lg breakpoint: its scroll container is taller than the viewport there, so the
@@ -219,9 +229,9 @@ export function GalleryPage({
 
   // Live like/comment state for the photo the lightbox is showing.
   const viewerPhotosWithEngagement = useMemo(() => {
-    if (lightboxPhotoId === null) return viewerPhotos
+    if (engagementPhotoId === null) return viewerPhotos
     return viewerPhotos.map(photo =>
-      photo.id === lightboxPhotoId
+      photo.id === engagementPhotoId
         ? {
             ...photo,
             liked: photoEngagement.liked,
@@ -231,7 +241,7 @@ export function GalleryPage({
           }
         : photo
     )
-  }, [viewerPhotos, lightboxPhotoId, photoEngagement])
+  }, [viewerPhotos, engagementPhotoId, photoEngagement])
 
   const lightboxIndex = useMemo(
     () =>
@@ -243,10 +253,8 @@ export function GalleryPage({
 
   const lightboxEngagement = useMemo<PhotoViewerEngagement>(
     () => ({
-      onToggleLike: () => {
-        photoEngagement.toggleLike()
-      },
-      onSubmitComment: async (_photoId, payload) => photoEngagement.submitComment(payload.content),
+      onToggleLike: photoEngagement.toggleLike,
+      onSubmitComment: photoEngagement.submitComment,
       isSubmittingComment: photoEngagement.isSubmittingComment,
     }),
     [photoEngagement]
@@ -255,18 +263,25 @@ export function GalleryPage({
   // On touch devices the lightbox Share button hands the real image to the OS
   // share sheet; on desktop the existing share modal stays the only surface.
   const handleSharePhoto = useCallback(
-    (photoId: string) => {
-      if (!shouldPreferNativeShare()) return
+    async (photoId: string): Promise<boolean> => {
+      if (!shouldPreferNativeShare()) return false
       const photo = photos.find(candidate => candidate.id === photoId)
-      if (!photo) return
+      if (!photo) return false
       const url = photo.downloadUrl ?? photo.url
-      void sharePhoto({
+      // The viewer pushes ?shared= before calling us; build the URL from this
+      // photo id as well so a link fallback can never point at a stale photo.
+      const pageUrl = new URL(window.location.href)
+      pageUrl.searchParams.set('shared', photoId)
+      const outcome = await sharePhoto({
         url,
         filename: `${sanitizeFileName(photo.caption, 'theporadas-photo')}.${extensionFromUrl(url)}`,
         title: 'Austin & Jordyn',
         text: "Check out this photo from Austin & Jordyn's wedding.",
-        ...(typeof window === 'undefined' ? {} : { pageUrl: window.location.href }),
+        pageUrl: pageUrl.toString(),
       })
+      // A native share sheet handled it (including the visitor dismissing it);
+      // only fall back to the in-page dialog when native sharing is unavailable.
+      return outcome !== 'unsupported'
     },
     [photos]
   )
@@ -383,6 +398,7 @@ export function GalleryPage({
         isOpen={lightboxIndex >= 0}
         initialIndex={lightboxIndex < 0 ? 0 : lightboxIndex}
         onClose={closeLightbox}
+        onPhotoChange={setEngagementPhotoId}
         engagement={lightboxEngagement}
         onDownload={photoId => void downloads.handleDownload(photoId)}
         onShare={handleSharePhoto}
