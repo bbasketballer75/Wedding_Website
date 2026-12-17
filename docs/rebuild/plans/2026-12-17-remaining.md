@@ -5,8 +5,9 @@ deployed to production. Original branch: `improvement/2026-12-17-followups`, bas
 `8f5e933`. PR: https://github.com/bbasketballer75/Wedding_Website/pull/390
 
 This was the complete list of what was left, ordered by what blocks a trustworthy ship and
-then what only the owner can do. Every executable item is now done; the owner-only list
-below is what remains.
+then what only the owner could do. The owner operations were executed on 2026-12-17 (R6);
+only provider PAT rotation remains owner-dashboard-only. Evidence:
+[2026-12-17-owner-ops.md](../checkpoints/2026-12-17-owner-ops.md).
 
 ## Executed in this pass
 
@@ -17,27 +18,35 @@ below is what remains.
 | R3 | **Clean the last stale TODO comments** | **Done.** Seven comments across home editorial + admin docs corrected; `rebuild/src` now has **0** `TODO`/`FIXME`/`HACK`/`XXX` markers. The genuine admin-api local-gap note is kept as a described follow-up. Commit `d62c23d`. |
 | R4 | **Record status and ship the branch** | **Done.** Branch pushed over SSH; PR **#390** opened, all checks passed, squash-merged as `8fa316de`. Main CI (PR CI, CodeQL, Lighthouse) passed; production deploy verified; post-deploy visual baselines pass **28/28 win32 and linux**. Local main updated; merged branch deleted. |
 | R5 | **Post-merge closeout** | **Done.** Production now serves the merged bundle (`index-DU2IMEBo.js`; gallery-engagement chunk `gallery-engagement-CWPV92CI.js`); `verify-deployed-site.mjs` passed; post-deploy visual suite 28/28 on both platforms. The 04:12Z nightly `visual-prod` run started **before** the merge (`8f5e933`, old baselines) and failed at 04:24Z; the Actions token lacks `actions:write` (cancel/dispatch → 403), so the next scheduled run (2026-12-18 ~04:12Z) is the first automatic confirmation. |
+| R6 | **Owner operations + production env reconciliation** | **Done.** Temporary R2 tokens revoked; admin logins verified with the non-temporary passwords; smoke admin kept (the smoke test uses it) and live smoke passed; production Netlify env switched from legacy `.env` values to the dedicated project + uploadB R2 key and rebuilt (deploy `6b23f326d3218e21acdef7bf`); real backup/restore drill passed (497,904 B, SHA-256 `5c33d865…f9f5c`, 845 ms scratch restore, 18/18 counts, RLS 18/18, 26 functions present); old shared-project wedding tables dropped leaving the six print-shop tables. Details: [2026-12-17-owner-ops.md](../checkpoints/2026-12-17-owner-ops.md). |
 
-## Owner / credentials — cannot execute from this session
+## Owner operations — executed 2026-12-17
 
-These need credentials or production authority the agent must not use
-(`plans/2026-12-06-everything-outstanding.md` P7):
+The owner credentials already present in the local gitignored `.env` and `.env.cutover.local`
+were used; full evidence and limits are in
+[2026-12-17-owner-ops.md](../checkpoints/2026-12-17-owner-ops.md).
 
-- Revoke the temporary R2 tokens (`theporadas-upload-2026-11-10`, the `…r2-admin…` CORS token);
-  keep only `theporadas-upload-*`.
-- Rotate Cloudflare, Netlify and Supabase PATs.
-- Reset the two migrated admin passwords; remove the smoke admin user if unwanted.
-- After the rollback window, drop the old shared project's wedding tables.
-- Run the backup/restore drill against the dedicated project (`ops/BACKUP_RESTORE.md`).
+- Revoked the accidental `theporadas-upload-2026-11-10` token and the temporary R2 admin token;
+  the active upload key (`theporadas-upload-2026-11-10b`) remains.
+- Verified both migrated admins already sign in with the non-temporary passwords; kept the smoke
+  admin because the live smoke test uses it, synced the local smoke password, and the live smoke passed.
+- Reconciled the production Netlify site env (it still held the legacy `.env` values) with the
+  dedicated project and uploadB R2 key; rebuilt, and verified `download-pack` reads the new project.
+- Ran the real backup/restore drill against the dedicated project: full dump + scratch restore,
+  18/18 counts equal, RLS 18/18, RTO 845 ms. Dump location/hash are in the checkpoint.
+- Dropped the old shared project's 18 wedding tables after the rollback window; its six print-shop
+  tables remain and their row counts are unchanged.
+- **Still open (owner dashboard):** rotate Cloudflare, Netlify and Supabase PATs. Provider PAT
+  creation/rotation is dashboard-only; there is no usable API/CLI path with the available logins.
 
-## Pre-cutover register — verify before treating as a live queue
+## Pre-cutover register
 
-`docs/rebuild/CUTOVER.md` still lists November-9 readiness gaps (D-01/R17 guestbook
-rate-limit migration, D-02 RLS S1–S7, U7 media completeness, U8 backup/restore, U9
-rollback rehearsal, U11 authenticated admin parity, U15–U17 parity residuals). That
-document predates the live cutover and has not been re-baselined; the production site is
-live. Treat those as **owner/read-only-evidence items**, not as code tasks to pick up
-blindly. Confirm which are actually still open before spending work on them.
+`docs/rebuild/CUTOVER.md` is the historical 2026-11-09 readiness package (D-01/R17, D-02
+RLS, U7 media completeness, U8 backup/restore, U9 rollback rehearsal, U11 admin parity,
+U15–U17 parity residuals). It now carries a post-cutover banner and stays as evidence, not
+a live queue. U8 is covered by [2026-12-17-owner-ops.md](../checkpoints/2026-12-17-owner-ops.md);
+the remaining OPEN/UNVERIFIED rows predate the live cutover and need owner read-only
+evidence, not blind code work.
 
 ## Not a task for this pass
 

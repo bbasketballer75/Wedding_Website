@@ -1,5 +1,11 @@
 # CUTOVER — Wave 9 readiness package
 
+> **Post-cutover update (2026-12-17):** this is the historical 2026-11-09 Wave 9 readiness
+> package, kept for evidence. The cutover was executed on 2026-11-10; current state is
+> recorded in [cutover/GO_NO_GO.md](cutover/GO_NO_GO.md) and
+> [checkpoints/2026-12-17-owner-ops.md](checkpoints/2026-12-17-owner-ops.md). The readiness
+> statuses, open decisions and authorisations below are not a live queue.
+
 **Status: ENGINEERING GATES GREEN WITH 6 ROUTED MOBILE PARITY RESIDUALS — NOT AUTHORISED.** The final
 full-matrix parity sweep is recorded (§2); desktop and every non-mobile row are green, six mobile-only
 rows are documented, routed follow-ups (not claimed green). The owner decisions and the non-delegable

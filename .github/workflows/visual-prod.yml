@@ -4,7 +4,8 @@ name: Visual regression (production)
 # at https://www.theporadas.com and uploads the Playwright report as an
 # artifact. Schedule: nightly at 04:00 UTC. Also runnable manually via
 # workflow_dispatch (the `update_snapshots` input regenerates the baseline
-# instead of comparing against it).
+# instead of comparing against it), and after main pushes that change the
+# visual suite/baselines or this workflow.
 #
 # This is OUTSIDE the PR CI gate. Visual diffs against live production
 # are too slow + flaky (real CDN images, real Supabase timing) to gate
@@ -16,6 +17,11 @@ name: Visual regression (production)
 # from tests/e2e-live/__screenshots__/ in a follow-up PR.
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/visual-prod.yml'
+      - 'tests/e2e-live/**'
   schedule:
     # 04:00 UTC nightly. After auto-deploys from earlier in the day
     # have settled.
