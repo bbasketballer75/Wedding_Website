@@ -148,7 +148,7 @@ describe('lighthouse-ci.yml', () => {
   it('audits the checked-in LHCI config on Linux with artifacts uploaded', () => {
     const step = stepBlock(workflow, 'treosh/lighthouse-ci-action')
     const text = step.join('\n')
-    expect(text).toMatch(/uses:\s*treosh\/lighthouse-ci-action@v12\s*$/m)
+    expect(text).toMatch(/uses:\s*treosh\/lighthouse-ci-action@v13\s*$/m)
     expect(text).toMatch(/configPath:\s*\.lighthouserc\.cjs/)
     expect(text).toMatch(/uploadArtifacts:\s*true/)
   })
