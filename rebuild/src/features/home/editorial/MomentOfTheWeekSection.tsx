@@ -15,9 +15,9 @@ export const MOMENT_OF_THE_WEEK_SLOT = 'home_moment_of_the_week'
 /**
  * Frozen `src/components/sections/MomentOfTheWeekSection.tsx`, made
  * presentational: the `site_editorial_features` fetch lives behind
- * `useHomeContent` (TODO Wave 3) and is passed in as `feature`/`loading`/
- * `error`. Loading skeleton, error banner and empty (null) rendering, plus all
- * class strings, are verbatim.
+ * `useHomeContent` and is passed in as `feature`/`loading`/`error`. Loading
+ * skeleton, error banner and empty (null) rendering, plus all class strings, are
+ * verbatim.
  */
 export function MomentOfTheWeekSection({ feature, loading, error }: EditorialSlotProps) {
   if (loading) {

@@ -8,8 +8,9 @@ export const STANDOUT_UPLOAD_SLOT = 'home_newest_standout_upload'
 
 /**
  * Frozen `src/components/sections/StandoutUploadSection.tsx`, made
- * presentational (data behind `useHomeContent`, TODO Wave 3). Skeleton / error /
- * empty states and every class string are verbatim.
+ * presentational. `HomePage` passes the `useHomeContent` slot state in as
+ * `feature`/`loading`/`error`; skeleton, error and empty states plus every
+ * class string are verbatim.
  */
 export function StandoutUploadSection({ feature, loading, error }: EditorialSlotProps) {
   if (loading) {
