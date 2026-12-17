@@ -72,6 +72,8 @@ export interface GuestShareLightboxSlotProps {
   isOpen: boolean
   initialIndex: number
   onClose: () => void
+  /** Reports the photo that is actually displayed (mount + in-viewer navigation). */
+  onPhotoChange?: (photoId: string) => void
   engagement?: PhotoViewerEngagement
   /** Verified identity display names (empty until the data layer exposes them). */
   verifiedNames?: string[]

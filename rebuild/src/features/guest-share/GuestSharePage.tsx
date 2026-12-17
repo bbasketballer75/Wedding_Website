@@ -21,7 +21,8 @@
  */
 import { useCallback, useMemo, useState } from 'react'
 import { usePageMeta } from '@/app/seo/usePageMeta'
-import type { PhotoViewerEngagement } from '@/features/photo-viewer'
+import type { PhotoEngagementView } from '@/features/gallery/data'
+import type { PhotoViewerEngagement, ViewerPhoto } from '@/features/photo-viewer'
 import { copyAlbumLink, createBrowserClipboardAdapter, type ClipboardAdapter } from './clipboard'
 import { COPY_FEEDBACK_MS, GUEST_SHARE_COPY } from './constants'
 import { useGuestShareAlbum } from './data'
@@ -46,11 +47,25 @@ export interface GuestSharePageProps {
   onNotify?: (message: string, kind: 'success' | 'warning') => void
   /** Scheduler seam for the 2 s "Copied Album Link" reset. */
   schedule?: (callback: () => void, delayMs: number) => unknown
-  /** Lightbox engagement seams (wired to `shared/data` photos later). */
-  onToggleLike?: (photoId: string) => void
-  onSubmitComment?: PhotoViewerEngagement['onSubmitComment']
-  isSubmittingComment?: boolean
+  /**
+   * Injected engagement hook for the photo the lightbox is showing. The app
+   * layer passes the live one; the default returns an inert view so the page
+   * stays renderable without a QueryClient. Called unconditionally, as a hook.
+   */
+  usePhotoEngagement?: (photoId: string | null) => PhotoEngagementView
 }
+
+const INERT_PHOTO_ENGAGEMENT: PhotoEngagementView = {
+  liked: false,
+  likeCount: 0,
+  comments: [],
+  isLoading: false,
+  isSubmittingComment: false,
+  toggleLike: () => undefined,
+  submitComment: () => Promise.resolve(false),
+}
+
+const inertPhotoEngagement = (): PhotoEngagementView => INERT_PHOTO_ENGAGEMENT
 
 export function GuestSharePage({
   token,
@@ -59,9 +74,7 @@ export function GuestSharePage({
   pageUrl,
   onNotify,
   schedule,
-  onToggleLike,
-  onSubmitComment,
-  isSubmittingComment,
+  usePhotoEngagement = inertPhotoEngagement,
 }: GuestSharePageProps) {
   const {
     status,
@@ -83,11 +96,40 @@ export function GuestSharePage({
     null
   )
   const [openPhoto, setOpenPhoto] = useState<{ albumKey: string; index: number } | null>(null)
+  const [engagementPhotoId, setEngagementPhotoId] = useState<string | null>(null)
 
   // Derive the open lightbox index from the album identity so a token/album
   // change closes the viewer without a setState-in-effect.
   const albumKey = `${token ?? ''}:${guestName}:${photoCount}`
   const activePhotoIndex = openPhoto?.albumKey === albumKey ? openPhoto.index : null
+  // Live engagement for the photo the viewer is displaying; null while closed.
+  const displayedEngagementPhotoId = activePhotoIndex === null ? null : engagementPhotoId
+  const photoEngagement = usePhotoEngagement(displayedEngagementPhotoId)
+
+  // Overlay live like/comment state onto the displayed viewer photo.
+  const viewerPhotosWithEngagement = useMemo<ViewerPhoto[]>(() => {
+    if (displayedEngagementPhotoId === null) return photos
+    return photos.map(photo =>
+      photo.id === displayedEngagementPhotoId
+        ? {
+            ...photo,
+            liked: photoEngagement.liked,
+            likes: photoEngagement.likeCount,
+            comments: photoEngagement.comments,
+            commentCount: photoEngagement.comments.length,
+          }
+        : photo
+    )
+  }, [displayedEngagementPhotoId, photoEngagement, photos])
+
+  const lightboxEngagement = useMemo<PhotoViewerEngagement>(
+    () => ({
+      onToggleLike: photoEngagement.toggleLike,
+      onSubmitComment: photoEngagement.submitComment,
+      isSubmittingComment: photoEngagement.isSubmittingComment,
+    }),
+    [photoEngagement]
+  )
 
   usePageMeta({
     title: guestName ? `${guestName}${GUEST_SHARE_COPY.metaTitleSuffix}` : 'Guest Album',
@@ -121,14 +163,20 @@ export function GuestSharePage({
     })
   }, [clipboardAdapter, onNotify, pageUrl, schedule])
 
-  const engagement = useMemo<PhotoViewerEngagement>(
-    () => ({
-      ...(onToggleLike ? { onToggleLike } : {}),
-      ...(onSubmitComment ? { onSubmitComment } : {}),
-      ...(isSubmittingComment === undefined ? {} : { isSubmittingComment }),
-    }),
-    [isSubmittingComment, onSubmitComment, onToggleLike]
+  const handlePhotoOpen = useCallback(
+    (index: number) => {
+      const photo = photos[index]
+      if (!photo) return
+      setOpenPhoto({ albumKey, index })
+      setEngagementPhotoId(photo.id)
+    },
+    [albumKey, photos]
   )
+
+  const handleLightboxClose = useCallback(() => {
+    setOpenPhoto(null)
+    setEngagementPhotoId(null)
+  }, [])
 
   const handleDownloadPhoto = useCallback(
     async (photoId: string) => {
@@ -205,10 +253,7 @@ export function GuestSharePage({
 
         <div className='relative'>
           {activeTab === 'photos' ? (
-            <GuestSharePhotosPanel
-              photos={photos}
-              onPhotoOpen={index => setOpenPhoto({ albumKey, index })}
-            />
+            <GuestSharePhotosPanel photos={photos} onPhotoOpen={handlePhotoOpen} />
           ) : (
             <GuestShareNotesPanel notes={notes} />
           )}
@@ -216,11 +261,12 @@ export function GuestSharePage({
       </div>
 
       <GuestShareLightboxSlot
-        photos={photos}
+        photos={viewerPhotosWithEngagement}
         isOpen={activePhotoIndex !== null}
         initialIndex={activePhotoIndex ?? 0}
-        onClose={() => setOpenPhoto(null)}
-        engagement={engagement}
+        onClose={handleLightboxClose}
+        onPhotoChange={setEngagementPhotoId}
+        engagement={lightboxEngagement}
         onDownload={photoId => void handleDownloadPhoto(photoId)}
         isDownloading={downloadingId !== null}
       />

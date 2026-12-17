@@ -20,6 +20,7 @@ export function GuestShareLightboxSlot({
   isOpen,
   initialIndex,
   onClose,
+  onPhotoChange,
   engagement,
   verifiedNames,
   onDownload,
@@ -32,6 +33,7 @@ export function GuestShareLightboxSlot({
         isOpen={isOpen}
         initialIndex={initialIndex}
         onClose={onClose}
+        {...(onPhotoChange ? { onPhotoChange } : {})}
         {...(engagement ? { engagement } : {})}
         {...(verifiedNames ? { verifiedNames } : {})}
         {...(onDownload ? { onDownload } : {})}
