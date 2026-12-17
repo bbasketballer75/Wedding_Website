@@ -1,5 +1,9 @@
 # Everything outstanding — plan
 
+> **2026-12-17 follow-up:** P6.1 is now done — the production baselines were recaptured on both
+> platforms and the visual suite passes 28/28 on each; see `2026-12-17-remaining.md`. The
+> remaining owner-only items are still listed below.
+
 Branch `improvement/2026-12-05`. Written 2026-12-06. Every item below was verified against the
 working tree, not recalled. Ordered by cost of leaving it alone.
 

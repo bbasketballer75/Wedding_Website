@@ -70,14 +70,14 @@ the visual-baseline state.
 No push, no deploy, no production writes. Nothing in this increment changes the rendered
 public layout (the share handoff and print-stop are interaction-only).
 
-## Carried forward — still open
+## Carried forward — closed by the same-day follow-up pass
 
-- **P6.1 visual baselines.** Not recaptured here. A local `visual-prod` run of
-  `tests/e2e-live/visual-screenshots.spec.ts` against `https://www.theporadas.com` on
-  2026-12-17 produced **12 failed / 16 passed** (`film` desktop+mobile, `gallery` engagement
-  and Bach tabs, `gallery` mobile, `people`). The committed baselines are the 2026-11-27
-  pre-font/contrast-fix captures. Recapture both `-linux` and `-win32` baselines after the next
-  deploy and review the diffs; do not blanket-accept.
+See `plans/2026-12-17-remaining.md` for the execution record.
+
+- **P6.1 visual baselines — DONE.** Recaptured the 12 changed snapshots on both `-win32` and
+  `-linux` against production; **28/28 pass on both** without `--update-snapshots`. A Linux
+  capture that froze mid-load was rejected and retaken; `stabilise()` now waits for
+  in-viewport images before the shot so this cannot become a baseline again.
+- **Route/shell a11y e2e — DONE.** 26 route scans + 9 shell/keyboard checks → **35/35**.
 - **Owner ops** from `plans/2026-12-06-everything-outstanding.md` P7 remain owner-only
   (credential rotation, old-project cleanup, backup/restore drill).
-- **Route a11y e2e** was not rerun in this increment; no markup or contrast surface changed.
