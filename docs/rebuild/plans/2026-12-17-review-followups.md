@@ -67,8 +67,10 @@ the visual-baseline state.
 | `generate-sitemap` + `prerender` + `check-deploy-assets` | exit 0 — 6 sitemap entries, 8 icons, 12 route files |
 | `node scripts/check-budgets.mjs` (strict) | **PASS** — initial 119.9/180 KiB, total 407.2/450 KiB, CSS 27.3/40 KiB |
 
-No push, no deploy, no production writes. Nothing in this increment changes the rendered
-public layout (the share handoff and print-stop are interaction-only).
+Shipped through PR #390: squash-merged as `8fa316de` on 2026-12-17, deployed to production,
+and post-deploy visual verification passed 28/28 on both platforms. Nothing in this
+increment changes the rendered public layout (the share handoff and print-stop are
+interaction-only).
 
 ## Carried forward — closed by the same-day follow-up pass
 
