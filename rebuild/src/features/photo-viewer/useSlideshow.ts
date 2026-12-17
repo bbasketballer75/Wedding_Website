@@ -1,8 +1,10 @@
 /**
  * Slideshow state for the photo lightbox.
  *
- * Deliberately not `setInterval`: a one-shot timer per advance keeps teardown
- * trivial and lets tests inject a scheduler instead of using fake timers.
+ * Deliberately not `setInterval`: each advance is a one-shot timer whose
+ * callback arms the next timer while playback continues. Teardown only has to
+ * cancel the single live timer, and tests inject a scheduler instead of using
+ * fake timers.
  *
  * Accessibility contract:
  * - Never auto-starts; the visitor presses play.
@@ -72,10 +74,29 @@ export function useSlideshow({
 
   useEffect(() => {
     if (!isPlaying) return
-    const handle = schedule(() => {
-      onAdvanceRef.current()
-    }, intervalMs)
+
+    // Re-arm after every tick. The token invalidates a callback once it has
+    // fired (or when the effect is torn down), so only the live timer can
+    // advance and schedule a successor.
+    let cancelled = false
+    let handle: unknown
+    let liveToken: { fired: boolean } | null = null
+
+    const arm = () => {
+      const token = { fired: false }
+      liveToken = token
+      handle = schedule(() => {
+        if (cancelled || token.fired || liveToken !== token) return
+        token.fired = true
+        onAdvanceRef.current()
+        if (!cancelled && liveToken === token) arm()
+      }, intervalMs)
+    }
+
+    arm()
     return () => {
+      cancelled = true
+      liveToken = null
       cancel(handle)
     }
   }, [isPlaying, intervalMs, schedule, cancel])

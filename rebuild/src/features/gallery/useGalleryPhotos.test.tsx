@@ -1,6 +1,6 @@
 import { renderHook } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { useGalleryEngagement, useGalleryPhotos } from './data'
+import { useGalleryPhotos } from './data'
 import { CURATED_PHOTOS, LIVE_PHOTOS } from './fixtures'
 
 describe('useGalleryPhotos (Wave-5 stub data boundary)', () => {
@@ -45,11 +45,5 @@ describe('useGalleryPhotos (Wave-5 stub data boundary)', () => {
       useGalleryPhotos({ curated: CURATED_PHOTOS, live: [duplicate] })
     )
     expect(result.current.photos).toHaveLength(35)
-  })
-
-  it('provides stable no-op engagement actions for Wave 5', async () => {
-    const { result } = renderHook(() => useGalleryEngagement())
-    await expect(result.current.toggleLike('curated-1')).resolves.toBeUndefined()
-    await expect(result.current.submitComment('curated-1', 'Lovely')).resolves.toBeUndefined()
   })
 })

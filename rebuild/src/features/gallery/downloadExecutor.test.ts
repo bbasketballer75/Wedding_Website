@@ -22,8 +22,13 @@ function makePhoto(index: number, overrides: Partial<QueuedPhoto> = {}): QueuedP
   }
 }
 
-function okResponse(body: string) {
-  return { ok: true, status: 200, arrayBuffer: () => Promise.resolve(encoder.encode(body).buffer) }
+function okResponse(body: string, headers?: Record<string, string>) {
+  return {
+    ok: true,
+    status: 200,
+    ...(headers ? { headers: new Headers(headers) } : {}),
+    arrayBuffer: () => Promise.resolve(encoder.encode(body).buffer),
+  }
 }
 
 function captureDownloads(): { bytes: () => Promise<Uint8Array[]>; names: string[] } {
@@ -104,9 +109,20 @@ describe('executeBatchDownload', () => {
       .mockRejectedValueOnce(new Error('CORS'))
     vi.stubGlobal('fetch', fetchMock)
 
+    const progress: number[] = []
+    const statuses: string[] = []
     await expect(
-      executeBatchDownload({ plan: clientPlan, photos: [makePhoto(1), makePhoto(2)] })
+      executeBatchDownload({
+        plan: clientPlan,
+        photos: [makePhoto(1), makePhoto(2)],
+        onProgress: (value, status) => {
+          progress.push(value)
+          statuses.push(status)
+        },
+      })
     ).resolves.toEqual({ delivered: 1, failed: 1 })
+    expect(progress.at(-1)).toBe(100)
+    expect(statuses.at(-1)).toBe('Downloaded 1 photo; 1 could not be fetched.')
   })
 
   it('rejects when not a single photo could be fetched', async () => {
@@ -118,10 +134,145 @@ describe('executeBatchDownload', () => {
     ).rejects.toThrow('None of the selected photos could be downloaded')
   })
 
-  it('posts the ids to the server endpoint for the server-pack strategy', async () => {
+  it('posts the ids to the server endpoint and uses its delivered counts', async () => {
     const captured = captureDownloads()
-    const fetchMock = vi.fn().mockResolvedValue(okResponse('zip-bytes'))
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(
+        okResponse('zip-bytes', { 'X-Photos-Delivered': '2', 'X-Photos-Failed': '0' })
+      )
     vi.stubGlobal('fetch', fetchMock)
+
+    const progress: number[] = []
+    const statuses: string[] = []
+    const result = await executeBatchDownload({
+      plan: {
+        strategy: 'server-pack',
+        count: 2,
+        endpoint: '/.netlify/functions/download-pack',
+      },
+      photos: [makePhoto(1), makePhoto(2)],
+      onProgress: (value, status) => {
+        progress.push(value)
+        statuses.push(status)
+      },
+    })
+
+    expect(result).toEqual({ delivered: 2, failed: 0 })
+    expect(progress.at(-1)).toBe(100)
+    expect(statuses.at(-1)).toBe('Downloaded 2 photos.')
+    const firstCall = (fetchMock.mock.calls as Array<[string, { body: string }]>)[0]
+    expect(firstCall?.[0]).toBe('/.netlify/functions/download-pack')
+    expect(JSON.parse(firstCall?.[1].body ?? '{}')).toEqual({ photoIds: ['photo-1', 'photo-2'] })
+    expect(captured.names).toEqual([BATCH_ARCHIVE_NAME])
+  })
+
+  it('reports a partial server ZIP from its count headers', async () => {
+    const captured = captureDownloads()
+    const photos = Array.from({ length: 21 }, (_, index) => makePhoto(index + 1))
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(
+        okResponse('zip-bytes', {
+          'X-Photos-Delivered': '20',
+          'X-Photos-Failed': '1',
+        })
+      )
+    )
+
+    const progress: number[] = []
+    const statuses: string[] = []
+    const result = await executeBatchDownload({
+      plan: {
+        strategy: 'server-pack',
+        count: 21,
+        endpoint: '/.netlify/functions/download-pack',
+      },
+      photos,
+      onProgress: (value, status) => {
+        progress.push(value)
+        statuses.push(status)
+      },
+    })
+
+    expect(result).toEqual({ delivered: 20, failed: 1 })
+    expect(progress.at(-1)).toBe(100)
+    expect(statuses.at(-1)).toBe('Downloaded 20 photos; 1 could not be fetched.')
+    expect(captured.names).toEqual([BATCH_ARCHIVE_NAME])
+  })
+
+  it('assumes every photo shipped when an older server sends no count headers', async () => {
+    captureDownloads()
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(okResponse('zip-bytes')))
+
+    const progress: number[] = []
+    const statuses: string[] = []
+    const result = await executeBatchDownload({
+      plan: {
+        strategy: 'server-pack',
+        count: 2,
+        endpoint: '/.netlify/functions/download-pack',
+      },
+      photos: [makePhoto(1), makePhoto(2)],
+      onProgress: (value, status) => {
+        progress.push(value)
+        statuses.push(status)
+      },
+    })
+
+    expect(result).toEqual({ delivered: 2, failed: 0 })
+    expect(progress.at(-1)).toBe(100)
+    expect(statuses.at(-1)).toBe('Downloaded 2 photos.')
+  })
+
+  it('derives the failed count when only the delivered header is sent', async () => {
+    captureDownloads()
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(okResponse('zip-bytes', { 'X-Photos-Delivered': '2' }))
+    )
+
+    const result = await executeBatchDownload({
+      plan: {
+        strategy: 'server-pack',
+        count: 3,
+        endpoint: '/.netlify/functions/download-pack',
+      },
+      photos: [makePhoto(1), makePhoto(2), makePhoto(3)],
+    })
+
+    expect(result).toEqual({ delivered: 2, failed: 1 })
+  })
+
+  it('derives the delivered count when only the failed header is sent', async () => {
+    captureDownloads()
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue(okResponse('zip-bytes', { 'X-Photos-Failed': '1' }))
+    )
+
+    const result = await executeBatchDownload({
+      plan: {
+        strategy: 'server-pack',
+        count: 3,
+        endpoint: '/.netlify/functions/download-pack',
+      },
+      photos: [makePhoto(1), makePhoto(2), makePhoto(3)],
+    })
+
+    expect(result).toEqual({ delivered: 2, failed: 1 })
+  })
+
+  it('ignores malformed count headers and keeps the legacy fallback', async () => {
+    captureDownloads()
+    vi.stubGlobal(
+      'fetch',
+      vi
+        .fn()
+        .mockResolvedValue(
+          okResponse('zip-bytes', { 'X-Photos-Delivered': 'many', 'X-Photos-Failed': '-1' })
+        )
+    )
 
     const result = await executeBatchDownload({
       plan: {
@@ -133,10 +284,6 @@ describe('executeBatchDownload', () => {
     })
 
     expect(result).toEqual({ delivered: 2, failed: 0 })
-    const firstCall = (fetchMock.mock.calls as Array<[string, { body: string }]>)[0]
-    expect(firstCall?.[0]).toBe('/.netlify/functions/download-pack')
-    expect(JSON.parse(firstCall?.[1].body ?? '{}')).toEqual({ photoIds: ['photo-1', 'photo-2'] })
-    expect(captured.names).toEqual([BATCH_ARCHIVE_NAME])
   })
 
   it('falls back to an in-browser zip when the server endpoint is unavailable', async () => {

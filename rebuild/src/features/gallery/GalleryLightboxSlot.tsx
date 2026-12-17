@@ -17,12 +17,17 @@ export interface GalleryLightboxSlotProps {
   isOpen?: boolean
   initialIndex?: number
   onClose?: () => void
+  /** Reports the photo that is actually displayed (mount + in-viewer navigation). */
+  onPhotoChange?: (photoId: string) => void
   engagement?: PhotoViewerEngagement
   verifiedNames?: string[]
   /** Download handler for the viewer toolbar (real bytes, not a no-op). */
   onDownload?: (photoId: string) => void
-  /** Native-share handler for the viewer toolbar (touch devices only). */
-  onShare?: (photoId: string) => void
+  /**
+   * Native-share handler for the viewer toolbar (touch devices only). Resolve
+   * `true` when the OS share sheet handled it, so the in-page dialog stays shut.
+   */
+  onShare?: (photoId: string) => boolean | void | Promise<boolean | void>
   /** A single-photo download is in flight. */
   isDownloading?: boolean
 }
@@ -43,6 +48,7 @@ export function GalleryLightboxSlot({
   isOpen = false,
   initialIndex = 0,
   onClose,
+  onPhotoChange,
   engagement,
   verifiedNames,
   onDownload,
@@ -68,6 +74,7 @@ export function GalleryLightboxSlot({
         isOpen={isOpen}
         initialIndex={initialIndex}
         onClose={onClose ?? (() => undefined)}
+        {...(onPhotoChange ? { onPhotoChange } : {})}
         {...(engagement ? { engagement } : {})}
         {...(verifiedNames ? { verifiedNames } : {})}
         {...(onDownload ? { onDownload } : {})}

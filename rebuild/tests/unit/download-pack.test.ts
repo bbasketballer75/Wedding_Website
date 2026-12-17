@@ -98,6 +98,8 @@ describe('download-pack handler', () => {
     expect(response.statusCode).toBe(200)
     expect(response.isBase64Encoded).toBe(true)
     expect(response.headers?.['Content-Type']).toBe('application/zip')
+    expect(response.headers?.['X-Photos-Delivered']).toBe('2')
+    expect(response.headers?.['X-Photos-Failed']).toBe('0')
 
     // `media/...` goes to the CDN; `/images/...` stays on the site origin.
     const requested = fetchMock.mock.calls.map(call => String(call[0]))
@@ -155,7 +157,61 @@ describe('download-pack handler', () => {
 
     const response = await handler(post({ photoIds: ['a', 'b'] }))
     expect(response.statusCode).toBe(200)
+    expect(response.headers?.['X-Photos-Delivered']).toBe('1')
+    expect(response.headers?.['X-Photos-Failed']).toBe('1')
     const text = decoder.decode(new Uint8Array(Buffer.from(response.body, 'base64')))
     expect(text).toContain('photo-01.jpg')
+    expect(text).not.toContain('photo-02.jpg')
+  })
+
+  it('counts requested ids that are missing from the database as failed', async () => {
+    selectIn.mockResolvedValue({
+      data: [
+        { id: 'a', url: 'media/a.jpg', download_url: null, caption: null },
+        { id: 'b', url: 'media/b.jpg', download_url: null, caption: null },
+      ],
+      error: null,
+    })
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue(okResponse('bytes')))
+
+    const response = await handler(post({ photoIds: ['a', 'b', 'missing'] }))
+    expect(response.statusCode).toBe(200)
+    expect(response.headers?.['X-Photos-Delivered']).toBe('2')
+    expect(response.headers?.['X-Photos-Failed']).toBe('1')
+    const text = decoder.decode(new Uint8Array(Buffer.from(response.body, 'base64')))
+    expect(text).toContain('photo-01.jpg')
+    expect(text).toContain('photo-02.jpg')
+  })
+
+  it('counts missing database ids and failed fetches together', async () => {
+    selectIn.mockResolvedValue({
+      data: [
+        { id: 'a', url: 'media/a.jpg', download_url: null, caption: null },
+        { id: 'b', url: 'media/b.jpg', download_url: null, caption: null },
+      ],
+      error: null,
+    })
+    vi.stubGlobal(
+      'fetch',
+      vi
+        .fn()
+        .mockResolvedValueOnce(okResponse('bytes'))
+        .mockResolvedValueOnce({ ok: false, status: 404 })
+    )
+
+    const response = await handler(post({ photoIds: ['a', 'b', 'missing'] }))
+    expect(response.statusCode).toBe(200)
+    expect(response.headers?.['X-Photos-Delivered']).toBe('1')
+    expect(response.headers?.['X-Photos-Failed']).toBe('2')
+  })
+
+  it('returns 502 when none of the requested ids resolve to a photo', async () => {
+    selectIn.mockResolvedValue({ data: [], error: null })
+    const fetchMock = vi.fn()
+    vi.stubGlobal('fetch', fetchMock)
+
+    const response = await handler(post({ photoIds: ['a', 'b'] }))
+    expect(response.statusCode).toBe(502)
+    expect(fetchMock).not.toHaveBeenCalled()
   })
 })

@@ -1,13 +1,15 @@
 /**
  * `POST /.netlify/functions/download-pack` — server-side ZIP for 21-50 photos.
  *
- * Port of the frozen `netlify/functions/download-pack.ts` with two fixes the
+ * Port of the frozen `netlify/functions/download-pack.ts` with the fixes the
  * frozen version needed in production:
  *
  * 1. Photo URLs in the archive database are **relative** (`media/Bach+ette/...`),
  *    so a bare `fetch(url)` fails in Node. They are normalised to absolute here.
  * 2. The ZIP is built with the app's dependency-free writer instead of JSZip, so
  *    the deploy does not need a server-side zip dependency.
+ * 3. A 200 ZIP can be partial: `X-Photos-Delivered` and `X-Photos-Failed` report
+ *    how many of the requested photos made it into the archive.
  *
  * Runtime env (Netlify site environment, not build-time):
  *   VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY, VITE_MEDIA_BASE_URL
@@ -17,6 +19,13 @@ import { createZipArchive, type ZipEntry } from '../../src/shared/lib/zip'
 
 const MAX_PHOTOS = 50
 const FETCH_CONCURRENCY = 5
+
+/**
+ * Partial-success counts on a 200 ZIP. The body is binary, so the browser
+ * (`downloadExecutor.ts`) reads them from headers; keep the names in sync.
+ */
+export const DELIVERED_COUNT_HEADER = 'X-Photos-Delivered'
+export const FAILED_COUNT_HEADER = 'X-Photos-Failed'
 
 interface NetlifyEvent {
   httpMethod: string
@@ -157,6 +166,10 @@ export const handler: Handler = async event => {
 
   entries.sort((a, b) => a.index - b.index)
   const archive = createZipArchive(entries.map(item => item.entry))
+  // Every requested id without a ZIP entry failed: missing DB rows, rows with
+  // no usable URL, non-2xx responses and thrown fetches all land here.
+  const delivered = entries.length
+  const failed = Math.max(0, photoIds.length - delivered)
 
   return {
     statusCode: 200,
@@ -165,6 +178,8 @@ export const handler: Handler = async event => {
       'Content-Disposition': 'attachment; filename="theporadas-photos.zip"',
       'Content-Length': String(archive.length),
       'Cache-Control': 'no-store',
+      [DELIVERED_COUNT_HEADER]: String(delivered),
+      [FAILED_COUNT_HEADER]: String(failed),
     },
     body: Buffer.from(archive).toString('base64'),
     isBase64Encoded: true,
