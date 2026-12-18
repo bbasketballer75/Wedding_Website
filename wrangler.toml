@@ -1,5 +1,5 @@
 name = "media-rewrite"
-main = "src/workers/media-rewrite/index.ts"
+main = "workers/media-rewrite/index.ts"
 compatibility_date = "2024-01-01"
 
 [[r2_buckets]]

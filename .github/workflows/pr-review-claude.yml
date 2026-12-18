@@ -113,7 +113,7 @@ jobs:
           GITHUB_API_URL: ${{ github.api_url }}
           INPUT_PR: ${{ inputs.pr }}
           REVIEW_CONTEXT_DIR: ${{ runner.temp }}/claude-review
-        run: node scripts/ci/resolve-pr-target.mjs
+        run: node tools/ci/resolve-pr-target.mjs
 
       - name: Checkout resolved PR source as read-only review input
         id: source
@@ -190,4 +190,4 @@ jobs:
           STRUCTURED_OUTPUT: ${{ steps.review.outputs.structured_output }}
           PR_NUMBER: ${{ steps.target.outputs.pr_number }}
           PR_HEAD_SHA: ${{ steps.target.outputs.head_sha }}
-        run: node scripts/ci/post-claude-review.mjs
+        run: node tools/ci/post-claude-review.mjs

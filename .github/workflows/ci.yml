@@ -1,5 +1,9 @@
 name: PR CI
 
+# Main PR gate for the production rebuild. The required job name is kept
+# intentionally: branch protection on main requires
+# `Validate (lint, format, typecheck, test, build)`.
+
 on:
   pull_request:
     branches: [main]
@@ -15,24 +19,26 @@ jobs:
   validate:
     name: Validate (lint, format, typecheck, test, build)
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     permissions:
       contents: read
     env:
-      # Placeholder values so `vite build` resolves without leaking real keys.
-      # Real keys live in Netlify env; CI only needs the build to succeed.
-      VITE_SUPABASE_URL: https://placeholder.supabase.co
-      VITE_SUPABASE_ANON_KEY: ci-placeholder-anon-key
-      VITE_SITE_URL: https://www.theporadas.com
+      # The archive is displayed in the couple's timezone; date/countdown tests
+      # assert that behaviour and must not depend on the runner's UTC default.
+      TZ: America/New_York
+    defaults:
+      run:
+        working-directory: rebuild
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Setup Node 20
+      - name: Setup Node 22
         uses: actions/setup-node@v7
         with:
           node-version: '22'
-          cache: 'npm'
+          cache: npm
+          cache-dependency-path: rebuild/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -43,21 +49,27 @@ jobs:
       - name: Format check
         run: npm run format:check
 
-      - name: Type check (TypeScript 7)
-        run: npx tsc --noEmit
+      - name: Typecheck (TS 7)
+        run: npm run typecheck
 
-      # Type check using the TypeScript 6 compatibility package that
-      # typescript-eslint still resolves through. Detects drift between
-      # the two compilers.
-      - name: Type check (TypeScript 6, typescript-eslint peer)
-        run: npx tsc6 --noEmit
+      - name: Typecheck (TS 6 compatibility, typescript-eslint peer)
+        run: npm run typecheck:ts6
 
-      - name: Unit tests
-        run: npm run test:run
+      - name: Unit tests + coverage thresholds
+        run: npm run test:coverage
 
-      - name: Build
-        run: npm run build
+      - name: Production build (prerender + sitemap + PWA artifacts)
+        run: npm run build:prod
 
-      # E2E intentionally NOT in the PR gate — runs in `verify:release` instead.
-      # PR gate stays under ~3 min; full e2e suite takes 10+ min and is flaky on
-      # cross-browser matrix at PR-time.
+      - name: Generated SEO/PWA artifacts match contracts
+        run: npm run build:seo:check
+
+      # QUALITY_BAR targets are OS-independent; gate on the targets (strict).
+      - name: Bundle budgets (QUALITY_BAR targets)
+        run: node scripts/check-budgets.mjs --mode strict --report-json perf/last-budget-report.json
+
+      - name: Migration chain contract (read-only)
+        run: node ../tools/cutover/check-migrations.mjs
+
+      - name: Cutover forward migrations (static audit)
+        run: node ../tools/cutover/check-forward-migrations.mjs

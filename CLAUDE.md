@@ -1,5 +1,11 @@
 # CLAUDE.md
 
+> **Legacy app retired 2026-12-18.** The legacy `src/`, `scripts/`, `tests/e2e/` trees and root
+> app configs are removed. Production is the `rebuild/` application; start with
+> [rebuild/README.md](./rebuild/README.md) and
+> [docs/rebuild/LEGACY_RETIREMENT.md](./docs/rebuild/LEGACY_RETIREMENT.md). Legacy commands and
+> layout notes below are retained only as historical reference.
+
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## Project Overview

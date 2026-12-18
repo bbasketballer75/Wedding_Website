@@ -32,4 +32,12 @@ tuning or retry can make this synchronous function return a 21-photo archive.
 - Full rebuild suite: 136 passed / 1 skipped; 1,170 passed / 9 skipped (removed 20 server-only tests).
 - `tsc --noEmit`, ESLint, Prettier: clean.
 - `npm run build:prod`: exit 0. Strict budgets: PASS (initial 119.9/180 KiB, total 406.6/450 KiB, CSS 27.3/40 KiB).
-- Post-deploy verification: pending at commit time; update after Netlify deploy.
+- PR #395 merged as `5f4f9b58`; Netlify deploy `6b2496faf661504256641df0` reached **ready** for that
+  commit at 2026-12-18T02:14:37Z.
+- Old `POST /.netlify/functions/download-pack` → **404**; production `gallery-route` chunk has no
+  `download-pack`/`server-pack` references.
+- **Live production browser test** (Playwright, headless Chromium): opened `/gallery`, entered Select,
+  loaded more tiles, selected **21 photos**, clicked Download Queue → Download Batch Zip. Received
+  `theporadas-photos.zip`, **5,116,354 bytes**, in 27.56 s; Python `zipfile` reports **21 entries**,
+  `testzip()` is `None` (all CRCs OK), uncompressed 5,113,788 bytes. The page reported
+  `Downloaded 21 photos.`

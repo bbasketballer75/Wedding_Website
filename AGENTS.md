@@ -1,5 +1,11 @@
 # AGENTS.md
 
+> **Legacy app retired 2026-12-18.** The legacy `src/`, `scripts/`, `tests/e2e/` trees and root
+> app configs are removed. Production is the `rebuild/` application; start with
+> [rebuild/README.md](./rebuild/README.md) and
+> [docs/rebuild/LEGACY_RETIREMENT.md](./docs/rebuild/LEGACY_RETIREMENT.md). Legacy commands and
+> layout notes below are retained only as historical reference.
+
 Post-wedding digital archive for Austin & Jordyn (theporadas.com). React 19 + TypeScript SPA on Supabase (Postgres + Auth + Storage + Edge Functions), deployed to Netlify. Hosts the engagement story, chaptered wedding film, photo gallery with face recognition, guest uploads, digital guestbook, and an admin moderation portal.
 
 ## Setup commands

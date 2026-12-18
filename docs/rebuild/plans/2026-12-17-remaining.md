@@ -6,7 +6,8 @@ deployed to production. Original branch: `improvement/2026-12-17-followups`, bas
 
 This was the complete list of what was left, ordered by what blocks a trustworthy ship and
 then what only the owner could do. The owner operations were executed on 2026-12-17/18 (R6, R8);
-the P7 owner hygiene list is complete. Evidence:
+the P7 owner hygiene list is complete. Legacy retirement steps 2–4 were approved and executed
+2026-12-18 (R9), and the 21-photo pack was fixed the same day (R10). Evidence:
 [2026-12-17-owner-ops.md](../checkpoints/2026-12-17-owner-ops.md).
 
 ## Executed in this pass
@@ -21,6 +22,8 @@ the P7 owner hygiene list is complete. Evidence:
 | R6 | **Owner operations + production env reconciliation** | **Done.** Temporary R2 tokens revoked; admin logins verified with the non-temporary passwords; smoke admin kept (the smoke test uses it) and live smoke passed; production Netlify env switched from legacy `.env` values to the dedicated project + uploadB R2 key and rebuilt (deploy `6b23f326d3218e21acdef7bf`); real backup/restore drill passed (497,904 B, SHA-256 `5c33d865…f9f5c`, 845 ms scratch restore, 18/18 counts, RLS 18/18, 26 functions present); old shared-project wedding tables dropped leaving the six print-shop tables. Details: [2026-12-17-owner-ops.md](../checkpoints/2026-12-17-owner-ops.md). |
 | R7 | **Post-merge visual-prod confirmation** | **Done.** PR #392 added a `main`-push trigger for `tests/e2e-live/**` and the workflow file; squash-merged as `a7f5601`. Visual-prod push run [`50078790720`](https://github.com/bbasketballer75/Wedding_Website/actions/runs/50078790720) completed **success** at 2026-12-17T14:54:35Z: **64 passed (11.3m)** on `a7f5601`. Main PR CI, CodeQL and Lighthouse all success. Future visual-suite/workflow merges get this check immediately instead of waiting for the nightly schedule. |
 | R8 | **Rotate Cloudflare, Netlify and Supabase PATs** | **Done (2026-12-18 UTC).** Supabase: scoped project token `theporadas-automation-2026-12-17` created and legacy `Gemini IDE` deleted. Netlify: `theporadas-automation-2026-12-17` created and `Antigravity IDE` deleted. Cloudflare: Global API Key changed in dashboard; old 403, new 200. Local `.env`, `.env.cutover.local` and Netlify site env updated and verified round-trip; rebuild deploy `6b2491ce07a6c759207c0393` ready; deployed-site verification passed. |
+| R9 | **Legacy retirement steps 2–4** | **Done (owner-approved 2026-12-18).** Archived `legacy-freeze-2026-11-08` (151 MiB; SHA-256 `184fb3ca…2315336`), retired `tools/parity/**` and the parity job, removed legacy `src/`, `scripts/`, `tests/e2e/`, legacy root configs and legacy `netlify/`. Preserved active pieces by relocating the media-rewrite worker, Claude review helpers and admin smoke; kept `tests/e2e-live` / `playwright.config.visual-prod.ts` because they test production rebuild. Full record: [2026-12-18-legacy-retirement.md](../checkpoints/2026-12-18-legacy-retirement.md). |
+| R10 | **21-photo download-pack timeout** | **Done.** Root cause: Netlify synchronous functions cap the response at 6,291,556 bytes; the 21-photo ZIP is 14,403,698 bytes before base64, so the server-pack path could never work. All 1–50 batches now use the browser ZIP; `download-pack` function/config/tests removed. PR #395 squash-merged as `5f4f9b58`; live production test selected 21 photos and received `theporadas-photos.zip` (5,116,354 bytes, 21 entries, CRC OK); old endpoint 404. Details: [2026-12-18-batch-download.md](../checkpoints/2026-12-18-batch-download.md). |
 
 ## Owner operations — executed 2026-12-17
 
@@ -76,3 +79,5 @@ evidence, not blind code work.
 - `node scripts/verify-live-admin-smoke.js` with the reset smoke password → passed
 - PAT rotation round-trip → Supabase new token 200 / SQL 201; Netlify new token 200; Cloudflare old key 403, new key 200
 - `node tools/verify-deployed-site.mjs` after the post-rotation rebuild → passed
+- 21-photo download fix: gallery tests 97 passed; full rebuild suite 136 files passed / 1 skipped, 1170 passed / 9 skipped; build + strict budgets PASS; live prod browser ZIP 21 entries CRC OK; old endpoint 404
+- Legacy retirement: root `npm run workbench:verify` passed (8 JSON contracts, 8 fixtures, 9 content files, 12 rendered routes, 7 schema artifacts; 14/14 deployed-site tests); root `npm run format:check` passed
