@@ -47,7 +47,7 @@ describe('useGalleryDownloads', () => {
       plan = await result.current.handleDownloadPack()
     })
 
-    expect(plan).toEqual({ strategy: 'client-zip', count: 20, endpoint: null })
+    expect(plan).toEqual({ strategy: 'client-zip', count: 20 })
     expect(result.current.batchPlan?.strategy).toBe('client-zip')
     expect(result.current.isDownloadingPack).toBe(false)
     expect(fetchMock).toHaveBeenCalledTimes(20)
@@ -79,9 +79,9 @@ describe('useGalleryDownloads', () => {
     expect(addToast).toHaveBeenCalledWith('Downloaded 1 photo; 1 could not be fetched.', 'warning')
   })
 
-  it('plans the server download-pack path for 21-50 photos', async () => {
+  it('plans the browser ZIP path for 21-50 photos and fetches every photo', async () => {
     const addToast = vi.fn()
-    stubDownloadEnvironment()
+    const { fetchMock } = stubDownloadEnvironment()
     const { result } = renderHook(() => useGalleryDownloads({ queue: makeQueue(21), addToast }))
 
     let plan = null
@@ -89,11 +89,10 @@ describe('useGalleryDownloads', () => {
       plan = await result.current.handleDownloadPack()
     })
 
-    expect(plan).toEqual({
-      strategy: 'server-pack',
-      count: 21,
-      endpoint: '/.netlify/functions/download-pack',
-    })
+    expect(plan).toEqual({ strategy: 'client-zip', count: 21 })
+    expect(fetchMock).toHaveBeenCalledTimes(21)
+    expect(result.current.progress).toBe(100)
+    expect(addToast).toHaveBeenCalledWith('Downloaded 21 photos.', 'success')
   })
 
   it('rejects an empty queue with a warning toast', async () => {
@@ -105,7 +104,7 @@ describe('useGalleryDownloads', () => {
       plan = await result.current.handleDownloadPack()
     })
 
-    expect(plan).toEqual({ strategy: 'none', count: 0, endpoint: null })
+    expect(plan).toEqual({ strategy: 'none', count: 0 })
     expect(addToast).toHaveBeenCalledWith('Select between 1 and 50 photos to download.', 'warning')
   })
 
