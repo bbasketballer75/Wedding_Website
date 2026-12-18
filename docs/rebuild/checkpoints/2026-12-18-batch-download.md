@@ -34,6 +34,7 @@ tuning or retry can make this synchronous function return a 21-photo archive.
 - `npm run build:prod`: exit 0. Strict budgets: PASS (initial 119.9/180 KiB, total 406.6/450 KiB, CSS 27.3/40 KiB).
 - PR #395 merged as `5f4f9b58`; Netlify deploy `6b2496faf661504256641df0` reached **ready** for that
   commit at 2026-12-18T02:14:37Z.
+- Main CI on `5f4f9b58`: PR CI, CodeQL and Lighthouse CI all **success**.
 - Old `POST /.netlify/functions/download-pack` → **404**; production `gallery-route` chunk has no
   `download-pack`/`server-pack` references.
 - **Live production browser test** (Playwright, headless Chromium): opened `/gallery`, entered Select,
