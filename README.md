@@ -1,50 +1,39 @@
-# Austin & Jordyn: The Poradas Wedding Website
+# Austin & Jordyn — The Poradas Wedding Archive
 
-Welcome to the digital archive of Austin and Jordyn's wedding. This project is a custom-built, interactive web application designed to share our story, host our wedding gallery, and preserve the memories of our celebration.
+Production: [www.theporadas.com](https://www.theporadas.com)
 
-## 🌟 Project Purpose
+This repository now contains the production **rebuild** application only. The legacy app was
+retired on 2026-12-18; its frozen source is preserved by tag `legacy-freeze-2026-11-08` and in
+the archive recorded in [docs/rebuild/LEGACY_RETIREMENT.md](./docs/rebuild/LEGACY_RETIREMENT.md).
 
-Originally built as a wedding invitation and information hub, this site has been transitioned into a **Post-Wedding Archive**. It serves as a permanent home for:
+## Layout
 
-- Our engagement story and photos.
-- A comprehensive wedding photo and video gallery.
-- A digital guestbook for friends and family.
-- An interactive map of our celebration.
+- `rebuild/` — active React 19 + TypeScript + Vite application, tests and build scripts.
+- `tests/e2e-live/` + `playwright.config.visual-prod.ts` — production visual/interaction suite.
+- `workers/media-rewrite/` — Cloudflare Worker serving the R2 media CDN.
+- `tools/` — contract validation, deployed-site checks, cutover checks, CI review helpers and
+  live admin smoke.
+- `contracts/` — route/content/schema contracts used by the rebuild tests.
+- `docs/rebuild/` — current architecture, operations records and checkpoints.
 
-## 🚀 Quick Links
+## Development
 
-- **Main Website**: [theporadas.com](https://www.theporadas.com)
-- **Repository Manifest**: [REPOSITORY_MANIFEST.md](./docs/archival/REPOSITORY_MANIFEST.md)
-- **Project Overview**: [PROJECT_OVERVIEW.md](./docs/archival/PROJECT_OVERVIEW.md)
-- **Deployment Info**: [DEPLOYMENT_CHECKLIST.md](./docs/archival/DEPLOYMENT_CHECKLIST.md)
-- **Gallery Operations**: [GALLERY_OPERATIONS.md](./docs/archival/GALLERY_OPERATIONS.md)
-- **Pre-Launch Checklist**: [PRE_LAUNCH_CHECKLIST.md](./docs/archival/PRE_LAUNCH_CHECKLIST.md)
+```bash
+cd rebuild
+npm ci
+npm run dev
+```
 
-## 🛠️ Technology Stack
+Useful rebuild commands: `npm run lint`, `npm run typecheck`, `npm run test:run`,
+`npm run build:prod`, `npm run build:seo:check`, `npm run perf:budgets`.
 
-- **Frontend**: React (TypeScript), Vite
-- **Styling**: Vanilla CSS with custom design tokens
-- **Animations**: Framer Motion, Anime.js
-- **Backend & Database**: Supabase (Auth, Postgres, Storage, Edge Functions)
-- **Deployment**: Netlify
-- **Testing**: Vitest, Playwright
+Root tooling commands: `npm run workbench:verify`, `npm run format:check`,
+`npm run verify:deployed`, `npm run verify:admin:live`, `npm run test:visual:prod`.
 
-## 📂 Project Structure
+## Deployment
 
-- `src/components`: UI components organized by section and feature.
-- `src/data`: Static project data and text content (Engagement story, etc.).
-- `src/services`: Integration logic for Supabase and other external APIs.
-- `supabase/`: Database schema, migrations, and edge functions.
-- `scripts/`: Utility scripts for data import/export and site verification.
+Netlify builds `rebuild/` from `main` with base directory `rebuild` and publishes `rebuild/dist`.
+Supabase migrations live in `supabase/migrations/`; cutover and migration checks use `tools/cutover/`.
 
-## 📖 Operational Guides
-
-See the following documents for specific maintenance and operation tasks:
-
-- **Managing Photos**: See [GALLERY_OPERATIONS.md](./docs/archival/GALLERY_OPERATIONS.md) for face-tagging and batch upload workflows.
-- **Development Setup**: See [SETUP_COMPLETE.md](./docs/archival/SETUP_COMPLETE.md) for local environment instructions.
-- **Security & Compliance**: See [SECURITY.md](./docs/archival/SECURITY.md).
-
----
-
-_Created with love by Austin & Jordyn._
+See [rebuild/README.md](./rebuild/README.md) for the app details and
+[docs/rebuild/ops/](./docs/rebuild/ops/) for runbooks.
