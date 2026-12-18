@@ -13,7 +13,7 @@ import {
   validateGallerySearch,
   type GalleryPhoto,
 } from './data'
-import { CLIENT_ZIP_LIMIT, MAX_SELECTION, collectionTabs } from './constants'
+import { MAX_SELECTION, collectionTabs } from './constants'
 import { CURATED_PHOTOS, LIVE_PHOTOS } from './fixtures'
 
 describe('collection alias mapping', () => {
@@ -211,24 +211,19 @@ describe('share + batch-download strategy', () => {
     )
   })
 
-  it('splits at 20: client zip <=20, server pack 21-50', () => {
+  it('uses the browser ZIP for every valid selection size (1-50)', () => {
     expect(resolveDownloadStrategy(0)).toBe('none')
     expect(resolveDownloadStrategy(1)).toBe('client-zip')
-    expect(resolveDownloadStrategy(CLIENT_ZIP_LIMIT)).toBe('client-zip')
-    expect(resolveDownloadStrategy(CLIENT_ZIP_LIMIT + 1)).toBe('server-pack')
-    expect(resolveDownloadStrategy(MAX_SELECTION)).toBe('server-pack')
+    expect(resolveDownloadStrategy(20)).toBe('client-zip')
+    expect(resolveDownloadStrategy(21)).toBe('client-zip')
+    expect(resolveDownloadStrategy(MAX_SELECTION)).toBe('client-zip')
     expect(resolveDownloadStrategy(MAX_SELECTION + 1)).toBe('none')
     expect(resolveDownloadStrategy(Number.NaN)).toBe('none')
   })
 
-  it('plans the batch endpoint only for the server path', () => {
-    expect(planBatchDownload(['a'])).toEqual({
-      strategy: 'client-zip',
-      count: 1,
-      endpoint: null,
-    })
-    const serverPlan = planBatchDownload(Array.from({ length: 21 }, (_, i) => `p-${i}`))
-    expect(serverPlan.strategy).toBe('server-pack')
-    expect(serverPlan.endpoint).toBe('/.netlify/functions/download-pack')
+  it('plans a browser ZIP for small and large batches alike', () => {
+    expect(planBatchDownload(['a'])).toEqual({ strategy: 'client-zip', count: 1 })
+    const largePlan = planBatchDownload(Array.from({ length: 21 }, (_, i) => `p-${i}`))
+    expect(largePlan).toEqual({ strategy: 'client-zip', count: 21 })
   })
 })

@@ -85,8 +85,6 @@ export const COLLECTION_COVERS: Record<CollectionTab, string> = {
 
 /** Frozen batch-download limits (`Gallery.tsx` select-all + `utils/download.ts`). */
 export const MAX_SELECTION = 50
-/** <= this many selected photos are zipped client-side; above uses download-pack. */
-export const CLIENT_ZIP_LIMIT = 20
 
 /** Frozen infinite-scroll page size: grid = 18, masonry/timeline = 12. */
 export const PAGE_SIZE: Record<ViewMode, number> = {

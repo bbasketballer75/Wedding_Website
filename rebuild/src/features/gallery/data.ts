@@ -19,7 +19,7 @@ import { useCallback, useMemo, useState } from 'react'
 import type { ViewerComment } from '@/features/photo-viewer'
 import { mediaPaths } from '@/shared/data/media'
 import { assertLiveDataBoundary } from '@/shared/lib/require-live-api'
-import { CLIENT_ZIP_LIMIT, MAX_SELECTION, collectionTabs, type CollectionTab } from './constants'
+import { MAX_SELECTION, collectionTabs, type CollectionTab } from './constants'
 import { CURATED_PHOTOS, LIVE_PHOTOS } from './fixtures'
 
 /* -------------------------------------------------------------------------- */
@@ -72,7 +72,7 @@ export interface QueuedPhoto {
   collection: CollectionTab
 }
 
-export type DownloadBatchStrategy = 'client-zip' | 'server-pack' | 'none'
+export type DownloadBatchStrategy = 'client-zip' | 'none'
 
 /**
  * Live engagement for the photo currently shown in the lightbox, injected by
@@ -331,23 +331,21 @@ export function buildSelectionShareUrl(origin: string, ids: readonly string[]): 
 export interface BatchDownloadPlan {
   strategy: DownloadBatchStrategy
   count: number
-  /** Server-side zip endpoint (frozen `/.netlify/functions/download-pack`). */
-  endpoint: string | null
 }
 
-/** Frozen split: <=20 → client zip, 21–50 → server `download-pack`, else invalid. */
+/**
+ * Every valid batch (1–50) is zipped in the browser. Netlify sync functions
+ * cap the response at 6 MiB, so the old 21–50 server `download-pack` path
+ * could never return a real archive (a 21-photo ZIP is already ~14 MB).
+ */
 export function resolveDownloadStrategy(count: number): DownloadBatchStrategy {
   if (!Number.isFinite(count) || count <= 0 || count > MAX_SELECTION) return 'none'
-  return count <= CLIENT_ZIP_LIMIT ? 'client-zip' : 'server-pack'
+  return 'client-zip'
 }
 
 export function planBatchDownload(ids: readonly string[]): BatchDownloadPlan {
   const strategy = resolveDownloadStrategy(ids.length)
-  return {
-    strategy,
-    count: ids.length,
-    endpoint: strategy === 'server-pack' ? '/.netlify/functions/download-pack' : null,
-  }
+  return { strategy, count: ids.length }
 }
 
 /*

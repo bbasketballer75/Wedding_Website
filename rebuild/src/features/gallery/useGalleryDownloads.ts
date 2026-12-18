@@ -37,9 +37,9 @@ export interface GalleryDownloadsResult {
  * Port of the frozen `useGalleryDownloads`: single-photo download state, batch
  * download plan/state and the clipboard share link.
  *
- * Unlike the Wave-5 port, every path here delivers real bytes: the client ZIP
- * (<=20) and the `download-pack` server function (21-50) both produce a file,
- * and a single download saves the photo instead of resolving a no-op promise.
+ * Unlike the Wave-5 port, every path here delivers real bytes: all 1-50
+ * photo batches are zipped client-side (the Netlify server-pack path exceeded
+ * the function response limit), and a single download saves the photo.
  */
 export function useGalleryDownloads({
   queue,
