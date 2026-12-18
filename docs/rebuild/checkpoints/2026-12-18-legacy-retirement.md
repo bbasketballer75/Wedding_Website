@@ -51,4 +51,7 @@ rollback was pending (production had served the rebuild through subsequent deplo
 - Root `npm run format:check` → all matched files pass Prettier.
 - Rebuild checks after the batch-download change (same main base): 136 files passed / 1 skipped;
   1170 passed / 9 skipped; build:prod exit 0; strict budgets PASS (total 406.6/450 KiB).
-- Post-merge CI: pending at commit time; updated after merge.
+- PR #396 merged as `bed67c62` at 2026-12-18T02:23:43Z. Main CI: **PR CI (new rebuild
+  Validate gate), Rebuild Workbench and CodeQL all success**. Netlify deploy
+  `6b249930dcbb96ed7fed26dc` reached **ready** for `bed67c6`; `node tools/verify-deployed-site.mjs`
+  passed after the deploy.

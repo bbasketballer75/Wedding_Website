@@ -56,8 +56,9 @@ Netlify deploy `6add764deeb33d037b6cf092` remains an immutable artifact, not a r
 - Root `npm run workbench:verify` → 8 JSON contracts, 8 fixtures, 9 content files, 12 rendered routes,
   7 schema artifacts valid; 14/14 deployed-site tests passed.
 - Root `npm run format:check` → all matched files formatted.
-- Main CI after merge: PR CI (rebuild gate), Workbench, CodeQL and Lighthouse (Lighthouse is
-  no longer run by a legacy workflow; it was removed with its config) — see merge record.
+- PR #396 merged as `bed67c62` (2026-12-18T02:23:43Z); main PR CI (the new rebuild gate), Rebuild
+  Workbench and CodeQL passed. Netlify deploy `6b249930dcbb96ed7fed26dc` reached ready for
+  `bed67c6`, and `node tools/verify-deployed-site.mjs` passed afterwards.
 
 ## Still not done
 
